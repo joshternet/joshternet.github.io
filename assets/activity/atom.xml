@@ -2,11 +2,23 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-11-28T21:11:12.792Z</updated>
+  <updated>2026-11-29T09:39:31.721Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/11/28/ob-pier-damage/</id>
+    <title xml:lang="en-us">Saw the damage to the pier myself today. And a sea lion (not pictured).</title>
+    <updated>2026-11-28T20:24:45.000Z</updated>
+    <published>2026-11-28T20:24:45.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/11/28/ob-pier-damage/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
+  </entry>
   <entry xml:lang="en">
     <id>https://joshmuller.ca/docs/ai-finance-spreadsheet/</id>
     <title xml:lang="en">AI Finance Spreadsheet</title>
@@ -66,18 +78,6 @@
       <uri>https://joshuamorris.info</uri>
     </author>
     <summary xml:lang="en">In October I wrote about how easy Markdown ought to be to open, then published the article as HTML. The same addresses can answer as Markdown now—so a shared bookmark identifies the writing, and each of us can choose how it looks.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/11/25/ocean-end-over-end-calif/</id>
-    <title xml:lang="en-us">Some fun swell in the water today. Ocean across the state of California is doing remarkable things. Me, I went end-over-end on one wave. Fun day. Happy Thanksgiving Eve.</title>
-    <updated>2026-11-25T23:48:52.000Z</updated>
-    <published>2026-11-25T23:48:52.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/11/25/ocean-end-over-end-calif/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
   </entry>
   <entry xml:lang="en-us">
     <id>https://peira.dev/articles/proxmox-guide-word-for-word-test/</id>
@@ -174,41 +174,5 @@
       <uri>https://www.joshfinnie.com</uri>
     </author>
     <summary xml:lang="en-us">Superpowers and GSD Core both make coding agents more reliable, but they attack different failures. Here is where they overlap, where they split, and how to wire Superpowers skills into GSD subagents with agent_skills.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://joshbeard.com/notes/2026/fair-weather-outings/</id>
-    <title xml:lang="en">Fair Weather Outings</title>
-    <updated>2026-11-15T07:59:00.000Z</updated>
-    <published>2026-11-15T07:59:00.000Z</published>
-    <link rel="alternate" href="https://joshbeard.com/notes/2026/fair-weather-outings/"/>
-    <author>
-      <name>Josh Beard</name>
-      <uri>https://joshbeard.com</uri>
-    </author>
-    <summary xml:lang="en">Dense fog and a soft morning glow got me out early, and thinking about how much I’d miss if I waited for ideal conditions.</summary>
-  </entry>
-  <entry xml:lang="en-gb">
-    <id>https://joshcox.co.uk/blog/im-building-a-crm-for-one-person/</id>
-    <title xml:lang="en-gb">I&apos;m building a CRM for one person</title>
-    <updated>2026-11-15T00:00:00.000Z</updated>
-    <published>2026-11-15T00:00:00.000Z</published>
-    <link rel="alternate" href="https://joshcox.co.uk/blog/im-building-a-crm-for-one-person/"/>
-    <author>
-      <name>Josh Cox</name>
-      <uri>https://joshcox.co.uk</uri>
-    </author>
-    <summary xml:lang="en-gb">Almost everything in a CRM exists because there is more than one of you. Take all of it out and what&apos;s left is small enough that I decided to build it.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://joshtronic.com/2026/11/15/i-cut-my-test-suite-time-in-half/</id>
-    <title xml:lang="en">I Cut My Test Suite Time in Half by Slicing Up a CSV File</title>
-    <updated>2026-11-15T00:00:00.000Z</updated>
-    <published>2026-11-15T00:00:00.000Z</published>
-    <link rel="alternate" href="https://joshtronic.com/2026/11/15/i-cut-my-test-suite-time-in-half/"/>
-    <author>
-      <name>Josh Sherman</name>
-      <uri>https://joshtronic.com</uri>
-    </author>
-    <summary xml:lang="en">I made a confession recently on LinkedIn : I&apos;ve been running Holiday API for the last decade on spreadsheets. Not one of those fictional accounts that so many people post, I actually did run everything in a spreadsheet. It allowed me to have an admin interface without building one, and the friction was minimal but not zero. For the most part, CSV files are easy enough to parse and extract data fro</summary>
   </entry>
 </feed>
