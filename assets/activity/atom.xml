@@ -2,11 +2,23 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-11-29T21:57:20.225Z</updated>
+  <updated>2026-11-30T09:43:06.097Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/11/29/berms-holding-enjoy/</id>
+    <title xml:lang="en-us">pier deteriorating, waves variable, berms holding, the people (and dogs) keep enjoying the beach</title>
+    <updated>2026-11-29T19:46:58.000Z</updated>
+    <published>2026-11-29T19:46:58.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/11/29/berms-holding-enjoy/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
+  </entry>
   <entry>
     <id>https://joshbeard.com/photos/2026/IMG_2076_jpeg.html</id>
     <title>Downed tree on the Cottonwood Creek Trail, Colorado Springs, Colorado. November 29, 2026. - Josh Beard</title>
@@ -42,6 +54,18 @@
       <uri>https://joshsutphin.com</uri>
     </author>
     <summary xml:lang="en">A blue wave, a bunch of events, and way too much AI. We&apos;re almost done with 2026!</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://joshtronic.com/2026/11/29/lobotomizing-my-agent/</id>
+    <title xml:lang="en">Lobotomizing My Agent</title>
+    <updated>2026-11-29T00:00:00.000Z</updated>
+    <published>2026-11-29T00:00:00.000Z</published>
+    <link rel="alternate" href="https://joshtronic.com/2026/11/29/lobotomizing-my-agent/"/>
+    <author>
+      <name>Josh Sherman</name>
+      <uri>https://joshtronic.com</uri>
+    </author>
+    <summary xml:lang="en">I&apos;ve been learning a lot about myself as I&apos;ve been interviewing recently. I&apos;m reminded where I have gaps, and I&apos;m finding new ones. Not always with the knowledge, but often in the lingo. I&apos;m also realizing that I work in creative ways that don&apos;t always land if you&apos;re expecting some known conventional approach to a problem. Regardless of my shortfalls, I&apos;m always open to feedback. When I know I&apos;ve</summary>
   </entry>
   <entry xml:lang="en-us">
     <id>https://joshua.seigler.net/recipes/new-england-clam-chowder/</id>
@@ -90,18 +114,6 @@
       <uri>https://joshuamorris.info</uri>
     </author>
     <summary xml:lang="en">A remarkably ambitious genealogy of popular music genres that turns the history of modern music into something you can wander through, zoom into and get delightfully lost inside.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/11/26/pre-turkey-scripps/</id>
-    <title xml:lang="en-us">Pre-Turkey Scripps. Thankful for family and love and care and survival. One day at a time.</title>
-    <updated>2026-11-26T22:03:58.000Z</updated>
-    <published>2026-11-26T22:03:58.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/11/26/pre-turkey-scripps/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/11/26/let-the-web-speak-markdown/</id>
@@ -198,17 +210,5 @@
       <uri>https://joshgr.com</uri>
     </author>
     <summary xml:lang="en">Nestled in a boundless plain of pale sand, The Oculum rises like a giant sandstone turtle shell, sheltering a secretive order inside.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://www.joshfinnie.com/blog/superpowers-fixes-discipline-gsd-fixes-context/</id>
-    <title xml:lang="en-us">Superpowers Fixes Discipline, GSD Fixes Context</title>
-    <updated>2026-11-16T00:00:00.000Z</updated>
-    <published>2026-11-16T00:00:00.000Z</published>
-    <link rel="alternate" href="https://www.joshfinnie.com/blog/superpowers-fixes-discipline-gsd-fixes-context/"/>
-    <author>
-      <name>Josh Finnie</name>
-      <uri>https://www.joshfinnie.com</uri>
-    </author>
-    <summary xml:lang="en-us">Superpowers and GSD Core both make coding agents more reliable, but they attack different failures. Here is where they overlap, where they split, and how to wire Superpowers skills into GSD subagents with agent_skills.</summary>
   </entry>
 </feed>
