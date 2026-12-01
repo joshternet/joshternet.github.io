@@ -2,11 +2,23 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-11-30T09:43:06.097Z</updated>
+  <updated>2026-12-01T03:29:16.877Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/11/30/bird-came-up-big-fish/</id>
+    <title xml:lang="en-us">Bird came up with a big fish. Made sure I didn’t steal it. It did look pretty good.</title>
+    <updated>2026-11-30T18:55:53.000Z</updated>
+    <published>2026-11-30T18:55:53.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/11/30/bird-came-up-big-fish/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
+  </entry>
   <entry xml:lang="en-us">
     <id>https://artlung.com/blog/2026/11/29/berms-holding-enjoy/</id>
     <title xml:lang="en-us">pier deteriorating, waves variable, berms holding, the people (and dogs) keep enjoying the beach</title>
@@ -55,6 +67,18 @@
     </author>
     <summary xml:lang="en">A blue wave, a bunch of events, and way too much AI. We&apos;re almost done with 2026!</summary>
   </entry>
+  <entry>
+    <id>https://joshleeb.com/logs/202611.html</id>
+    <title>Log Entry: November 2026</title>
+    <updated>2026-11-29T00:00:00.000Z</updated>
+    <published>2026-11-29T00:00:00.000Z</published>
+    <link rel="alternate" href="https://joshleeb.com/logs/202611.html"/>
+    <author>
+      <name>Josh Leeb</name>
+      <uri>https://joshleeb.com</uri>
+    </author>
+    <summary>Last month I was focused on input handling in Lichen , completing the interactions for mouse inputs and cross-window dragging. I moved onto keyboard inputs and added key event listeners that were dispatched to elements, but found myself pausing. Something about the direction Lichen was going in didn&apos;t sit right with me, and it had to do with cx.notify() .</summary>
+  </entry>
   <entry xml:lang="en">
     <id>https://joshtronic.com/2026/11/29/lobotomizing-my-agent/</id>
     <title xml:lang="en">Lobotomizing My Agent</title>
@@ -78,18 +102,6 @@
       <uri>https://joshua.seigler.net</uri>
     </author>
     <summary xml:lang="en-us">As seen at coffee hour! These quantities make a little over 2 quarts (about 9 cups). Triple it to fill a large crockpot.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/11/28/ob-pier-damage/</id>
-    <title xml:lang="en-us">Saw the damage to the pier myself today. And a sea lion (not pictured).</title>
-    <updated>2026-11-28T20:24:45.000Z</updated>
-    <published>2026-11-28T20:24:45.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/11/28/ob-pier-damage/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshmuller.ca/docs/ai-finance-spreadsheet/</id>
@@ -161,7 +173,7 @@
       <name>Joshua P. Steele</name>
       <uri>https://joshuapsteele.com</uri>
     </author>
-    <summary xml:lang="en">Affiliate disclosure: As an Amazon Associate I earn from qualifying purchases. Remember when I admitted that I’m addicted to mini toolkits ? Yeah, that hasn’t gotten any better. Quick recap: I waited most of 2024 for Harbor Freight to release the “Meme Tool w/Sockets” they teased at SEMA 2023. It finally showed up as the ICON 1/4 in. Drive Compact Socket and Bit Set, 52-Piece (the “Meme Tool 2.0,”</summary>
+    <summary xml:lang="en">Affiliate disclosure: As an Amazon Associate I earn from qualifying purchases. Remember when I admitted that I’m addicted to mini toolkits ? Yeah, that hasn’t gotten any better. Which one would I buy? If I were buying my first kit, I’d get the Hyper Tough for the lower price and the pass-through ratchet. I’d go with the ICON if I had a Harbor Freight nearby and wanted the lifetime warranty with in</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshgr.com/writing/seedling-beta/</id>
@@ -198,17 +210,5 @@
       <uri>https://www.joshmedeski.com</uri>
     </author>
     <summary xml:lang="en">I&apos;ve used /tmp for years and my AI agents use it even more. I finally looked into how it actually works on modern macOS.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://joshgr.com/writing/the-oculum/</id>
-    <title xml:lang="en">The Oculum</title>
-    <updated>2026-11-17T00:00:00.000Z</updated>
-    <published>2026-11-17T00:00:00.000Z</published>
-    <link rel="alternate" href="https://joshgr.com/writing/the-oculum/"/>
-    <author>
-      <name>Joshua Grant</name>
-      <uri>https://joshgr.com</uri>
-    </author>
-    <summary xml:lang="en">Nestled in a boundless plain of pale sand, The Oculum rises like a giant sandstone turtle shell, sheltering a secretive order inside.</summary>
   </entry>
 </feed>
