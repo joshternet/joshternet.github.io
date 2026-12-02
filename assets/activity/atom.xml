@@ -2,11 +2,35 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-01T03:29:16.877Z</updated>
+  <updated>2026-12-02T03:44:45.983Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en">
+    <id>https://joshuapsteele.com/</id>
+    <title xml:lang="en">Knipex Cobra XS vs. Pliers Wrench XS: Which Would I Buy First?</title>
+    <updated>2026-12-01T17:12:27.000Z</updated>
+    <published>2026-12-01T17:12:27.000Z</published>
+    <link rel="alternate" href="https://joshuapsteele.com/"/>
+    <author>
+      <name>Joshua P. Steele</name>
+      <uri>https://joshuapsteele.com</uri>
+    </author>
+    <summary xml:lang="en">Affiliate disclosure: As an Amazon Associate I earn from qualifying purchases. If I could only put one pair of four-inch pliers in my mini toolkit, I’d buy the Knipex Cobra XS. The teeth give it more bite, which is what I want when something refuses to budge. If most of your jobs involve fittings you want to keep looking nice, I’d start with the smooth-jawed Pliers Wrench XS. I keep both in my kit</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://www.joshmedeski.com/posts/semantic-search-over-my-obsidian-vault-with-qmd/</id>
+    <title xml:lang="en">Semantic Search Over My Obsidian Vault with qmd</title>
+    <updated>2026-12-01T12:00:00.000Z</updated>
+    <published>2026-12-01T12:00:00.000Z</published>
+    <link rel="alternate" href="https://www.joshmedeski.com/posts/semantic-search-over-my-obsidian-vault-with-qmd/"/>
+    <author>
+      <name>Josh Medeski</name>
+      <uri>https://www.joshmedeski.com</uri>
+    </author>
+    <summary xml:lang="en">How I index 5,000+ Obsidian notes on a Mac mini with qmd, keep the index fresh with launchd, and serve it as an MCP server my agents reach over Tailscale.</summary>
+  </entry>
   <entry xml:lang="en-us">
     <id>https://artlung.com/blog/2026/11/30/bird-came-up-big-fish/</id>
     <title xml:lang="en-us">Bird came up with a big fish. Made sure I didn’t steal it. It did look pretty good.</title>
@@ -18,6 +42,30 @@
       <uri>https://artlung.com</uri>
     </author>
     <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://joshuamorris.info/notes/2026/11/30/the-merry-misfits/</id>
+    <title xml:lang="en">The Merry Misfits</title>
+    <updated>2026-11-30T16:00:00.000Z</updated>
+    <published>2026-11-30T16:00:00.000Z</published>
+    <link rel="alternate" href="https://joshuamorris.info/notes/2026/11/30/the-merry-misfits/"/>
+    <author>
+      <name>Joshua Morris</name>
+      <uri>https://joshuamorris.info</uri>
+    </author>
+    <summary xml:lang="en">What a Christmas tree on a spaceship made me notice about the movies my kids and I watch in December. Two films a night through New Year&apos;s Eve.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://joshuamorris.info/notes/2026/11/29/getting-lost-in-the-error-page-sauce/</id>
+    <title xml:lang="en">Getting lost in the error page sauce</title>
+    <updated>2026-11-29T23:30:00.000Z</updated>
+    <published>2026-11-29T23:30:00.000Z</published>
+    <link rel="alternate" href="https://joshuamorris.info/notes/2026/11/29/getting-lost-in-the-error-page-sauce/"/>
+    <author>
+      <name>Joshua Morris</name>
+      <uri>https://joshuamorris.info</uri>
+    </author>
+    <summary xml:lang="en">Friday night’s IndieWeb build day sent me looking for something to make. What I wanted was an entertaining 404, the kind of wrong turn I’d be glad to take on someone else’s website.</summary>
   </entry>
   <entry xml:lang="en-us">
     <id>https://artlung.com/blog/2026/11/29/berms-holding-enjoy/</id>
@@ -115,30 +163,6 @@
     </author>
     <summary xml:lang="en">A free personal finance spreadsheet for any AI with Google Sheets, by Span AI Solutions · Version 1.0 · November 2026 Created by Josh Müller ( @theJoshMuller ) and Kamila Buitrago ( @theKamilaBuitrago ) · spanaisolutions.com This Excel file turns an AI chat into a personal finance assistant. It works with ChatGPT, Claude, Gemini, Grok, Hermes, an always-on agent such as Muse, or any other AI that</summary>
   </entry>
-  <entry xml:lang="en">
-    <id>https://joshuamorris.info/notes/2026/11/27/worth-wandering-musicmap/</id>
-    <title xml:lang="en">Worth Wandering: Musicmap</title>
-    <updated>2026-11-27T15:30:00.000Z</updated>
-    <published>2026-11-27T15:30:00.000Z</published>
-    <link rel="alternate" href="https://joshuamorris.info/notes/2026/11/27/worth-wandering-musicmap/"/>
-    <author>
-      <name>Joshua Morris</name>
-      <uri>https://joshuamorris.info</uri>
-    </author>
-    <summary xml:lang="en">A remarkably ambitious genealogy of popular music genres that turns the history of modern music into something you can wander through, zoom into and get delightfully lost inside.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://joshuamorris.info/notes/2026/11/26/let-the-web-speak-markdown/</id>
-    <title xml:lang="en">Let the Web Speak Markdown</title>
-    <updated>2026-11-26T18:30:00.000Z</updated>
-    <published>2026-11-26T18:30:00.000Z</published>
-    <link rel="alternate" href="https://joshuamorris.info/notes/2026/11/26/let-the-web-speak-markdown/"/>
-    <author>
-      <name>Joshua Morris</name>
-      <uri>https://joshuamorris.info</uri>
-    </author>
-    <summary xml:lang="en">In October I wrote about how easy Markdown ought to be to open, then published the article as HTML. The same addresses can answer as Markdown now—so a shared bookmark identifies the writing, and each of us can choose how it looks.</summary>
-  </entry>
   <entry xml:lang="en-us">
     <id>https://peira.dev/articles/proxmox-guide-word-for-word-test/</id>
     <title xml:lang="en-us">I Tested My Own Proxmox Guide Word for Word. Eight Chapters Broke.</title>
@@ -163,17 +187,17 @@
     </author>
     <summary xml:lang="en">I&apos;m sick and tired of all of the cool kids porting things in Rust, so I&apos;ve decided to be as unoriginal as possible and jump on the bandwagon. Keep in mind, I&apos;ve never written a line of Rust and for a recent project, Cuppa, I opted for Go over Rust. This clearly positions me as an expert on porting things to Rust, change my mind. While I like Eleventy (11ty), I&apos;m highly suspicious of it being acqui</summary>
   </entry>
-  <entry xml:lang="en">
-    <id>https://joshuapsteele.com/</id>
-    <title xml:lang="en">The Meme Tool for Half Price? Walmart&apos;s Hyper Tough Hyper Stack 52-Piece Socket Set</title>
+  <entry xml:lang="en-us">
+    <id>https://joshuapsteele.com/hyper-tough-hyper-stack-meme-tool-for-half-price/</id>
+    <title xml:lang="en-us">The Meme Tool for Half Price? Walmart&apos;s Hyper Tough Hyper Stack 52-Piece Socket Set</title>
     <updated>2026-11-20T13:00:00.000Z</updated>
     <published>2026-11-20T13:00:00.000Z</published>
-    <link rel="alternate" href="https://joshuapsteele.com/"/>
+    <link rel="alternate" href="https://joshuapsteele.com/hyper-tough-hyper-stack-meme-tool-for-half-price/"/>
     <author>
       <name>Joshua P. Steele</name>
       <uri>https://joshuapsteele.com</uri>
     </author>
-    <summary xml:lang="en">Affiliate disclosure: As an Amazon Associate I earn from qualifying purchases. Remember when I admitted that I’m addicted to mini toolkits ? Yeah, that hasn’t gotten any better. Which one would I buy? If I were buying my first kit, I’d get the Hyper Tough for the lower price and the pass-through ratchet. I’d go with the ICON if I had a Harbor Freight nearby and wanted the lifetime warranty with in</summary>
+    <summary xml:lang="en-us">Walmart&apos;s Hyper Tough Hyper Stack 52-piece socket and bit set looks a lot like Harbor Freight&apos;s ICON &quot;Meme Tool 2.0&quot; for half the price. Here&apos;s how the two compare.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshgr.com/writing/seedling-beta/</id>
@@ -198,17 +222,5 @@
       <uri>https://www.joshmedeski.com</uri>
     </author>
     <summary xml:lang="en">RTK quietly filters command output before Claude Code reads it. My context stays clean, and I haven&apos;t changed a thing about how I work.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://www.joshmedeski.com/posts/understanding-temporary-files-on-macos/</id>
-    <title xml:lang="en">Understanding Temporary Files on macOS</title>
-    <updated>2026-11-17T12:00:00.000Z</updated>
-    <published>2026-11-17T12:00:00.000Z</published>
-    <link rel="alternate" href="https://www.joshmedeski.com/posts/understanding-temporary-files-on-macos/"/>
-    <author>
-      <name>Josh Medeski</name>
-      <uri>https://www.joshmedeski.com</uri>
-    </author>
-    <summary xml:lang="en">I&apos;ve used /tmp for years and my AI agents use it even more. I finally looked into how it actually works on modern macOS.</summary>
   </entry>
 </feed>
