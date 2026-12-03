@@ -2,22 +2,34 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-02T03:44:45.983Z</updated>
+  <updated>2026-12-03T06:00:12.325Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
   <entry xml:lang="en">
     <id>https://joshuapsteele.com/</id>
-    <title xml:lang="en">Knipex Cobra XS vs. Pliers Wrench XS: Which Would I Buy First?</title>
-    <updated>2026-12-01T17:12:27.000Z</updated>
-    <published>2026-12-01T17:12:27.000Z</published>
+    <title xml:lang="en">How to Change a Flat Tire: One Good Video, a Few Checks, and the Tools I Keep in the Car</title>
+    <updated>2026-12-02T16:40:07.000Z</updated>
+    <published>2026-12-02T16:40:07.000Z</published>
     <link rel="alternate" href="https://joshuapsteele.com/"/>
     <author>
       <name>Joshua P. Steele</name>
       <uri>https://joshuapsteele.com</uri>
     </author>
-    <summary xml:lang="en">Affiliate disclosure: As an Amazon Associate I earn from qualifying purchases. If I could only put one pair of four-inch pliers in my mini toolkit, I’d buy the Knipex Cobra XS. The teeth give it more bite, which is what I want when something refuses to budge. If most of your jobs involve fittings you want to keep looking nice, I’d start with the smooth-jawed Pliers Wrench XS. I keep both in my kit</summary>
+    <summary xml:lang="en">Affiliate disclosure: As an Amazon Associate I earn from qualifying purchases. My father-in-law taught me how to change a tire. I’ve done it maybe three times since. Most recently, my dad and I helped a neighbor with a flat on her Honda Odyssey while we were out on a walk. You don’t need my take on the steps. Plenty of people have already explained them well. What I can do is point you to the best</summary>
+  </entry>
+  <entry xml:lang="en-us">
+    <id>https://joshuapsteele.com/knipex-cobra-xs-vs-pliers-wrench-xs/</id>
+    <title xml:lang="en-us">Knipex Cobra XS vs. Pliers Wrench XS: Which Would I Buy First?</title>
+    <updated>2026-12-01T17:12:27.000Z</updated>
+    <published>2026-12-01T17:12:27.000Z</published>
+    <link rel="alternate" href="https://joshuapsteele.com/knipex-cobra-xs-vs-pliers-wrench-xs/"/>
+    <author>
+      <name>Joshua P. Steele</name>
+      <uri>https://joshuapsteele.com</uri>
+    </author>
+    <summary xml:lang="en-us">I used both four-inch Knipex pliers under my kitchen sink. Here&apos;s which one I&apos;d buy first and where I&apos;d rather have the full-size tool.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://www.joshmedeski.com/posts/semantic-search-over-my-obsidian-vault-with-qmd/</id>
@@ -30,6 +42,18 @@
       <uri>https://www.joshmedeski.com</uri>
     </author>
     <summary xml:lang="en">How I index 5,000+ Obsidian notes on a Mac mini with qmd, keep the index fresh with launchd, and serve it as an MCP server my agents reach over Tailscale.</summary>
+  </entry>
+  <entry>
+    <id>https://chrisminnick.substack.com/p/theres-nothing-super-about-it</id>
+    <title>There’s nothing “super” about it</title>
+    <updated>2026-11-30T21:23:43.000Z</updated>
+    <published>2026-11-30T21:23:43.000Z</published>
+    <link rel="alternate" href="https://chrisminnick.substack.com/p/theres-nothing-super-about-it"/>
+    <author>
+      <name>Chris Minnick</name>
+      <uri>https://www.chrisminnick.com</uri>
+    </author>
+    <summary>AI is real, and super people are legitimately concerned.</summary>
   </entry>
   <entry xml:lang="en-us">
     <id>https://artlung.com/blog/2026/11/30/bird-came-up-big-fish/</id>
@@ -187,18 +211,6 @@
     </author>
     <summary xml:lang="en">I&apos;m sick and tired of all of the cool kids porting things in Rust, so I&apos;ve decided to be as unoriginal as possible and jump on the bandwagon. Keep in mind, I&apos;ve never written a line of Rust and for a recent project, Cuppa, I opted for Go over Rust. This clearly positions me as an expert on porting things to Rust, change my mind. While I like Eleventy (11ty), I&apos;m highly suspicious of it being acqui</summary>
   </entry>
-  <entry xml:lang="en-us">
-    <id>https://joshuapsteele.com/hyper-tough-hyper-stack-meme-tool-for-half-price/</id>
-    <title xml:lang="en-us">The Meme Tool for Half Price? Walmart&apos;s Hyper Tough Hyper Stack 52-Piece Socket Set</title>
-    <updated>2026-11-20T13:00:00.000Z</updated>
-    <published>2026-11-20T13:00:00.000Z</published>
-    <link rel="alternate" href="https://joshuapsteele.com/hyper-tough-hyper-stack-meme-tool-for-half-price/"/>
-    <author>
-      <name>Joshua P. Steele</name>
-      <uri>https://joshuapsteele.com</uri>
-    </author>
-    <summary xml:lang="en-us">Walmart&apos;s Hyper Tough Hyper Stack 52-piece socket and bit set looks a lot like Harbor Freight&apos;s ICON &quot;Meme Tool 2.0&quot; for half the price. Here&apos;s how the two compare.</summary>
-  </entry>
   <entry xml:lang="en">
     <id>https://joshgr.com/writing/seedling-beta/</id>
     <title xml:lang="en">Seedling 2.0 In Beta</title>
@@ -210,17 +222,5 @@
       <uri>https://joshgr.com</uri>
     </author>
     <summary xml:lang="en">After a 7 year hiatus, I’m finally watering Seedling. Why did it take so long?</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://www.joshmedeski.com/posts/one-command-saved-me-2-8m-claude-code-tokens/</id>
-    <title xml:lang="en">One Command Saved Me 2.8M Claude Code Tokens</title>
-    <updated>2026-11-18T12:00:00.000Z</updated>
-    <published>2026-11-18T12:00:00.000Z</published>
-    <link rel="alternate" href="https://www.joshmedeski.com/posts/one-command-saved-me-2-8m-claude-code-tokens/"/>
-    <author>
-      <name>Josh Medeski</name>
-      <uri>https://www.joshmedeski.com</uri>
-    </author>
-    <summary xml:lang="en">RTK quietly filters command output before Claude Code reads it. My context stays clean, and I haven&apos;t changed a thing about how I work.</summary>
   </entry>
 </feed>
