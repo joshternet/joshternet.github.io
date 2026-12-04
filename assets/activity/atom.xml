@@ -2,34 +2,58 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-03T08:32:13.927Z</updated>
+  <updated>2026-12-04T09:29:25.167Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
   <entry xml:lang="en">
     <id>https://joshuapsteele.com/</id>
-    <title xml:lang="en">How to Change a Flat Tire: One Good Video, a Few Checks, and the Tools I Keep in the Car</title>
-    <updated>2026-12-02T16:40:07.000Z</updated>
-    <published>2026-12-02T16:40:07.000Z</published>
+    <title xml:lang="en">Joshua P. Steele</title>
+    <updated>2026-12-03T20:05:01.000Z</updated>
+    <published>2026-12-03T20:05:01.000Z</published>
     <link rel="alternate" href="https://joshuapsteele.com/"/>
     <author>
       <name>Joshua P. Steele</name>
       <uri>https://joshuapsteele.com</uri>
     </author>
-    <summary xml:lang="en">Affiliate disclosure: As an Amazon Associate I earn from qualifying purchases. My father-in-law taught me how to change a tire. I’ve done it maybe three times since. Most recently, my dad and I helped a neighbor with a flat on her Honda Odyssey while we were out on a walk. You don’t need my take on the steps. Plenty of people have already explained them well. What I can do is point you to the best</summary>
+    <summary xml:lang="en">Josh Steele is a software engineer, writer, husband, father, and former Anglican priest near Toledo, Ohio. He writes about theology, ethics, technology, books, tools, DIY projects, and the practical work of living.</summary>
   </entry>
   <entry xml:lang="en-us">
-    <id>https://joshuapsteele.com/knipex-cobra-xs-vs-pliers-wrench-xs/</id>
-    <title xml:lang="en-us">Knipex Cobra XS vs. Pliers Wrench XS: Which Would I Buy First?</title>
-    <updated>2026-12-01T17:12:27.000Z</updated>
-    <published>2026-12-01T17:12:27.000Z</published>
-    <link rel="alternate" href="https://joshuapsteele.com/knipex-cobra-xs-vs-pliers-wrench-xs/"/>
+    <id>https://joshuapsteele.com/notes/2026-12-03-1505/</id>
+    <title xml:lang="en-us">My wife got me a Chirp Contour decompression and massage roller table as an early Christmas present, and it is fantastic. It pairs well with Chirp’s 6-inch deep tissue wheel.</title>
+    <updated>2026-12-03T20:05:01.000Z</updated>
+    <published>2026-12-03T20:05:01.000Z</published>
+    <link rel="alternate" href="https://joshuapsteele.com/notes/2026-12-03-1505/"/>
     <author>
       <name>Joshua P. Steele</name>
       <uri>https://joshuapsteele.com</uri>
     </author>
-    <summary xml:lang="en-us">I used both four-inch Knipex pliers under my kitchen sink. Here&apos;s which one I&apos;d buy first and where I&apos;d rather have the full-size tool.</summary>
+    <summary xml:lang="en-us">My wife got me a Chirp Contour decompression and massage roller table as an early Christmas present, and it is fantastic. It pairs well with Chirp’s 6-inch deep tissue wheel .</summary>
+  </entry>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/12/03/manhattan-clam-chowder/</id>
+    <title xml:lang="en-us">Manhattan Clam Chowder</title>
+    <updated>2026-12-03T16:57:55.000Z</updated>
+    <published>2026-12-03T16:57:55.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/12/03/manhattan-clam-chowder/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">I think I got this from my mother, Phyllis Crawford Ingredients: 3 cups (5-6 cans) chopped clams 1 cup clam juice, saved from the cans of clams 1-1/2 to 2 cups water 4 slices of thick bacon, chopped 1 large onion, chopped 2 tablespoons all purpose flour 3 medium potatoes, diced 1 large can (28 ounces) Progresso crushed tomatoes with puree 1 teaspoon thyme 2 bay leaves salt to taste pepper to taste</summary>
+  </entry>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/12/03/orange-julius-recipe/</id>
+    <title xml:lang="en-us">“Orange Julius” Recipe</title>
+    <updated>2026-12-03T16:37:43.000Z</updated>
+    <published>2026-12-03T16:37:43.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/12/03/orange-julius-recipe/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">My family has used this recipe since the early 1980s: 1/4 cup sugar 1/2 cup whole milk 1 cup water 1/2 of a 12oz can of frozen orange juice concentrate 6 large ice cubes 1 teaspoon vanilla Throw it in a blender, ready to serve when the ice is fully blended.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://www.joshmedeski.com/posts/semantic-search-over-my-obsidian-vault-with-qmd/</id>
@@ -42,18 +66,6 @@
       <uri>https://www.joshmedeski.com</uri>
     </author>
     <summary xml:lang="en">How I index 5,000+ Obsidian notes on a Mac mini with qmd, keep the index fresh with launchd, and serve it as an MCP server my agents reach over Tailscale.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/11/30/bird-came-up-big-fish/</id>
-    <title xml:lang="en-us">Bird came up with a big fish. Made sure I didn’t steal it. It did look pretty good.</title>
-    <updated>2026-11-30T18:55:53.000Z</updated>
-    <published>2026-11-30T18:55:53.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/11/30/bird-came-up-big-fish/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/11/30/the-merry-misfits/</id>
@@ -78,18 +90,6 @@
       <uri>https://joshuamorris.info</uri>
     </author>
     <summary xml:lang="en">Friday night’s IndieWeb build day sent me looking for something to make. What I wanted was an entertaining 404, the kind of wrong turn I’d be glad to take on someone else’s website.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/11/29/berms-holding-enjoy/</id>
-    <title xml:lang="en-us">pier deteriorating, waves variable, berms holding, the people (and dogs) keep enjoying the beach</title>
-    <updated>2026-11-29T19:46:58.000Z</updated>
-    <published>2026-11-29T19:46:58.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/11/29/berms-holding-enjoy/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
   </entry>
   <entry>
     <id>https://joshbeard.com/photos/2026/IMG_2076_jpeg.html</id>
@@ -198,17 +198,5 @@
       <uri>https://joshtronic.com</uri>
     </author>
     <summary xml:lang="en">I&apos;m sick and tired of all of the cool kids porting things in Rust, so I&apos;ve decided to be as unoriginal as possible and jump on the bandwagon. Keep in mind, I&apos;ve never written a line of Rust and for a recent project, Cuppa, I opted for Go over Rust. This clearly positions me as an expert on porting things to Rust, change my mind. While I like Eleventy (11ty), I&apos;m highly suspicious of it being acqui</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://joshgr.com/writing/seedling-beta/</id>
-    <title xml:lang="en">Seedling 2.0 In Beta</title>
-    <updated>2026-11-20T00:00:00.000Z</updated>
-    <published>2026-11-20T00:00:00.000Z</published>
-    <link rel="alternate" href="https://joshgr.com/writing/seedling-beta/"/>
-    <author>
-      <name>Joshua Grant</name>
-      <uri>https://joshgr.com</uri>
-    </author>
-    <summary xml:lang="en">After a 7 year hiatus, I’m finally watering Seedling. Why did it take so long?</summary>
   </entry>
 </feed>
