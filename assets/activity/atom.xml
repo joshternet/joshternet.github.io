@@ -2,11 +2,23 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-05T09:03:34.728Z</updated>
+  <updated>2026-12-05T22:41:15.660Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry>
+    <id>https://joshbeard.com/photos/2026/IMG_2128_jpeg.html</id>
+    <title>Foggy December morning on the Cottonwood Creek Trail, Colorado Springs, Colorado. December 5, 2026. - Josh Beard</title>
+    <updated>2026-12-05T08:22:00.000Z</updated>
+    <published>2026-12-05T08:22:00.000Z</published>
+    <link rel="alternate" href="https://joshbeard.com/photos/2026/IMG_2128_jpeg.html"/>
+    <author>
+      <name>Josh Beard</name>
+      <uri>https://joshbeard.com</uri>
+    </author>
+    <summary>Foggy December morning on the Cottonwood Creek Trail, Colorado Springs, Colorado. December 5, 2026.</summary>
+  </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/04/worth-wandering-paperpino/</id>
     <title xml:lang="en">Worth Wandering: paperPino</title>
@@ -69,7 +81,7 @@
   </entry>
   <entry xml:lang="en-us">
     <id>https://joshuapsteele.com/notes/2026-12-03-1505/</id>
-    <title xml:lang="en-us">My wife got me a Chirp Contour decompression and massage roller table as an early Christmas present, and it is fantastic. It pairs well with Chirp’s 6-inch deep tissue wheel .</title>
+    <title xml:lang="en-us">My wife got me a Chirp Contour decompression and massage roller table as an early Christmas present, and it is fantastic. It pairs well with Chirp’s 6-inch deep tissue wheel.</title>
     <updated>2026-12-03T20:05:01.000Z</updated>
     <published>2026-12-03T20:05:01.000Z</published>
     <link rel="alternate" href="https://joshuapsteele.com/notes/2026-12-03-1505/"/>
@@ -77,7 +89,7 @@
       <name>Joshua P. Steele</name>
       <uri>https://joshuapsteele.com</uri>
     </author>
-    <summary xml:lang="en-us">My wife got me a Chirp Contour decompression and massage roller table as an early Christmas present, and it is fantastic. It pairs well with Chirp’s 6-inch deep tissue wheel.</summary>
+    <summary xml:lang="en-us">My wife got me a Chirp Contour decompression and massage roller table as an early Christmas present, and it is fantastic. It pairs well with Chirp’s 6-inch deep tissue wheel .</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/03/i-can-value-the-work-i-still-care-who-made-it/</id>
@@ -116,28 +128,16 @@
     <summary xml:lang="en">How I index 5,000+ Obsidian notes on a Mac mini with qmd, keep the index fresh with launchd, and serve it as an MCP server my agents reach over Tailscale.</summary>
   </entry>
   <entry>
-    <id>https://joshbeard.com/photos/2026/IMG_2076_jpeg.html</id>
-    <title>Downed tree on the Cottonwood Creek Trail, Colorado Springs, Colorado. November 29, 2026. - Josh Beard</title>
-    <updated>2026-11-29T07:53:00.000Z</updated>
-    <published>2026-11-29T07:53:00.000Z</published>
-    <link rel="alternate" href="https://joshbeard.com/photos/2026/IMG_2076_jpeg.html"/>
+    <id>https://chrisminnick.substack.com/p/theres-nothing-super-about-it</id>
+    <title>There’s nothing “super” about it</title>
+    <updated>2026-11-30T21:23:43.000Z</updated>
+    <published>2026-11-30T21:23:43.000Z</published>
+    <link rel="alternate" href="https://chrisminnick.substack.com/p/theres-nothing-super-about-it"/>
     <author>
-      <name>Josh Beard</name>
-      <uri>https://joshbeard.com</uri>
+      <name>Chris Minnick</name>
+      <uri>https://www.chrisminnick.com</uri>
     </author>
-    <summary>Downed tree on the Cottonwood Creek Trail, Colorado Springs, Colorado. November 29, 2026.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://joshsutphin.com/blog/december-2026-update.html</id>
-    <title xml:lang="en">Everything Happens So Much</title>
-    <updated>2026-11-29T03:44:07.000Z</updated>
-    <published>2026-11-29T03:44:07.000Z</published>
-    <link rel="alternate" href="https://joshsutphin.com/blog/december-2026-update.html"/>
-    <author>
-      <name>Josh Sutphin</name>
-      <uri>https://joshsutphin.com</uri>
-    </author>
-    <summary xml:lang="en">A blue wave, a bunch of events, and way too much AI. We&apos;re almost done with 2026!</summary>
+    <summary>AI is real, and super people are legitimately concerned.</summary>
   </entry>
   <entry>
     <id>https://joshleeb.com/logs/202611.html</id>
