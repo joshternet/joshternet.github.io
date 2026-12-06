@@ -2,11 +2,23 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-05T22:41:15.660Z</updated>
+  <updated>2026-12-06T08:54:52.025Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-au">
+    <id>https://joshwithers.blog/2026/12/06/well-thats-interesting-on-the-product-red-webpage.html</id>
+    <title xml:lang="en-au">Well, that’s interesting. Open Apple’s (RED) page on your iPhone and you’ll see a gallery of nine Ap...</title>
+    <updated>2026-12-06T06:39:18.000Z</updated>
+    <published>2026-12-06T06:39:18.000Z</published>
+    <link rel="alternate" href="https://joshwithers.blog/2026/12/06/well-thats-interesting-on-the-product-red-webpage.html"/>
+    <author>
+      <name>Josh Withers Blog</name>
+      <uri>https://joshwithers.blog</uri>
+    </author>
+    <summary xml:lang="en-au">Well, that’s interesting. Open Apple’s (RED) page on your iPhone and you’ll see a gallery of nine Apple Watch faces. One of them is Stripes, with diagonal bands of red, black, white and light grey. Ta...</summary>
+  </entry>
   <entry>
     <id>https://joshbeard.com/photos/2026/IMG_2128_jpeg.html</id>
     <title>Foggy December morning on the Cottonwood Creek Trail, Colorado Springs, Colorado. December 5, 2026. - Josh Beard</title>
@@ -18,6 +30,18 @@
       <uri>https://joshbeard.com</uri>
     </author>
     <summary>Foggy December morning on the Cottonwood Creek Trail, Colorado Springs, Colorado. December 5, 2026.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://joshsutphin.com/blog/new-release-we-were-here.html</id>
+    <title xml:lang="en">New Release: We Were Here</title>
+    <updated>2026-12-05T05:46:11.000Z</updated>
+    <published>2026-12-05T05:46:11.000Z</published>
+    <link rel="alternate" href="https://joshsutphin.com/blog/new-release-we-were-here.html"/>
+    <author>
+      <name>Josh Sutphin</name>
+      <uri>https://joshsutphin.com</uri>
+    </author>
+    <summary xml:lang="en">It&apos;s here to stay, they said. Don&apos;t get left behind.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/04/worth-wandering-paperpino/</id>
@@ -81,7 +105,7 @@
   </entry>
   <entry xml:lang="en-us">
     <id>https://joshuapsteele.com/notes/2026-12-03-1505/</id>
-    <title xml:lang="en-us">My wife got me a Chirp Contour decompression and massage roller table as an early Christmas present, and it is fantastic. It pairs well with Chirp’s 6-inch deep tissue wheel.</title>
+    <title xml:lang="en-us">My wife got me a Chirp Contour decompression and massage roller table as an early Christmas present, and it is fantastic. It pairs well with Chirp’s 6-inch deep tissue wheel .</title>
     <updated>2026-12-03T20:05:01.000Z</updated>
     <published>2026-12-03T20:05:01.000Z</published>
     <link rel="alternate" href="https://joshuapsteele.com/notes/2026-12-03-1505/"/>
@@ -89,7 +113,7 @@
       <name>Joshua P. Steele</name>
       <uri>https://joshuapsteele.com</uri>
     </author>
-    <summary xml:lang="en-us">My wife got me a Chirp Contour decompression and massage roller table as an early Christmas present, and it is fantastic. It pairs well with Chirp’s 6-inch deep tissue wheel .</summary>
+    <summary xml:lang="en-us">My wife got me a Chirp Contour decompression and massage roller table as an early Christmas present, and it is fantastic. It pairs well with Chirp’s 6-inch deep tissue wheel.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/03/i-can-value-the-work-i-still-care-who-made-it/</id>
@@ -127,17 +151,17 @@
     </author>
     <summary xml:lang="en">How I index 5,000+ Obsidian notes on a Mac mini with qmd, keep the index fresh with launchd, and serve it as an MCP server my agents reach over Tailscale.</summary>
   </entry>
-  <entry>
-    <id>https://chrisminnick.substack.com/p/theres-nothing-super-about-it</id>
-    <title>There’s nothing “super” about it</title>
-    <updated>2026-11-30T21:23:43.000Z</updated>
-    <published>2026-11-30T21:23:43.000Z</published>
-    <link rel="alternate" href="https://chrisminnick.substack.com/p/theres-nothing-super-about-it"/>
+  <entry xml:lang="en">
+    <id>https://joshsutphin.com/blog/december-2026-update.html</id>
+    <title xml:lang="en">Everything Happens So Much</title>
+    <updated>2026-11-29T03:44:07.000Z</updated>
+    <published>2026-11-29T03:44:07.000Z</published>
+    <link rel="alternate" href="https://joshsutphin.com/blog/december-2026-update.html"/>
     <author>
-      <name>Chris Minnick</name>
-      <uri>https://www.chrisminnick.com</uri>
+      <name>Josh Sutphin</name>
+      <uri>https://joshsutphin.com</uri>
     </author>
-    <summary>AI is real, and super people are legitimately concerned.</summary>
+    <summary xml:lang="en">A blue wave, a bunch of events, and way too much AI. We&apos;re almost done with 2026!</summary>
   </entry>
   <entry>
     <id>https://joshleeb.com/logs/202611.html</id>
@@ -198,17 +222,5 @@
       <uri>https://peira.dev</uri>
     </author>
     <summary xml:lang="en-us">My Proxmox guide was marked verified. Then I tested it word for word against two blank labs, and every chapter I covered broke. Here&apos;s what failed.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://joshtronic.com/2026/11/22/eleventy-rebuilt-rust/</id>
-    <title xml:lang="en">How I Rebuilt Eleventy in Rust with AI in One Week</title>
-    <updated>2026-11-22T00:00:00.000Z</updated>
-    <published>2026-11-22T00:00:00.000Z</published>
-    <link rel="alternate" href="https://joshtronic.com/2026/11/22/eleventy-rebuilt-rust/"/>
-    <author>
-      <name>Josh Sherman</name>
-      <uri>https://joshtronic.com</uri>
-    </author>
-    <summary xml:lang="en">I&apos;m sick and tired of all of the cool kids porting things in Rust, so I&apos;ve decided to be as unoriginal as possible and jump on the bandwagon. Keep in mind, I&apos;ve never written a line of Rust and for a recent project, Cuppa, I opted for Go over Rust. This clearly positions me as an expert on porting things to Rust, change my mind. While I like Eleventy (11ty), I&apos;m highly suspicious of it being acqui</summary>
   </entry>
 </feed>
