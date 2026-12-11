@@ -9,6 +9,7 @@ import {
   classifyElsewhereHost,
   elsewhereHostCatalog,
   elsewhereLabel,
+  elsewhereProfileUrl,
   githubApiHeaders,
   githubProfileDisplayName,
   isElsewhereProfileUrl,
@@ -136,6 +137,42 @@ test("sanitizeElsewhere keeps host-discovered social profiles without rel=me", a
       label: "X",
     },
   ]);
+});
+
+test("sanitizeElsewhere points Substack icons at the publication, not its feed", async () => {
+  const result = await sanitizeElsewhere(
+    [
+      { href: "https://chrisminnick.substack.com/feed", me: false },
+      { href: "https://chrisminnick.substack.com/", me: false },
+    ],
+    { lookup: fakeLookup() },
+  );
+
+  assert.deepEqual(result, [
+    {
+      url: "https://chrisminnick.substack.com/",
+      network: "substack",
+      label: "Substack",
+    },
+  ]);
+});
+
+test("elsewhereProfileUrl rewrites Substack feed paths only", () => {
+  for (const feedPath of ["/feed", "/feed/", "/rss", "/feed.xml"]) {
+    assert.equal(
+      elsewhereProfileUrl(
+        new URL(`https://chrisminnick.substack.com${feedPath}?x=1`),
+        "substack",
+      ).href,
+      "https://chrisminnick.substack.com/",
+    );
+  }
+
+  const post = new URL("https://chrisminnick.substack.com/p/feed");
+  assert.equal(elsewhereProfileUrl(post, "substack"), post);
+
+  const other = new URL("https://example.tumblr.com/feed");
+  assert.equal(elsewhereProfileUrl(other, "tumblr"), other);
 });
 
 test("sanitizeElsewhere drops non-me self-referral friend social links", async () => {

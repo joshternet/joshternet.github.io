@@ -7,6 +7,8 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ### Fixed
 
+- **Substack icon links to the publication:** A Network card's Substack icon
+  now opens the Substack page instead of its RSS feed.
 - **Button images folder allowed:** The site test no longer fails when
   `assets/buttons` exists. It still blocks the retired button PNG files.
 - **No screenshot attempts for PDFs:** Work screenshots skip `.pdf` links such

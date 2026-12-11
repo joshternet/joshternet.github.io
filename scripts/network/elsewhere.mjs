@@ -550,6 +550,24 @@ function isSelfReferralElsewhere(url, participantOrigin) {
   return Boolean(primary) && source === primary;
 }
 
+const SUBSTACK_FEED_PATH = /^\/(?:feed|rss)(?:\.xml)?\/?$/i;
+
+/**
+ * Elsewhere icons point at a profile page, not a machine-readable feed.
+ * A Substack feed URL (`/feed`, `/rss`, `/feed.xml`) becomes the publication
+ * home page on the same host.
+ * @param {URL} url
+ * @param {string} network
+ * @returns {URL}
+ */
+export function elsewhereProfileUrl(url, network) {
+  if (network !== "substack" || !SUBSTACK_FEED_PATH.test(url.pathname)) {
+    return url;
+  }
+
+  return new URL("/", url.origin);
+}
+
 /**
  * Validates and classifies elsewhere links for publication.
  * Accepts `rel="me"` ads and catalog social profile links without rel.
@@ -617,21 +635,22 @@ export async function sanitizeElsewhere(
     }
 
     try {
-      const url = await assertPublicURL(parsed.href, {
+      const publicUrl = await assertPublicURL(parsed.href, {
         lookup,
         cache,
       });
+
+      if (isNewsletterHost(publicUrl.hostname)) {
+        continue;
+      }
+
+      const network = classifyElsewhereHost(publicUrl.hostname);
+      const url = elsewhereProfileUrl(publicUrl, network);
       const normalized = url.href;
 
       if (seenUrls.has(normalized)) {
         continue;
       }
-
-      if (isNewsletterHost(url.hostname)) {
-        continue;
-      }
-
-      const network = classifyElsewhereHost(url.hostname);
 
       // Share/submit chrome must never become a card icon—even with rel=me.
       if (
