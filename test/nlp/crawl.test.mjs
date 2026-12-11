@@ -1809,6 +1809,14 @@ test("crawlOrigin: outbound link without rel/classNames fires || [] (L490-491)",
             ),
         };
       }
+      if (u.endsWith("/robots.txt")) {
+        return {
+          ok: false,
+          status: 404,
+          headers: new Headers({ "content-type": "text/plain" }),
+          arrayBuffer: async () => Buffer.from(""),
+        };
+      }
       throw new Error(`mock-fetch: unregistered ${u}`);
     };
     const result = await crawlOrigin(origin, { cache });
@@ -1871,9 +1879,10 @@ test("crawlOrigin: empty options object fires options.cache || new Map() (L364)"
         arrayBuffer: async () => Buffer.from(""),
       };
     };
-    // Pass empty options (no cache key) → options.cache = undefined → || new Map() fires
-    const result = await crawlOrigin(origin, {});
-    assert.equal(result.origin, origin);
+    // Pass empty options (no cache key) → options.cache = undefined → || new Map() fires.
+    // The fresh cache has no resolved hosts, so robots.txt cannot be read and
+    // the crawl defers rather than treating the failure as allow-all.
+    await assert.rejects(() => crawlOrigin(origin, {}), /robots deferred/);
   } finally {
     restore();
   }
@@ -2206,6 +2215,12 @@ test("crawlOrigin: custom child budgets and slashpages catch path", async () => 
       maxTopicHubChildren: 1,
       maxContentIndexChildren: 1,
       robotsGate: {
+        outcomeForOrigin: async () => ({
+          decision: "apply",
+          reason: "robots-fetched",
+          body: "User-agent: *\nAllow: /\n",
+          status: 200,
+        }),
         bodyForOrigin: async () => "User-agent: *\nAllow: /\n",
         allows: async (href) => {
           if (String(href).includes("slashpages")) {
@@ -2366,4 +2381,81 @@ test("seedUrlsFromSitemaps without gate uses robotsBody path checks", async () =
   } finally {
     restore();
   }
+});
+
+/**
+ * Runs crawlOrigin against an origin whose robots.txt request is answered by
+ * `robots`, recording every other URL that was fetched.
+ * @param {(href: string) => unknown} robots - Returns a fetch response or throws.
+ * @returns {Promise<{ error: unknown, pages: unknown[], fetched: string[] }>}
+ */
+async function crawlWithRobotsResponse(robots) {
+  const origin = "https://robotsdefer.example";
+  const cache = dnsCache(["robotsdefer.example"]);
+  /** @type {string[]} */
+  const fetched = [];
+  install();
+  try {
+    // External HTTP boundary — real fetch replaced by mock stub
+    globalThis.fetch = async (url) => {
+      const href = String(url);
+      if (href.endsWith("/robots.txt")) {
+        return robots(href);
+      }
+      fetched.push(href);
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "text/html" }),
+        arrayBuffer: async () => Buffer.from(SIMPLE_HTML(href)),
+      };
+    };
+    try {
+      const result = await crawlOrigin(origin, { cache });
+      return { error: null, pages: result.pages, fetched };
+    } catch (error) {
+      return { error, pages: [], fetched };
+    }
+  } finally {
+    restore();
+  }
+}
+
+test("crawlOrigin: an unreadable robots.txt defers the crawl instead of allowing everything", async () => {
+  const outcomes = {
+    "transport failure": () => {
+      throw new Error("connection reset");
+    },
+    "rate limited": () => ({
+      ok: false,
+      status: 429,
+      headers: new Headers({ "content-type": "text/plain" }),
+      arrayBuffer: async () => Buffer.from(""),
+    }),
+    forbidden: () => ({
+      ok: false,
+      status: 403,
+      headers: new Headers({ "content-type": "text/plain" }),
+      arrayBuffer: async () => Buffer.from(""),
+    }),
+  };
+
+  for (const [label, robots] of Object.entries(outcomes)) {
+    const result = await crawlWithRobotsResponse(robots);
+
+    assert.match(String(result.error), /robots deferred/, label);
+    assert.deepEqual(result.fetched, [], label);
+  }
+});
+
+test("crawlOrigin: a missing robots.txt still allows the crawl", async () => {
+  const result = await crawlWithRobotsResponse(() => ({
+    ok: false,
+    status: 404,
+    headers: new Headers({ "content-type": "text/plain" }),
+    arrayBuffer: async () => Buffer.from("Not found"),
+  }));
+
+  assert.equal(result.error, null);
+  assert.ok(result.pages.length > 0);
 });

@@ -7,6 +7,24 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ### Fixed
 
+- **No screenshot attempts for PDFs:** Work screenshots skip `.pdf` links such
+  as sheet music. Headless Chromium downloads PDFs instead of rendering them,
+  so every attempt failed and the same items stayed pending on every sync.
+
+- **Unreadable robots.txt no longer allows a crawl:** `nlp:sync` read a
+  robots.txt it could not fetch (timeout, 401, 403, 429, 5xx) as an empty file,
+  which allows every path, so a site the network sync had backed off from was
+  still crawled. The crawl now defers that origin and keeps its previous data,
+  like the network sync does. A missing robots.txt (404 or 410) still allows.
+  The network sync also no longer reports an unreadable robots.txt as
+  “robots.txt disallows”: it says the file could not be read and why.
+
+- **Hub excluded from crawling:** `network:sync` no longer visits
+  joshternet.org: no homepage visit, screenshot, feed probe, or blogroll
+  fetch, so the “blogroll fetch failed … joshternet.opml” error is gone. The
+  hub's existing entry and screen capture are kept as published, and its
+  capture age no longer makes the preflight report a sync as due.
+
 - **Legal pages and business nav in Showcase:** Homepage links such as
   `/privacy-policy/`, `/terms-of-service/`, `/locations/`, `/pricing/`,
   `/services/`, and `/vendors/` are site chrome, so the homepage harvest no

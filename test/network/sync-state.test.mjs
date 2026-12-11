@@ -589,3 +589,41 @@ test("needsScreenshotCapture: defaults currentTime when options omit it", async 
     true,
   );
 });
+
+test("registryNeedsSync ignores capture age for crawl-excluded origins", () => {
+  const now = Date.parse("2026-09-15T20:00:00Z");
+  const hub = participating({ origin: "https://joshternet.org" });
+  const other = participating({ origin: "https://joshua.example" });
+  const staleHub = { ...hub, captured_at: "2026-01-01T00:00:00Z" };
+  const freshOther = { ...other, captured_at: "2026-09-15T19:00:00Z" };
+
+  assert.equal(
+    registryNeedsSync([hub, other], [staleHub, freshOther], now),
+    false,
+  );
+  assert.equal(
+    registryNeedsSync(
+      [hub, other],
+      [staleHub, { ...freshOther, captured_at: "2026-01-01T00:00:00Z" }],
+      now,
+    ),
+    true,
+  );
+});
+
+test("registryNeedsSync still tracks registry changes for crawl-excluded origins", () => {
+  const now = Date.parse("2026-09-15T20:00:00Z");
+  const hub = participating({
+    origin: "https://joshternet.org",
+    identity: "declined",
+  });
+  const staleHub = {
+    ...participating({
+      origin: "https://joshternet.org",
+      identity: "affirmed",
+    }),
+    captured_at: "2026-01-01T00:00:00Z",
+  };
+
+  assert.equal(registryNeedsSync([hub], [staleHub], now), true);
+});

@@ -22,6 +22,7 @@ import {
   isCreativeCreditSourcePage,
   isHubDirectoryLink,
   isHubDirectoryPage,
+  isCrawlExcludedOrigin,
   isHubParticipantOrigin,
   isParticipationDeclarationPath,
   originsFromLinkUrls,
@@ -1984,4 +1985,13 @@ test("homepage edges merge into aggregateConnectionEdges with crawl edges", () =
         edge.to === "https://www.chrisminnick.com",
     ),
   );
+});
+
+test("isCrawlExcludedOrigin excludes the Joshternet hub only", () => {
+  assert.equal(isCrawlExcludedOrigin("https://joshternet.org"), true);
+  assert.equal(isCrawlExcludedOrigin("https://www.joshternet.org"), true);
+  assert.equal(isCrawlExcludedOrigin("https://joshua.example"), false);
+  assert.equal(isCrawlExcludedOrigin("https://joshternet.org.example"), false);
+  assert.equal(isCrawlExcludedOrigin(""), false);
+  assert.equal(isCrawlExcludedOrigin(null), false);
 });
