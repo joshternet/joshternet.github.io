@@ -824,13 +824,57 @@ video {
   /* The motif hangs in the top-right and does not take layout space.
      Keep the title and the paragraphs beside it clear of that drawing.
      70ch is resolved against each element's own font, so a display
-     heading or deck would otherwise grow into the motif. */
+     heading or deck would otherwise grow into the motif.
+     Discovery surfaces opt out below so full-bleed grids are not
+     gutted by motif clearance. */
   .prose > h1,
   .prose > h1 ~ p:not(h2 ~ p) {
     max-width: min(
       40rem,
       calc(100% - clamp(16rem, 24vw, 22rem) - var(--space-7))
     );
+  }
+
+  .page--home .prose > h1,
+  .page--home .prose > h1 ~ p:not(h2 ~ p),
+  .page--join .prose > h1,
+  .page--network .prose > h1,
+  .page--wander .prose > h1,
+  .page--connections .prose > h1,
+  .page--showcase .prose > h1,
+  .page--friends .prose > h1,
+  .page--activity .prose > h1,
+  .page--seeking .prose > h1,
+  .page--events .prose > h1,
+  .page--search .prose > h1 {
+    max-width: none;
+  }
+
+  .page--join .prose > h1 ~ p:not(h2 ~ p),
+  .page--network .prose > h1 ~ p:not(h2 ~ p),
+  .page--wander .prose > h1 ~ p:not(h2 ~ p),
+  .page--connections .prose > h1 ~ p:not(h2 ~ p),
+  .page--showcase .prose > h1 ~ p:not(h2 ~ p),
+  .page--friends .prose > h1 ~ p:not(h2 ~ p),
+  .page--activity .prose > h1 ~ p:not(h2 ~ p),
+  .page--seeking .prose > h1 ~ p:not(h2 ~ p),
+  .page--events .prose > h1 ~ p:not(h2 ~ p),
+  .page--search .prose > h1 ~ p:not(h2 ~ p) {
+    max-width: 62ch;
+  }
+
+  .page--join .site-main::before,
+  .page--network .site-main::before,
+  .page--wander .site-main::before,
+  .page--connections .site-main::before,
+  .page--showcase .site-main::before,
+  .page--friends .site-main::before,
+  .page--activity .site-main::before,
+  .page--seeking .site-main::before,
+  .page--events .site-main::before,
+  .page--search .site-main::before {
+    inset-block-start: 24rem;
+    opacity: 0.5;
   }
 
   /* The connections tally sits above the full-width graph, not in the
@@ -880,13 +924,13 @@ video {
   content: "";
 }
 
-@media (min-width: 75rem) {
+/* Side-by-side brand mark + copy from tablet landscape up. */
+@media (min-width: 48rem) {
   .page--home .prose {
     display: grid;
-    max-width: none;
     grid-template-columns:
-      minmax(0, var(--reading-width))
-      minmax(17rem, 1fr);
+      minmax(0, 1fr)
+      minmax(14rem, min(32rem, 42%));
     column-gap: clamp(var(--space-7), 7vw, var(--space-9));
   }
 
@@ -917,6 +961,15 @@ video {
   .page--home .site-main::before {
     inset-block-start: 24rem;
     opacity: 0.5;
+  }
+
+  .page--home .prose > .home-new-arrivals,
+  .page--home .prose > .home-meet__grid,
+  .page--home .prose > .home-activity__list,
+  .page--home .prose > .home-connections,
+  .page--home .prose > .home-join,
+  .page--home .prose > .network-empty {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1115,17 +1168,6 @@ video {
 @media (min-width: 44rem) {
   .home-join {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 75rem) {
-  .page--home .prose > .home-new-arrivals,
-  .page--home .prose > .home-new-arrivals__grid,
-  .page--home .prose > .home-meet__grid,
-  .page--home .prose > .home-activity__list,
-  .page--home .prose > .home-join,
-  .page--home .prose > .network-empty {
-    grid-column: 1 / -1;
   }
 }
 
@@ -1538,13 +1580,39 @@ ol.content-discovery-flow > li > span {
   white-space: nowrap !important;
 }
 
+/*
+ * Home and interactive discovery surfaces use the full shell so card grids
+ * and graphs are not trapped in the reading column. Brand/intro copy keeps
+ * a reading measure below.
+ */
+.page--home .prose,
+.page--join .prose,
 .page--network .prose,
-.page--wander .prose {
+.page--wander .prose,
+.page--connections .prose,
+.page--showcase .prose,
+.page--friends .prose,
+.page--activity .prose,
+.page--seeking .prose,
+.page--events .prose,
+.page--search .prose {
   max-width: none;
 }
 
+.page--home .prose > h1 ~ p:not(h2 ~ p) {
+  max-width: var(--reading-width);
+}
+
+.page--join .prose > h1 + p,
 .page--network .prose > h1 + p,
-.page--wander .prose > h1 + p {
+.page--wander .prose > h1 + p,
+.page--connections .prose > h1 + p,
+.page--showcase .prose > h1 + p,
+.page--friends .prose > h1 + p,
+.page--activity .prose > h1 + p,
+.page--seeking .prose > h1 + p,
+.page--events .prose > h1 + p,
+.page--search .prose > h1 + p {
   max-width: 62ch;
 }
 

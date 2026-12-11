@@ -6028,3 +6028,117 @@ test("Showcase category hygiene: utility, graphics hub, music index, year albums
     "https://artlung.com/speaking/#front-end-study-hall-057",
   );
 });
+
+test("showcaseKindForItem files /design/ works with posters under art", () => {
+  // Poster and artwork galleries live at /design/<slug>/ without categories.
+  assert.equal(
+    showcaseKindForItem({
+      content_type: "project",
+      url: "https://joshua.example/design/top-gun-maverick/",
+      title: "Top Gun: Maverick",
+      image: "https://joshua.example/assets/activity/posters/top-gun.webp",
+    }),
+    "art",
+  );
+  assert.equal(
+    showcaseKindForItem({
+      content_type: "other",
+      url: "https://joshua.example/design/goodfellas/",
+      title: "Goodfellas",
+    }),
+    "art",
+  );
+});
+
+test("showcaseKindForItem keeps explicit design categories under design", () => {
+  assert.equal(
+    showcaseKindForItem({
+      content_type: "project",
+      url: "https://joshua.example/design/top-gun-maverick/",
+      title: "Top Gun: Maverick",
+      categories: ["design"],
+    }),
+    "design",
+  );
+});
+
+test("creativePathKind still maps the /design/ root to design", () => {
+  assert.equal(
+    creativePathKind("https://joshua.example/design/logo/"),
+    "design",
+  );
+});
+
+test("buildShowcaseItems lists /design/ poster works under art", () => {
+  const items = buildShowcaseItems(
+    [
+      {
+        content_type: "project",
+        url: "https://joshua.example/design/top-gun-maverick/",
+        site_origin: "https://joshua.example",
+        title: "Top Gun: Maverick",
+        summary: "Film poster with Tom Cruise near a car and three jets.",
+        image: "https://joshua.example/assets/activity/posters/top-gun.webp",
+        source: {
+          kind: "creative-index",
+          page: "https://joshua.example/design/",
+        },
+      },
+    ],
+    10,
+  );
+
+  assert.equal(items.length, 1);
+  assert.equal(items[0].title, "Top Gun: Maverick");
+  assert.equal(items[0].kind, "art");
+});
+
+test("showcaseKindForItem files /design/ works under art for every content type", () => {
+  // Same URL must not flip between Art and Design based on harvest typing.
+  for (const contentType of ["project", "other", "article", "collection"]) {
+    assert.equal(
+      showcaseKindForItem({
+        content_type: contentType,
+        url: "https://joshua.example/design/top-gun-maverick/",
+        title: "Top Gun: Maverick",
+      }),
+      "art",
+      contentType,
+    );
+  }
+});
+
+test("showcaseItemHasSubstance requires a poster for /design/ art works", () => {
+  const work = {
+    content_type: "project",
+    url: "https://joshua.example/design/top-gun-maverick/",
+    title: "Top Gun: Maverick",
+    summary: "Film poster with Tom Cruise near a car and three jets.",
+  };
+
+  assert.equal(showcaseItemHasSubstance(work), false);
+  assert.equal(
+    showcaseItemHasSubstance({
+      ...work,
+      image: "https://joshua.example/assets/activity/posters/top-gun.webp",
+    }),
+    true,
+  );
+});
+
+test("isOutsideCreativeDatingWindow keeps gating portfolio-sourced /design/ rows by raw path", () => {
+  // Art display kind must not exempt agency portfolio rows from the dating
+  // window: archive gating is keyed on the raw creative path.
+  assert.equal(
+    isOutsideCreativeDatingWindow(
+      {
+        content_type: "project",
+        url: "https://joshua.example/design/client-site/",
+        title: "Client site",
+        source_kind: "portfolio",
+      },
+      new Date("2026-12-10T00:00:00.000Z"),
+    ),
+    true,
+  );
+});

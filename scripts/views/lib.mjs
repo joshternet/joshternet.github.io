@@ -1543,12 +1543,15 @@ export function isPastEducationShowcaseEvent(item, now = new Date()) {
 
 /**
  * Kind for a Showcase card from content_type, categories, and creative path.
- * CSS Battle recordings join podcasts and live streams.
+ * CSS Battle recordings join podcasts and live streams. Path-derived `design`
+ * is filed under `art` at every return site (see
+ * {@link showcaseKindFromCreativePath}); only explicit design categories keep
+ * the `design` kind.
  * @param {Record<string, unknown>} item
  * @returns {string}
  */
 export function showcaseKindForItem(item) {
-  const fromPath = creativePathKind(item.url);
+  const fromPath = showcaseKindFromCreativePath(creativePathKind(item.url));
 
   if (String(item.content_type) === "event") {
     return isEducationGatheringItem(item) ? "education" : "other";
@@ -1609,6 +1612,25 @@ export function showcaseKindForItem(item) {
   }
 
   return fromPath || fromType;
+}
+
+/**
+ * Showcase kind for a creative path kind. `/design/<work>/` pages are poster
+ * and artwork galleries, so path-derived `design` files under Art; the
+ * `design` kind stays for works whose categories say so. Art cards need an
+ * https poster (see `showcaseItemHasSubstance`), so imageless `/design/` works
+ * are not listed.
+ *
+ * Only Showcase display kind uses this mapping. Gates keyed on the raw path
+ * (`isOutsideCreativeDatingWindow` / `isProjectArchiveShowcaseRow`, and the
+ * lone photo/art URL check) intentionally keep calling `creativePathKind`, so
+ * portfolio-sourced `/design/` rows are still dated like other archives and
+ * poster galleries are not mistaken for lone artwork URLs.
+ * @param {string} pathKind - Result of `creativePathKind`.
+ * @returns {string} The Showcase kind for that path kind.
+ */
+function showcaseKindFromCreativePath(pathKind) {
+  return pathKind === "design" ? "art" : pathKind;
 }
 
 /**

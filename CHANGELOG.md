@@ -7,6 +7,35 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ### Fixed
 
+- **Index-card titles:** Creative index harvest reads the work name from the
+  card's microformats `p-name` (the first non-empty one that is not a nested
+  author `h-card`) and ignores hidden elements, comments, and `<time>` dates,
+  parsed with Cheerio so nested markup, unquoted attributes, and optional end
+  tags behave like a browser. Poster cards such as
+  `/design/top-gun-maverick/` publish “Top Gun: Maverick” rather than
+  “18 Oct 2022 Film Poster Top Gun: Maverick 2022”, which had failed
+  `nlp:validate` as portfolio-numbered chrome. Year-only cards keep their year.
+- **Homepage Welcome:** The home Welcome / New arrivals strip always shows the
+  three newest promoted members by first participation, however long ago they
+  joined, instead of only the last 14 days. Members with a missing, invalid, or
+  future join date are skipped; identical join instants resolve by origin
+  (A to Z), and ordering compares the join instant, not the timezone text.
+  Copy now says “newest” instead of “recent”.
+- **Design works in Showcase:** Poster and artwork pages under `/design/<work>/`
+  file under Art whatever their harvested content type; the Design kind stays
+  for works whose categories say design. Art cards need an https poster, so a
+  `/design/` work without one is not listed. Portfolio-sourced `/design/` rows
+  keep the same dating window as other archives.
+- **Fluid home and discovery shells:** Home prose uses the full shell at every
+  width (reading measure only on brand intro copy). Brand artwork sits beside
+  the title from 48rem up with balanced columns, so tablet widths no longer
+  leave a dead right gutter. Discovery pages keep full-bleed grids and, from
+  75rem up, skip motif title clearance (motif fades like home) so Join,
+  Connections, Showcase, Network, and related hubs stay fluid mobile→desktop.
+- **Homepage Showcase strip:** Restore the horizontal fixed-width creative
+  card strip on the homepage after #109 accidentally switched it to the
+  `/showcase/` multi-column grid. Meet/Welcome network cards stay max three
+  across.
 - **Fetch-cache prune test:** Round-trip coverage pins `cachedAt` on every
   fixture entry so prune assertions do not depend on wall-clock “now.”
 - **Network card display titles:** Curated overrides publish Joshua Galinato

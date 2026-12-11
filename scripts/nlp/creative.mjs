@@ -13,6 +13,7 @@ import { projectsFromToolIndexes } from "./appearances.mjs";
 import { contentIdentityKey, publishedAtFromPageHtml } from "./content.mjs";
 import { isDirectoryIndexPath } from "./page-role.mjs";
 import { buildTopicEvidence } from "./evidence.mjs";
+import { loadHtml } from "./structured-html.mjs";
 import {
   decodeHrefForParse,
   firstMeaningfulParagraphFromHtml,
@@ -117,6 +118,143 @@ export function splitIndexLinkTitleAndTagline(rawTitle) {
   }
 
   return { title: name, summary: tagline };
+}
+
+/**
+ * CSS selector for `p-name` elements that belong to a nested microformat (an
+ * author `h-card`, a cited `h-cite`, …) rather than to the card itself.
+ * @type {string}
+ */
+const NESTED_MICROFORMAT_SELECTOR =
+  ".p-author, .h-card, .h-cite, .h-entry, .h-event, .h-review";
+
+/**
+ * Elements that start a new visual line, so adjacent text never glues together
+ * when a `p-name` title is flattened.
+ * @type {ReadonlySet<string>}
+ */
+const BLOCK_TAGS = new Set([
+  "address",
+  "article",
+  "aside",
+  "blockquote",
+  "br",
+  "dd",
+  "div",
+  "dl",
+  "dt",
+  "figcaption",
+  "figure",
+  "footer",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "header",
+  "hr",
+  "li",
+  "main",
+  "nav",
+  "ol",
+  "p",
+  "section",
+  "table",
+  "td",
+  "th",
+  "tr",
+  "ul",
+]);
+
+/**
+ * Appends the visible text under `node` to `parts`. Comments, scripts, and
+ * styles are skipped because only text and ordinary element nodes are walked.
+ * @param {{ type: string, data?: string, name?: string, children?: unknown[] }} node
+ * @param {{ glueInline: boolean, skipTime: boolean }} options - `glueInline`
+ *   keeps inline markup (`Go<b>od</b>fellas`) in one word; otherwise every tag
+ *   separates words. `skipTime` leaves `<time>` text out.
+ * @param {string[]} parts - Output accumulator.
+ * @returns {void}
+ */
+function collectVisibleText(node, options, parts) {
+  if (node.type === "text") {
+    parts.push(node.data ?? "");
+    return;
+  }
+
+  if (node.type !== "tag" || (options.skipTime && node.name === "time")) {
+    return;
+  }
+
+  const separate = !options.glueInline || BLOCK_TAGS.has(String(node.name));
+
+  if (separate) {
+    parts.push(" ");
+  }
+
+  for (const child of /** @type {Array<typeof node>} */ (node.children ?? [])) {
+    collectVisibleText(child, options, parts);
+  }
+
+  if (separate) {
+    parts.push(" ");
+  }
+}
+
+/**
+ * Normalized visible text of DOM nodes. Dates in `<time>` are left out unless
+ * they are all the nodes contain (a year-only album card is still a title).
+ * @param {Array<{ type: string, data?: string, name?: string, children?: unknown[] }>} nodes
+ * @param {boolean} glueInline - See {@link collectVisibleText}.
+ * @returns {string} Whitespace-normalized text, or an empty string.
+ */
+function visibleNodesText(nodes, glueInline) {
+  const textOf = (/** @type {boolean} */ skipTime) => {
+    const parts = /** @type {string[]} */ ([]);
+
+    for (const node of nodes) {
+      collectVisibleText(node, { glueInline, skipTime }, parts);
+    }
+
+    // The parser already decoded entities; escape `&` so normalization (which
+    // decodes entities again) returns the text exactly once-decoded.
+    return normalizeExtractedText(parts.join("").replace(/&/g, "&amp;"));
+  };
+
+  return textOf(true) || textOf(false);
+}
+
+/**
+ * Visible work title from an index-card anchor. Microformats cards (`h-entry`)
+ * wrap the real name in `p-name` and add hidden publish dates, category
+ * labels, and years in the same anchor. The first non-empty `p-name` that
+ * belongs to the card wins; without one, the visible text (hidden elements
+ * removed) is used. Parsed with Cheerio so quoting, nesting, and optional end
+ * tags behave like a browser.
+ * @param {string} anchorInnerHtml - Inner HTML of the matched `<a>` element.
+ * @returns {string} Normalized title text, or an empty string when none remains.
+ * @example
+ * indexLinkWorkTitle('<p hidden><time>18 Oct 2022</time></p><span class="p-name">Goodfellas</span>')
+ * // "Goodfellas"
+ */
+function indexLinkWorkTitle(anchorInnerHtml) {
+  const $ = loadHtml(anchorInnerHtml);
+  $("[hidden]").remove();
+
+  for (const element of $(".p-name").toArray()) {
+    if ($(element).closest(NESTED_MICROFORMAT_SELECTOR).length > 0) {
+      continue;
+    }
+
+    const title = visibleNodesText([element], true);
+
+    if (title) {
+      return title;
+    }
+  }
+
+  return visibleNodesText($("body").contents().toArray(), false);
 }
 
 /** Quoted or unquoted href (minified or Prettier-wrapped member HTML). */
@@ -1216,7 +1354,7 @@ export function creativeItemsFromIndexLinks(
   ) {
     const href = decodeHrefForParse(match[2] ?? match[3] ?? match[4]);
     const url = absoluteUrl(href, pageUrl);
-    const rawTitle = normalizeExtractedText(match[6].replace(/<[^>]+>/g, " "));
+    const rawTitle = indexLinkWorkTitle(match[6]);
 
     if (
       !url ||
