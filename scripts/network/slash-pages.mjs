@@ -132,6 +132,50 @@ const SHOWCASE_CHROME_EXTRA_SEGMENTS = new Set([
   // German legal chrome (privacy / imprint).
   "datenschutz",
   "impressum",
+  // Digital gardens are note collections, like /notes/ and /reading/.
+  "digital-garden",
+  "garden",
+  // Article libraries (celebrant guides, how-tos), not creative work.
+  "resources",
+  // Legal and policy pages (not only the bare /privacy/ and /terms/ labels).
+  "privacy-policy",
+  "privacy-notice",
+  "privacy-statement",
+  "terms-of-service",
+  "terms-of-use",
+  "terms-and-conditions",
+  "terms-conditions",
+  "cookie-policy",
+  "cookies",
+  "disclaimer",
+  "accessibility",
+  "accessibility-statement",
+  "refund-policy",
+  "returns-policy",
+  "shipping-policy",
+  // Business / service-site navigation (photographers, studios, freelancers):
+  // listings of areas, rates, vendors, and enquiry flows are not creative work.
+  "faqs",
+  "locations",
+  "location",
+  "service-areas",
+  "services",
+  "pricing",
+  "price",
+  "prices",
+  "vendors",
+  "testimonials",
+  "enquire",
+  "enquiries",
+  "inquire",
+  "inquiry",
+  "booking",
+  "bookings",
+  // Log, journal, and design hubs list entries; they are not works themselves.
+  "logs",
+  "log",
+  "journal",
+  "designs",
   // Directories of works. The index is not itself a Showcase project.
   "speaking",
   "talks",
@@ -141,6 +185,20 @@ const SHOWCASE_CHROME_EXTRA_SEGMENTS = new Set([
   "collections",
   "tools",
 ]);
+
+/**
+ * Drops hyphens and underscores so spelling variants of a nav label match
+ * (`hire-me`, `hire_me`, and `hireme` are the same page).
+ * @param {string} segment - Lowercased path segment.
+ * @returns {string} The segment without `-` and `_`.
+ */
+function compactSegment(segment) {
+  return segment.replace(/[-_]/g, "");
+}
+
+const SHOWCASE_CHROME_EXTRA_COMPACT = new Set(
+  [...SHOWCASE_CHROME_EXTRA_SEGMENTS].map(compactSegment),
+);
 
 const IDENTITY_SLASH_SET = new Set(
   IDENTITY_SLASH_PATHS.map((path) => path.replace(/\/+$/, "").toLowerCase()),
@@ -167,19 +225,21 @@ export function isShowcaseChromePath(pathnameOrUrl) {
     return false;
   }
 
-  const normalized = `/${pathname
+  const lowered = `/${pathname
     .replace(/^\/+/, "")
     .replace(/\/+$/, "")
     .toLowerCase()}`;
 
-  if (normalized === "/") {
+  if (lowered === "/") {
     return false;
   }
 
-  if (/\.(xml|json|atom)$/i.test(normalized)) {
+  if (/\.(xml|json|atom)$/i.test(lowered)) {
     return true;
   }
 
+  // Hand-written static sites link pages as `posts.html`; match them by name.
+  const normalized = lowered.replace(/\.html?$/, "");
   const parts = normalized.split("/").filter(Boolean);
 
   // normalized === "/" already returned; parts is non-empty here.
@@ -191,7 +251,10 @@ export function isShowcaseChromePath(pathnameOrUrl) {
     const segment = parts[0];
     const asPath = `/${segment}`;
 
-    if (SHOWCASE_CHROME_EXTRA_SEGMENTS.has(segment)) {
+    if (
+      SHOWCASE_CHROME_EXTRA_SEGMENTS.has(segment) ||
+      SHOWCASE_CHROME_EXTRA_COMPACT.has(compactSegment(segment))
+    ) {
       return true;
     }
 

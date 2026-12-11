@@ -7,6 +7,27 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ### Fixed
 
+- **Legal pages and business nav in Showcase:** Homepage links such as
+  `/privacy-policy/`, `/terms-of-service/`, `/locations/`, `/pricing/`,
+  `/services/`, and `/vendors/` are site chrome, so the homepage harvest no
+  longer stores them as projects and Showcase no longer lists ones already
+  stored. Nav labels match with or without hyphens and underscores, so
+  `/hireme`, `/hire-me`, and `/hire_me` are all chrome. The homepage harvest
+  also skips links that appear only in page chrome (navigation, banner,
+  footer, and aside landmarks, and page-level headers and footers), such as a
+  “Digital Garden” menu entry or a footer “Seasonal Calendar” link; product
+  shelves and links that also appear in page content are unaffected. Rows
+  stored from earlier homepage harvests must be seen again on the next
+  successful crawl or they leave the content cache, so stale navigation rows
+  clear on the next sync. `/digital-garden/` and `/garden/` are note
+  collections, not projects. `/resources/` is an article library, not a
+  creative section: it is no longer a creative-index path, so its articles
+  (for example “How to Become a Marriage Celebrant in Australia”) stay out of
+  Showcase, and a bare `/resources/` link is site chrome. Homepage links whose only poster is an image that other pages on the
+  same site also use (the site-wide social card, as on “Content” and
+  “Wallpapers”) are generic section pages and no longer appear in Showcase. Pages linked as `posts.html`, `logs.html`, or `hire-me.html` now match
+  site-chrome names like their folder-style versions, and `/logs/`, `/log/`,
+  `/journal/`, and `/designs/` are index pages, not projects.
 - **Index-card titles:** Creative index harvest reads the work name from the
   card's microformats `p-name` (the first non-empty one that is not a nested
   author `h-card`) and ignores hidden elements, comments, and `<time>` dates,

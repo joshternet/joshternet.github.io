@@ -1334,7 +1334,7 @@ export function creativeItemsFromIndexLinks(
   const path = new URL(pageUrl).pathname.toLowerCase();
   const comicsHub = isComicsHubPath(path);
   const indexRoots =
-    /^\/(gallery|galleries|albums|photography|photos|art|illustration|artwork|paintings?|graphics?|fiction|comics?|webcomics|toys?|play|reels?|shorts|cssbattles?|music|discography|tracks|videos|film|animation|games|game|interactive|exhibitions|design|portfolio|work|projects?|experiments?|sounds?|apps?|software|books?|guides?|resources?|shows?|concerts?|events?|podcasts?|study-hall|frontend-study-hall|front-end-study-hall|fresh|education|learn|classes?|courses?)(?:\/|$)/i;
+    /^\/(gallery|galleries|albums|photography|photos|art|illustration|artwork|paintings?|graphics?|fiction|comics?|webcomics|toys?|play|reels?|shorts|cssbattles?|music|discography|tracks|videos|film|animation|games|game|interactive|exhibitions|design|portfolio|work|projects?|experiments?|sounds?|apps?|software|books?|guides?|shows?|concerts?|events?|podcasts?|study-hall|frontend-study-hall|front-end-study-hall|fresh|education|learn|classes?|courses?)(?:\/|$)/i;
 
   if (!indexRoots.test(path.replace(/\/+$/, "") + "/")) {
     return items;
@@ -1775,7 +1775,7 @@ export function isCreativeIndexPath(pathname) {
     .toLowerCase()}`;
 
   const candidate = `${lower}/`;
-  return /^\/(gallery|galleries|albums|photography|photos|art|illustration|artwork|paintings?|graphics?|fiction|comics?|webcomics|toys?|play|reels?|shorts|cssbattles?|music|discography|tracks|videos|film|animation|games|game|interactive|exhibitions|design|portfolio|work|projects?|experiments?|sounds?|apps?|software|books?|guides?|resources?|shows?|concerts?|events?|podcasts?|study-hall|frontend-study-hall|front-end-study-hall|fresh|education|learn|classes?|courses?)(?:\/|$)/.test(
+  return /^\/(gallery|galleries|albums|photography|photos|art|illustration|artwork|paintings?|graphics?|fiction|comics?|webcomics|toys?|play|reels?|shorts|cssbattles?|music|discography|tracks|videos|film|animation|games|game|interactive|exhibitions|design|portfolio|work|projects?|experiments?|sounds?|apps?|software|books?|guides?|shows?|concerts?|events?|podcasts?|study-hall|frontend-study-hall|front-end-study-hall|fresh|education|learn|classes?|courses?)(?:\/|$)/.test(
     candidate,
   );
 }
@@ -2015,10 +2015,73 @@ function isHomepageBlogCardTitle(title) {
 }
 
 /**
+ * Landmarks that are always page chrome (navigation, banners, footers, side
+ * bars), whatever they are nested in.
+ * @type {string}
+ */
+const PAGE_CHROME_SELECTOR =
+  'nav, aside, [role="navigation"], [role="banner"], [role="contentinfo"], [role="complementary"]';
+
+/**
+ * Whether an anchor sits in page chrome: a navigation landmark, or a page-level
+ * `<header>` / `<footer>`. A header or footer inside an `<article>`, `<main>`,
+ * or `<section>` belongs to that content, not to the page.
+ * @param {import("cheerio").CheerioAPI} $ - Loaded document.
+ * @param {import("cheerio").Cheerio<import("domhandler").Element>} anchor - The `<a>` element.
+ * @returns {boolean}
+ */
+function isChromeAnchor($, anchor) {
+  if (anchor.closest(PAGE_CHROME_SELECTOR).length > 0) {
+    return true;
+  }
+
+  return (
+    anchor
+      .closest("header, footer")
+      .filter(
+        (_, section) =>
+          $(section).closest("article, main, section").length === 0,
+      ).length > 0
+  );
+}
+
+/**
+ * Absolute URLs that are linked only from page chrome (menus, headers,
+ * footers, banners). A URL that is also linked from page content stays out of
+ * this set, so a real work listed in both places is still harvested.
+ * @param {string} html - Homepage HTML (embedded scripts already removed).
+ * @param {string} pageUrl - Homepage URL used to resolve relative links.
+ * @returns {Set<string>}
+ */
+function chromeOnlyLinkUrls(html, pageUrl) {
+  const $ = loadHtml(html);
+  const inChrome = new Set();
+  const inContent = new Set();
+
+  for (const element of $("a[href]").toArray()) {
+    const anchor = $(element);
+    const url = absoluteUrl(
+      decodeHrefForParse(anchor.attr("href") ?? ""),
+      pageUrl,
+    );
+
+    if (!url) {
+      continue;
+    }
+
+    (isChromeAnchor($, anchor) ? inChrome : inContent).add(url);
+  }
+
+  return new Set([...inChrome].filter((url) => !inContent.has(url)));
+}
+
+/**
  * Extract same-origin project links from a site homepage ("/").
  * Collects links to single-segment paths (e.g. /somaspace) that do not look
  * like navigation or utility pages. Also harvests single-segment links that
  * follow Products / Projects / OSS headings (Ghent-style product shelves).
+ * Links that appear only in page chrome (nav, aside, page-level header/footer,
+ * banner/contentinfo landmarks) are skipped unless they sit in a product shelf.
  * Only runs when pageUrl is the root path.
  *
  * @param {string} html
@@ -2075,6 +2138,9 @@ export function creativeItemsFromHomepageLinks(
     }
   }
 
+  // Links that appear only in menus, headers, footers, or banners are site
+  // navigation (privacy, hire-me, digital garden), not works.
+  const chromeOnlyUrls = chromeOnlyLinkUrls(linkHtml, pageUrl);
   const linkPattern = new RegExp(ANCHOR_HREF_PATTERN.source, "gi");
   let match;
 
@@ -2095,6 +2161,10 @@ export function creativeItemsFromHomepageLinks(
     }
 
     if (url === pageUrl || seen.has(url)) {
+      continue;
+    }
+
+    if (!inProductShelf && chromeOnlyUrls.has(url)) {
       continue;
     }
 

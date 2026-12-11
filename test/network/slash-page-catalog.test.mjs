@@ -244,3 +244,136 @@ test("isShowcaseChromePath covers identity writing topics webrings feeds", () =>
   assert.equal(isShowcaseChromePath(""), false);
   assert.equal(isShowcaseChromePath(null), false);
 });
+
+test("isShowcaseChromePath covers legal pages and business nav, not lookalike projects", () => {
+  for (const segment of [
+    "privacy-policy",
+    "privacy-notice",
+    "terms-of-service",
+    "terms-and-conditions",
+    "cookie-policy",
+    "cookies",
+    "disclaimer",
+    "accessibility",
+    "refund-policy",
+    "faqs",
+    "locations",
+    "service-areas",
+    "services",
+    "pricing",
+    "price",
+    "vendors",
+    "testimonials",
+    "enquire",
+    "booking",
+  ]) {
+    assert.equal(
+      isShowcaseChromePath(`https://joshua.example/${segment}/`),
+      true,
+      segment,
+    );
+  }
+
+  // Only the exact nav label is chrome: named projects that merely start with
+  // the same word stay eligible, and nested works are not hidden by a leaf name.
+  for (const path of [
+    "/privacy-tool/",
+    "/pricing-calculator/",
+    "/services-dashboard/",
+    "/projects/pricing/",
+    "/games/locations/",
+  ]) {
+    assert.equal(
+      isShowcaseChromePath(`https://joshua.example${path}`),
+      false,
+      path,
+    );
+  }
+});
+
+test("isShowcaseChromePath ignores hyphens and underscores in nav labels", () => {
+  for (const segment of [
+    "hireme",
+    "hire_me",
+    "Hire-Me",
+    "privacypolicy",
+    "privacy_policy",
+    "termsofservice",
+    "serviceareas",
+    "sayhi",
+    "wish_list",
+  ]) {
+    assert.equal(
+      isShowcaseChromePath(`https://joshua.example/${segment}/`),
+      true,
+      segment,
+    );
+  }
+
+  // Spelling variants only: longer names that merely contain a nav label stay eligible.
+  for (const segment of ["hiremeister", "pricingcalculator", "privacytool"]) {
+    assert.equal(
+      isShowcaseChromePath(`https://joshua.example/${segment}/`),
+      false,
+      segment,
+    );
+  }
+});
+
+test("isShowcaseChromePath treats digital gardens as notes, not projects", () => {
+  for (const segment of ["digital-garden", "digitalgarden", "garden"]) {
+    assert.equal(
+      isShowcaseChromePath(`https://joshua.example/${segment}/`),
+      true,
+      segment,
+    );
+  }
+});
+
+test("isShowcaseChromePath treats the resources hub as an article library", () => {
+  assert.equal(isShowcaseChromePath("https://joshua.example/resources/"), true);
+  assert.equal(
+    isShowcaseChromePath("https://joshua.example/resources-hub/"),
+    false,
+  );
+});
+
+test("isShowcaseChromePath matches .html pages by name", () => {
+  for (const page of [
+    "posts.html",
+    "logs.html",
+    "hire-me.html",
+    "privacy-policy.htm",
+    "about.html",
+  ]) {
+    assert.equal(
+      isShowcaseChromePath(`https://joshua.example/${page}`),
+      true,
+      page,
+    );
+  }
+
+  for (const page of ["pinto.html", "logs-viewer.html", "index.html"]) {
+    assert.equal(
+      isShowcaseChromePath(`https://joshua.example/${page}`),
+      false,
+      page,
+    );
+  }
+});
+
+test("isShowcaseChromePath treats log, journal, and designs hubs as indexes", () => {
+  for (const segment of ["logs", "log", "journal", "designs"]) {
+    assert.equal(
+      isShowcaseChromePath(`https://joshua.example/${segment}/`),
+      true,
+      segment,
+    );
+  }
+
+  assert.equal(isShowcaseChromePath("https://joshua.example/logbook/"), false);
+  assert.equal(
+    isShowcaseChromePath("https://joshua.example/design/top-gun-maverick/"),
+    false,
+  );
+});

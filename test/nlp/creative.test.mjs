@@ -775,3 +775,129 @@ for (const [name, innerHtml, expected] of INDEX_CARD_TITLE_CASES) {
     assert.equal(indexCardTitle(innerHtml), expected);
   });
 }
+
+test("homepage creative extract skips legal pages and business nav links", () => {
+  const html = `<!doctype html><html><body>
+    <a href="/privacy-policy/">Privacy policy</a>
+    <a href="/terms-of-service/">Terms</a>
+    <a href="/cookie-policy/">Cookies</a>
+    <a href="/locations/">Locations</a>
+    <a href="/pricing/">Pricing</a>
+    <a href="/services/">Services</a>
+    <a href="/vendors/">Vendors</a>
+    <a href="/wizardly-words">Wizardly Words</a>
+    <p>Invents new words that sound real.</p>
+  </body></html>`;
+  const items = creativeItemsFromHomepageLinks(
+    html,
+    "https://joshua.example/",
+    "https://joshua.example",
+    "2026-11-09T12:00:00.000Z",
+  );
+
+  assert.deepEqual(
+    items.map((item) => item.url),
+    ["https://joshua.example/wizardly-words"],
+  );
+});
+
+test("homepage creative extract skips unhyphenated hire-me nav links", () => {
+  const html = `<!doctype html><html><body>
+    <a href="/hireme">Hire Me</a>
+    <a href="/wizardly-words">Wizardly Words</a>
+    <p>Invents new words that sound real.</p>
+  </body></html>`;
+  const items = creativeItemsFromHomepageLinks(
+    html,
+    "https://joshua.example/",
+    "https://joshua.example",
+    "2026-11-09T12:00:00.000Z",
+  );
+
+  assert.deepEqual(
+    items.map((item) => item.url),
+    ["https://joshua.example/wizardly-words"],
+  );
+});
+
+/**
+ * Homepage URLs harvested as creative links.
+ * @param {string} body - Markup placed inside `<body>`.
+ * @returns {string[]} Harvested item URLs.
+ */
+function homepageHarvestUrls(body) {
+  return creativeItemsFromHomepageLinks(
+    `<!doctype html><html><body>${body}</body></html>`,
+    "https://joshua.example/",
+    "https://joshua.example",
+    "2026-11-09T12:00:00.000Z",
+  ).map((item) => String(item.url));
+}
+
+test("homepage creative extract skips links that only appear in page chrome", () => {
+  const urls = homepageHarvestUrls(`
+    <header><nav><a href="/digital-garden/">Digital Garden</a></nav></header>
+    <aside class="hire-banner"><a href="/hireme">Hire Me</a></aside>
+    <div role="navigation"><a href="/seasonal-guide">Seasonal Guide</a></div>
+    <div role="contentinfo"><a href="/colophon-notes">Colophon Notes</a></div>
+    <main><a href="/wizardly-words">Wizardly Words</a><p>Invents new words that sound real.</p></main>
+    <footer><a href="/seasonal/">Seasonal Calendar</a></footer>
+  `);
+
+  assert.deepEqual(urls, ["https://joshua.example/wizardly-words"]);
+});
+
+test("homepage creative extract keeps a link that is in both nav and content", () => {
+  const urls = homepageHarvestUrls(`
+    <nav><a href="/wizardly-words">Wizardly Words</a></nav>
+    <main><a href="/wizardly-words">Wizardly Words</a><p>Invents new words that sound real.</p></main>
+  `);
+
+  assert.deepEqual(urls, ["https://joshua.example/wizardly-words"]);
+});
+
+test("homepage creative extract treats header and footer inside an article as content", () => {
+  const urls = homepageHarvestUrls(`
+    <article>
+      <header><a href="/wizardly-words">Wizardly Words</a></header>
+      <p>Invents new words that sound real.</p>
+      <footer><a href="/pocket-garden">Pocket Garden</a></footer>
+    </article>
+  `);
+
+  assert.deepEqual(urls, [
+    "https://joshua.example/wizardly-words",
+    "https://joshua.example/pocket-garden",
+  ]);
+});
+
+test("homepage creative extract keeps product shelves even inside a footer", () => {
+  const urls = homepageHarvestUrls(`
+    <footer>
+      <h2>Projects</h2>
+      <a href="/somaspace">Somaspace</a>
+      <p>A calm place to focus.</p>
+    </footer>
+  `);
+
+  assert.deepEqual(urls, ["https://joshua.example/somaspace"]);
+});
+
+test("resources hubs are article libraries, not creative index pages", () => {
+  assert.equal(isCreativeIndexPath("/resources/"), false);
+  assert.equal(
+    isCreativeIndexPath("/resources/how-to-become-a-celebrant"),
+    false,
+  );
+
+  const items = creativeItemsFromIndexLinks(
+    `<!doctype html><html><body><main>
+      <a href="/resources/celebrant-cost-sydney">How Much Does a Celebrant Cost in Sydney?</a>
+    </main></body></html>`,
+    "https://joshua.example/resources/",
+    "https://joshua.example",
+    "2026-11-09T12:00:00.000Z",
+  );
+
+  assert.deepEqual(items, []);
+});

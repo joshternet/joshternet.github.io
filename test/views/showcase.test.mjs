@@ -6142,3 +6142,184 @@ test("isOutsideCreativeDatingWindow keeps gating portfolio-sourced /design/ rows
     true,
   );
 });
+
+test("buildShowcaseItems keeps legal pages and business nav out of Showcase", () => {
+  // Shape of homepage-harvested nav links stored as projects with a poster.
+  const navLink = (slug, title, summary) => ({
+    content_type: "project",
+    url: `https://joshua.example/${slug}/`,
+    site_origin: "https://joshua.example",
+    title,
+    summary,
+    image: `https://joshua.example/brand-assets/${slug}.jpg`,
+    source: { kind: "creative-homepage", page: "https://joshua.example/" },
+  });
+
+  const items = buildShowcaseItems(
+    [
+      navLink(
+        "privacy-policy",
+        "Privacy policy",
+        "How the studio handles private enquiries and website analytics.",
+      ),
+      navLink(
+        "locations",
+        "Locations",
+        "Find wedding stories and venues across the region.",
+      ),
+      {
+        ...navLink(
+          "wizardly-words",
+          "Wizardly Words",
+          "Invents new words that sound real.",
+        ),
+        source: { kind: "creative-homepage", page: "https://joshua.example/" },
+      },
+    ],
+    10,
+  );
+
+  assert.deepEqual(
+    items.map((item) => item.title),
+    ["Wizardly Words"],
+  );
+});
+
+test("buildShowcaseItems keeps an unhyphenated hire-me page out of Showcase", () => {
+  const items = buildShowcaseItems(
+    [
+      {
+        content_type: "project",
+        url: "https://joshua.example/hireme",
+        site_origin: "https://joshua.example",
+        title: "Hire Me",
+        summary: "Looking for a full-time senior engineering role.",
+        image: "https://joshua.example/assets/hire.png",
+        source: { kind: "creative-homepage", page: "https://joshua.example/" },
+      },
+    ],
+    10,
+  );
+
+  assert.deepEqual(items, []);
+});
+
+test("buildShowcaseItems keeps /resources/ articles out of Showcase", () => {
+  const article = {
+    content_type: "project",
+    page_role: "article",
+    published_at: "2026-07-20T00:00:00.000Z",
+    url: "https://joshua.example/resources/separate-meetings-before-marriage-australia",
+    site_origin: "https://joshua.example",
+    title: "Why Your Celebrant Must Meet You Separately Before Your Wedding",
+    summary:
+      "Australian marriage law requires your celebrant to meet each of you.",
+    image: "https://joshua.example/assets/resources/meeting.webp",
+    source: {
+      kind: "creative-index",
+      page: "https://joshua.example/resources/",
+    },
+  };
+
+  assert.equal(creativePathKind(article.url), "");
+  assert.deepEqual(buildShowcaseItems([article], 10), []);
+});
+
+/**
+ * Homepage-harvested single-segment product link.
+ * @param {string} slug - Path segment, also used as the title.
+ * @param {string} image - Poster URL.
+ * @returns {Record<string, unknown>} Compact content item.
+ */
+function homepageProductLink(slug, image) {
+  return {
+    content_type: "project",
+    page_role: "project",
+    url: `https://joshua.example/${slug}`,
+    site_origin: "https://joshua.example",
+    title: slug.charAt(0).toUpperCase() + slug.slice(1),
+    summary: "Building tools for focus and creative flow.",
+    image,
+    source: { kind: "creative-homepage", page: "https://joshua.example/" },
+  };
+}
+
+test("buildShowcaseItems drops homepage links that share one site-wide image", () => {
+  const siteCard = "https://joshua.example/_astro/site-social.jpeg";
+  const items = buildShowcaseItems(
+    [
+      homepageProductLink("wallpapers", siteCard),
+      homepageProductLink("content", siteCard),
+    ],
+    10,
+  );
+
+  assert.deepEqual(items, []);
+});
+
+test("buildShowcaseItems keeps a homepage link with its own poster", () => {
+  const items = buildShowcaseItems(
+    [
+      homepageProductLink(
+        "wallpapers",
+        "https://joshua.example/_astro/wallpapers.webp",
+      ),
+      homepageProductLink(
+        "content",
+        "https://joshua.example/_astro/site-social.jpeg",
+      ),
+    ],
+    10,
+  );
+
+  assert.deepEqual(
+    items.map((item) => item.url),
+    ["https://joshua.example/wallpapers", "https://joshua.example/content"],
+  );
+});
+
+test("buildShowcaseItems only drops the homepage link when a poster is shared", () => {
+  const poster = "https://joshua.example/assets/poster.webp";
+  const items = buildShowcaseItems(
+    [
+      homepageProductLink("wallpapers", poster),
+      {
+        content_type: "project",
+        page_role: "project",
+        url: "https://joshua.example/projects/wallpapers-plugin",
+        site_origin: "https://joshua.example",
+        title: "Wallpapers plugin",
+        summary: "A plugin that gives every note a wallpaper.",
+        image: poster,
+        published_at: "2026-12-01T00:00:00.000Z",
+        source: {
+          kind: "creative-index",
+          page: "https://joshua.example/projects/",
+        },
+      },
+    ],
+    10,
+    "2026-12-10T00:00:00.000Z",
+  );
+
+  assert.deepEqual(
+    items.map((item) => item.url),
+    ["https://joshua.example/projects/wallpapers-plugin"],
+  );
+});
+
+test("buildShowcaseItems keeps .html index pages and design hubs out of Showcase", () => {
+  const items = buildShowcaseItems(
+    ["logs.html", "designs/"].map((page) => ({
+      ...homepageProductLink(
+        "placeholder",
+        `https://joshua.example/screens/${page.replace(/\W/g, "")}.webp`,
+      ),
+      url: `https://joshua.example/${page}`,
+      title: page.replace(/\W.*$/, ""),
+    })),
+    10,
+  );
+
+  assert.deepEqual(items, []);
+});

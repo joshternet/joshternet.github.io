@@ -1363,7 +1363,7 @@ export const madeKind = showcaseKind;
 
 /** Path segment that marks a creative index root. */
 const CREATIVE_INDEX_ROOT =
-  /^(gallery|galleries|albums|photography|photos|art|illustration|artwork|paintings?|graphics?|fiction|comics?|webcomics|toys?|play|reels?|shorts|cssbattles?|music|discography|tracks|videos|film|animation|games|game|interactive|exhibitions|design|portfolio|work|projects?|experiments?|sounds?|apps?|software|books?|guides?|resources?|shows?|concerts?|events?|podcasts?|study-hall|frontend-study-hall|front-end-study-hall|fresh|education|learn|classes?|courses?)$/i;
+  /^(gallery|galleries|albums|photography|photos|art|illustration|artwork|paintings?|graphics?|fiction|comics?|webcomics|toys?|play|reels?|shorts|cssbattles?|music|discography|tracks|videos|film|animation|games|game|interactive|exhibitions|design|portfolio|work|projects?|experiments?|sounds?|apps?|software|books?|guides?|shows?|concerts?|events?|podcasts?|study-hall|frontend-study-hall|front-end-study-hall|fresh|education|learn|classes?|courses?)$/i;
 
 /**
  * Showcase kind inferred from a creative child path (e.g. /experiments/corkboard/).
@@ -2561,12 +2561,79 @@ function isComicsHubShowcaseItem(item) {
 }
 
 /**
+ * Key for an item's https poster scoped to its member site, or "" when it has
+ * no usable poster or origin.
+ * @param {Record<string, unknown>} item
+ * @returns {string}
+ */
+function siteImageKey(item) {
+  if (
+    typeof item.image !== "string" ||
+    !item.image.startsWith("https://") ||
+    typeof item.site_origin !== "string" ||
+    !item.site_origin
+  ) {
+    return "";
+  }
+
+  return `${item.site_origin}\0${item.image}`;
+}
+
+/**
+ * Posters that two or more distinct pages of one member site use. A real
+ * work has its own poster, so a poster shared across pages is the site-wide
+ * social card (the same Open Graph image on every page).
+ * @param {Array<Record<string, unknown>>} items
+ * @returns {Set<string>} Keys from {@link siteImageKey}.
+ */
+function sharedSiteImageKeys(items) {
+  /** @type {Map<string, Set<string>>} */
+  const pagesByImage = new Map();
+
+  for (const item of items) {
+    const key = siteImageKey(item);
+
+    if (!key || typeof item.url !== "string") {
+      continue;
+    }
+
+    const pages = pagesByImage.get(key) || new Set();
+    pages.add(item.url.replace(/\/+$/, ""));
+    pagesByImage.set(key, pages);
+  }
+
+  return new Set(
+    [...pagesByImage].filter(([, pages]) => pages.size > 1).map(([key]) => key),
+  );
+}
+
+/**
+ * True when a homepage-harvested link shows only a poster that other pages of
+ * the same site share. Product shelves and works from other sources are not
+ * affected.
+ * @param {Record<string, unknown>} item
+ * @param {Set<string> | undefined} sharedImageKeys - From {@link sharedSiteImageKeys}.
+ * @returns {boolean}
+ */
+function isGenericHomepageCard(item, sharedImageKeys) {
+  if (
+    creativeSourceKind(item) !== "creative-homepage" ||
+    !(sharedImageKeys instanceof Set)
+  ) {
+    return false;
+  }
+
+  return sharedImageKeys.has(siteImageKey(item));
+}
+
+/**
  * True when a compact content item belongs in the creative Showcase.
  * Individual experiments under /experiments/… are eligible; the folder is not.
  * Client portfolio case studies are never Showcase cards.
  * @param {Record<string, unknown> | null | undefined} item
  * @param {{
  *   siblingUrls?: Iterable<string>,
+ *   sharedImageKeys?: Set<string>,
  *   now?: Date | string,
  *   activityWindowDays?: number,
  * }} [options]
@@ -2608,6 +2675,12 @@ export function isMadeContentItem(item, options = {}) {
 
   // Direct media / CMS uploads are never Showcase works.
   if (isStaticMediaFileUrl(item.url)) {
+    return false;
+  }
+
+  // Homepage links whose "poster" is the site-wide social card are generic
+  // section pages (Content, Wallpapers), not works with an identity of their own.
+  if (isGenericHomepageCard(item, options.sharedImageKeys)) {
     return false;
   }
 
@@ -3173,8 +3246,11 @@ function eligibleShowcaseItems(compactItems, now, activityWindowDays) {
     .filter(Boolean);
   /** @type {Map<string, Array<Record<string, unknown>>>} */
   const byOrigin = new Map();
-  /** @type {{ siblingUrls: string[], now?: Date | string, activityWindowDays?: number }} */
-  const madeOptions = { siblingUrls };
+  /** @type {{ siblingUrls: string[], sharedImageKeys: Set<string>, now?: Date | string, activityWindowDays?: number }} */
+  const madeOptions = {
+    siblingUrls,
+    sharedImageKeys: sharedSiteImageKeys(list),
+  };
 
   if (now) {
     madeOptions.now = now;
