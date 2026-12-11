@@ -1492,3 +1492,37 @@ test("captureShowcasePosterFallbacks logs per-URL snapshot failures", async () =
     ),
   );
 });
+
+test("contentItemNeedsWorkScreenshot skips documents a browser cannot render to a poster", () => {
+  // Headless Chromium downloads PDFs instead of rendering them, so every
+  // attempt would fail and the item would stay pending on every sync.
+  for (const url of [
+    "https://joshua.example/music/Truly%20Meet.pdf",
+    "https://joshua.example/music/score.PDF",
+    "https://joshua.example/music/score.pdf?download=1",
+  ]) {
+    assert.equal(
+      contentItemNeedsWorkScreenshot({
+        content_type: "project",
+        url,
+        title: "Sheet music",
+      }),
+      false,
+      url,
+    );
+  }
+
+  // Projects under creative paths need a publisher date in the Showcase window.
+  assert.equal(
+    contentItemNeedsWorkScreenshot(
+      {
+        content_type: "project",
+        url: "https://joshua.example/projects/pdf-tool/",
+        title: "PDF tool",
+        published_at: "2026-12-01T00:00:00.000Z",
+      },
+      { now: new Date("2026-12-10T00:00:00.000Z") },
+    ),
+    true,
+  );
+});

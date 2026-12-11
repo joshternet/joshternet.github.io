@@ -1,28 +1,45 @@
 {% comment %}
   Goal & Constraints: Shared build-time welcome eligibility. Assigns
-  home_arrival_sites (max three, newest first, origin tie-break) and
-  home_arrival_domains (space-separated, downcased) for non-hub origins whose
-  first_participated_at falls within 14 days of site.time. No markup.
+  home_arrival_sites (max three, newest first) and home_arrival_domains
+  (space-separated, downcased) for the three newest promoted non-hub origins by
+  first_participated_at (join instant), however long ago they joined (no time
+  window). Origins whose first_participated_at is missing, unparseable, or later
+  than site.time are skipped. Identical join instants resolve by origin, A to Z.
+  Ordering uses one composite string key per member (zero-padded epoch seconds,
+  inverted origin rank, origin) so it never depends on sort stability or on the
+  timezone offset written in the data. No markup.
 {% endcomment %}
 {% assign home_hub_origin = 'https://joshternet.org' %}
 {% assign home_hub_www = 'https://www.joshternet.org' %}
-{% assign home_arrival_now_s = site.time | date: '%s' | plus: 0 %}
-{% assign home_arrival_window_s = 14 | times: 24 | times: 60 | times: 60 %}
-{% assign home_arrival_cutoff_s = home_arrival_now_s | minus: home_arrival_window_s %}
-{% assign home_arrival_sites = '' | split: '' %}
-{% for network_site in site.data.network %}
+{% assign home_arrival_built_s = site.time | date: '%s' | plus: 0 %}
+{% assign home_arrival_by_origin = site.data.network | sort: 'k4b' %}
+{% assign home_arrival_keys = '' | split: '' %}
+{% for network_site in home_arrival_by_origin %}
   {% if network_site.k8j != false and network_site.k4b != home_hub_origin and network_site.k4b != home_hub_www %}
     {% if network_site.k2j and network_site.k2j != '' %}
       {% assign home_arrival_at_s = network_site.k2j | date: '%s' | plus: 0 %}
-      {% if home_arrival_at_s >= home_arrival_cutoff_s and home_arrival_at_s <= home_arrival_now_s %}
-        {% assign home_arrival_sites = home_arrival_sites | push: network_site %}
+      {% if home_arrival_at_s > 0 and home_arrival_at_s <= home_arrival_built_s %}
+        {% comment %}Reversed after sorting, so a larger rank (earlier origin) wins ties.{% endcomment %}
+        {% assign home_arrival_rank = 999999 | minus: forloop.index0 %}
+        {% assign home_arrival_key = network_site.k2j
+          | date: '%012s'
+          | append: '|'
+          | append: home_arrival_rank
+          | append: '|'
+          | append: network_site.k4b
+        %}
+        {% assign home_arrival_keys = home_arrival_keys | push: home_arrival_key %}
       {% endif %}
     {% endif %}
   {% endif %}
 {% endfor %}
-{% assign home_arrival_sites = home_arrival_sites | sort: 'k4b' %}
-{% assign home_arrival_sites = home_arrival_sites | sort: 'k2j' | reverse %}
-{% assign home_arrival_sites = home_arrival_sites | slice: 0, 3 %}
+{% assign home_arrival_keys = home_arrival_keys | sort | reverse | slice: 0, 3 %}
+{% assign home_arrival_sites = '' | split: '' %}
+{% for home_arrival_key in home_arrival_keys %}
+  {% assign home_arrival_origin = home_arrival_key | split: '|' | last %}
+  {% assign home_arrival_site = site.data.network | where: 'k4b', home_arrival_origin | first %}
+  {% assign home_arrival_sites = home_arrival_sites | push: home_arrival_site %}
+{% endfor %}
 {% assign home_arrival_domains = '' %}
 {% for network_site in home_arrival_sites %}
   {% if home_arrival_domains != '' %}

@@ -58,12 +58,11 @@ test("isCreativeIndexPath: guides is a recognised creative index root", () => {
   assert.equal(isCreativeIndexPath("/guides"), true);
 });
 
-test("isCreativeIndexPath: sounds, apps, books, resources, shows, concerts, events", () => {
+test("isCreativeIndexPath: sounds, apps, books, shows, concerts, events", () => {
   for (const root of [
     "/sounds",
     "/apps",
     "/books",
-    "/resources",
     "/shows",
     "/concerts",
     "/events",

@@ -7,6 +7,78 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ### Fixed
 
+- **Substack icon links to the publication:** A Network card's Substack icon
+  now opens the Substack page instead of its RSS feed.
+- **Button images folder allowed:** The site test no longer fails when
+  `assets/buttons` exists. It still blocks the retired button PNG files.
+- **No screenshot attempts for PDFs:** Work screenshots skip `.pdf` links such
+  as sheet music. Headless Chromium downloads PDFs instead of rendering them,
+  so every attempt failed and the same items stayed pending on every sync.
+
+- **Unreadable robots.txt no longer allows a crawl:** `nlp:sync` read a
+  robots.txt it could not fetch (timeout, 401, 403, 429, 5xx) as an empty file,
+  which allows every path, so a site the network sync had backed off from was
+  still crawled. The crawl now defers that origin and keeps its previous data,
+  like the network sync does. A missing robots.txt (404 or 410) still allows.
+  The network sync also no longer reports an unreadable robots.txt as
+  “robots.txt disallows”: it says the file could not be read and why.
+
+- **Hub excluded from crawling:** `network:sync` no longer visits
+  joshternet.org: no homepage visit, screenshot, feed probe, or blogroll
+  fetch, so the “blogroll fetch failed … joshternet.opml” error is gone. The
+  hub's existing entry and screen capture are kept as published, and its
+  capture age no longer makes the preflight report a sync as due.
+
+- **Legal pages and business nav in Showcase:** Homepage links such as
+  `/privacy-policy/`, `/terms-of-service/`, `/locations/`, `/pricing/`,
+  `/services/`, and `/vendors/` are site chrome, so the homepage harvest no
+  longer stores them as projects and Showcase no longer lists ones already
+  stored. Nav labels match with or without hyphens and underscores, so
+  `/hireme`, `/hire-me`, and `/hire_me` are all chrome. The homepage harvest
+  also skips links that appear only in page chrome (navigation, banner,
+  footer, and aside landmarks, and page-level headers and footers), such as a
+  “Digital Garden” menu entry or a footer “Seasonal Calendar” link; product
+  shelves and links that also appear in page content are unaffected. Rows
+  stored from earlier homepage harvests must be seen again on the next
+  successful crawl or they leave the content cache, so stale navigation rows
+  clear on the next sync. `/digital-garden/` and `/garden/` are note
+  collections, not projects. `/resources/` is an article library, not a
+  creative section: it is no longer a creative-index path, so its articles
+  (for example “How to Become a Marriage Celebrant in Australia”) stay out of
+  Showcase, and a bare `/resources/` link is site chrome. Homepage links whose only poster is an image that other pages on the
+  same site also use (the site-wide social card, as on “Content” and
+  “Wallpapers”) are generic section pages and no longer appear in Showcase. Pages linked as `posts.html`, `logs.html`, or `hire-me.html` now match
+  site-chrome names like their folder-style versions, and `/logs/`, `/log/`,
+  `/journal/`, and `/designs/` are index pages, not projects.
+- **Index-card titles:** Creative index harvest reads the work name from the
+  card's microformats `p-name` (the first non-empty one that is not a nested
+  author `h-card`) and ignores hidden elements, comments, and `<time>` dates,
+  parsed with Cheerio so nested markup, unquoted attributes, and optional end
+  tags behave like a browser. Poster cards such as
+  `/design/top-gun-maverick/` publish “Top Gun: Maverick” rather than
+  “18 Oct 2022 Film Poster Top Gun: Maverick 2022”, which had failed
+  `nlp:validate` as portfolio-numbered chrome. Year-only cards keep their year.
+- **Homepage Welcome:** The home Welcome / New arrivals strip always shows the
+  three newest promoted members by first participation, however long ago they
+  joined, instead of only the last 14 days. Members with a missing, invalid, or
+  future join date are skipped; identical join instants resolve by origin
+  (A to Z), and ordering compares the join instant, not the timezone text.
+  Copy now says “newest” instead of “recent”.
+- **Design works in Showcase:** Poster and artwork pages under `/design/<work>/`
+  file under Art whatever their harvested content type; the Design kind stays
+  for works whose categories say design. Art cards need an https poster, so a
+  `/design/` work without one is not listed. Portfolio-sourced `/design/` rows
+  keep the same dating window as other archives.
+- **Fluid home and discovery shells:** Home prose uses the full shell at every
+  width (reading measure only on brand intro copy). Brand artwork sits beside
+  the title from 48rem up with balanced columns, so tablet widths no longer
+  leave a dead right gutter. Discovery pages keep full-bleed grids and, from
+  75rem up, skip motif title clearance (motif fades like home) so Join,
+  Connections, Showcase, Network, and related hubs stay fluid mobile→desktop.
+- **Homepage Showcase strip:** Restore the horizontal fixed-width creative
+  card strip on the homepage after #109 accidentally switched it to the
+  `/showcase/` multi-column grid. Meet/Welcome network cards stay max three
+  across.
 - **Fetch-cache prune test:** Round-trip coverage pins `cachedAt` on every
   fixture entry so prune assertions do not depend on wall-clock “now.”
 - **Network card display titles:** Curated overrides publish Joshua Galinato

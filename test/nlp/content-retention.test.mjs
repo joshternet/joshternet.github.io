@@ -11,6 +11,7 @@ import {
   isAppearanceListingSourcedItem,
   isContentCacheEligible,
   isDurableCreativeContentItem,
+  isHomepageLinkSourcedItem,
   isVisitorFacingContentItem,
   mergeGatheredContent,
   pruneContentItems,
@@ -650,4 +651,87 @@ test("aged writing leaves the cache while fresh writing remains", () => {
   });
   assert.ok(merged.items.some((item) => item.url === freshMember.url));
   assert.ok(!merged.items.some((item) => item.url === agedMember.url));
+});
+
+test("isHomepageLinkSourcedItem detects homepage-harvested links only", () => {
+  assert.equal(isHomepageLinkSourcedItem(null), false);
+  assert.equal(
+    isHomepageLinkSourcedItem({ source: { kind: "creative-homepage" } }),
+    true,
+  );
+  assert.equal(
+    isHomepageLinkSourcedItem({ source_kind: "creative-homepage" }),
+    true,
+  );
+  assert.equal(
+    isHomepageLinkSourcedItem({
+      source_feeds: [{ type: "creative-homepage", url: "https://a.example/" }],
+    }),
+    true,
+  );
+  assert.equal(
+    isHomepageLinkSourcedItem({ source: { kind: "creative-homepage-shelf" } }),
+    false,
+  );
+  assert.equal(
+    isHomepageLinkSourcedItem({ source: { kind: "creative-index" } }),
+    false,
+  );
+});
+
+test("mergeGatheredContent drops unreplaced homepage-link rows on success and keeps them for failed origins", () => {
+  // A nav link stored by an older harvest and no longer emitted by the crawl.
+  const staleNavLink = {
+    identity: "url:https://ok.example/hireme",
+    content_type: "project",
+    url: "https://ok.example/hireme",
+    site_origin: "https://ok.example",
+    title: "Hire Me",
+    source: { kind: "creative-homepage", page: "https://ok.example/" },
+    observed_at: daysAgoIso(10),
+  };
+  const stillListed = {
+    identity: "url:https://ok.example/wizardly-words",
+    content_type: "project",
+    url: "https://ok.example/wizardly-words",
+    site_origin: "https://ok.example",
+    title: "Wizardly Words",
+    source: { kind: "creative-homepage", page: "https://ok.example/" },
+    observed_at: daysAgoIso(10),
+  };
+  const indexedWork = {
+    identity: "url:https://ok.example/games/pong/",
+    content_type: "game",
+    url: "https://ok.example/games/pong/",
+    site_origin: "https://ok.example",
+    title: "Pong",
+    source: { kind: "creative-index", page: "https://ok.example/games/" },
+    observed_at: daysAgoIso(10),
+  };
+  const regathered = { ...stillListed, observed_at: daysAgoIso(1) };
+
+  const merged = mergeGatheredContent(
+    [staleNavLink, stillListed, indexedWork],
+    [regathered],
+    { now: NOW },
+  );
+
+  assert.equal(
+    merged.items.some((item) => item.identity === staleNavLink.identity),
+    false,
+  );
+  assert.ok(
+    merged.items.some((item) => item.identity === stillListed.identity),
+  );
+  assert.ok(
+    merged.items.some((item) => item.identity === indexedWork.identity),
+  );
+
+  const carried = mergeGatheredContent([staleNavLink], [], {
+    now: NOW,
+    failedOrigins: ["https://ok.example"],
+  });
+  assert.ok(
+    carried.items.some((item) => item.identity === staleNavLink.identity),
+  );
 });

@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 import { withBlogroll } from "./blogroll.mjs";
+import { isCrawlExcludedOrigin } from "./connections.mjs";
 import { withElsewhere } from "./elsewhere.mjs";
 import { registryParticipationFields } from "./lib.mjs";
 
@@ -133,7 +134,12 @@ export function registryNeedsSync(
       return true;
     }
 
-    if (!captureIsFresh(entry, currentTime)) {
+    // Crawl-excluded origins are never recaptured, so their capture age says
+    // nothing about whether a sync is due.
+    if (
+      !isCrawlExcludedOrigin(participant.origin) &&
+      !captureIsFresh(entry, currentTime)
+    ) {
       return true;
     }
   }

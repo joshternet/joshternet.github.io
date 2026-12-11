@@ -7,6 +7,7 @@ import test from "node:test";
 import {
   createOriginRobotsGate,
   originFromHref,
+  robotsRefusal,
 } from "../../scripts/nlp/origin-robots.mjs";
 import { USER_AGENT } from "../../scripts/nlp/lib.mjs";
 import { dnsCache, install, restore } from "../helpers/mock-fetch.mjs";
@@ -161,4 +162,47 @@ test("createOriginRobotsGate default fetchPublicText uses lib helper", async () 
   } finally {
     restore();
   }
+});
+
+test("robotsRefusal explains why a URL may not be fetched", async () => {
+  /**
+   * @param {string | Error} robots - robots.txt body, or a transport error.
+   * @returns {import("../../scripts/nlp/origin-robots.mjs").OriginRobotsGate}
+   */
+  const gateFor = (robots) =>
+    createOriginRobotsGate({
+      fetchPublicText: async () => {
+        if (robots instanceof Error) {
+          throw robots;
+        }
+        return { status: 200, body: robots };
+      },
+    });
+
+  assert.equal(
+    await robotsRefusal(gateFor("User-agent: *\n"), "https://a.example/"),
+    "",
+  );
+  assert.equal(
+    await robotsRefusal(
+      gateFor("User-agent: *\nDisallow: /\n"),
+      "https://a.example/",
+    ),
+    "robots.txt disallows https://a.example/",
+  );
+  assert.match(
+    await robotsRefusal(
+      gateFor(new Error("connection reset")),
+      "https://a.example/",
+    ),
+    /^robots\.txt could not be read for https:\/\/a\.example \(robots-unavailable\)$/,
+  );
+});
+
+test("robotsRefusal treats a missing robots.txt as allowed", async () => {
+  const gate = createOriginRobotsGate({
+    fetchPublicText: async () => ({ status: 404, body: "" }),
+  });
+
+  assert.equal(await robotsRefusal(gate, "https://a.example/"), "");
 });

@@ -3,6 +3,7 @@ import path from "node:path";
 import process from "node:process";
 
 import { readJSONIfExists, USER_AGENT } from "../nlp/lib.mjs";
+import { isCrawlExcludedOrigin } from "./connections.mjs";
 import { partitionPublicParticipants, projectRegistry } from "./lib.mjs";
 
 import { registryNeedsSync, screenshotFileIsPresent } from "./state.mjs";
@@ -64,6 +65,12 @@ let needsSync = registryNeedsSync(participants, existing);
 
 if (!needsSync) {
   for (const entry of existing) {
+    // A crawl-excluded origin is never recaptured, so a missing file is not
+    // something a sync can fix.
+    if (isCrawlExcludedOrigin(entry.origin)) {
+      continue;
+    }
+
     if (!(await screenshotFileIsPresent(entry))) {
       needsSync = true;
 

@@ -25,6 +25,7 @@ import {
   buildHomepageConnectionsDocument,
   carryForwardConnectionEdges,
   connectionObservations,
+  isCrawlExcludedOrigin,
   sortConnectionEdges,
 } from "./connections.mjs";
 
@@ -90,7 +91,10 @@ import {
   writeJSONAtomic,
   writeTextAtomic,
 } from "../nlp/lib.mjs";
-import { createOriginRobotsGate } from "../nlp/origin-robots.mjs";
+import {
+  createOriginRobotsGate,
+  robotsRefusal,
+} from "../nlp/origin-robots.mjs";
 import { COMMON_FEED_PATHS, probeCommonFeedPaths } from "./feed-probes.mjs";
 import {
   navigateAndSettle,
@@ -215,8 +219,10 @@ async function openParticipantHomepage(
     cache: dnsCache,
   });
 
-  if (!(await gate.allows(participant.origin))) {
-    throw new Error(`robots.txt disallows ${participant.origin}`);
+  const originRefusal = await robotsRefusal(gate, participant.origin);
+
+  if (originRefusal) {
+    throw new Error(originRefusal);
   }
 
   const startUrl =
@@ -229,8 +235,10 @@ async function openParticipantHomepage(
     cache: dnsCache,
   });
 
-  if (!(await gate.allows(startUrl))) {
-    throw new Error(`robots.txt disallows ${startUrl}`);
+  const startRefusal = await robotsRefusal(gate, startUrl);
+
+  if (startRefusal) {
+    throw new Error(startRefusal);
   }
 
   const context = await browser.newContext({
@@ -951,6 +959,25 @@ const originLinkBundles = [];
 try {
   for (const participant of captureParticipants) {
     const oldEntry = previous.get(participant.origin);
+
+    // Never visit the hub: it publishes this data, so its own OPML does not
+    // exist yet at sync time. Keep the published entry and screen capture.
+    if (isCrawlExcludedOrigin(participant.origin)) {
+      nextEntries.push(fallbackEntry(participant, oldEntry));
+      nextEdges.push(
+        ...carryForwardBlogrollEdges(previousBlogrollEdges, participant.origin),
+      );
+      nextConnections.push(
+        ...carryForwardConnectionEdges(
+          previousConnectionEdges,
+          participant.origin,
+        ),
+      );
+      process.stdout.write(
+        `skip ${participant.origin} (excluded from crawling; existing capture kept)\n`,
+      );
+      continue;
+    }
 
     if (!(await shouldRefresh(oldEntry))) {
       const kept = {

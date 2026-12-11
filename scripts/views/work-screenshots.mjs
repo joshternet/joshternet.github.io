@@ -174,6 +174,12 @@ export function contentItemNeedsWorkScreenshot(item, options = {}) {
     if (parsed.username || parsed.password) {
       return false;
     }
+
+    // Headless Chromium downloads PDFs instead of rendering them, so a capture
+    // can never succeed and the item would stay pending on every sync.
+    if (/\.pdf$/i.test(parsed.pathname)) {
+      return false;
+    }
   } catch {
     return false;
   }

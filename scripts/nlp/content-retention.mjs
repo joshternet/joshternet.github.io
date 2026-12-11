@@ -289,6 +289,23 @@ export function isAppearanceListingSourcedItem(item) {
 }
 
 /**
+ * True when a row was harvested from a member homepage's links. Navigation,
+ * footer, and banner links used to be stored as projects, so these rows must
+ * be re-confirmed on a successful gather or they leave the cache. Product
+ * shelves (`creative-homepage-shelf`) are intentional lists and are not
+ * affected.
+ * @param {Record<string, unknown> | null | undefined} item
+ * @returns {boolean}
+ */
+export function isHomepageLinkSourcedItem(item) {
+  if (!item || typeof item !== "object") {
+    return false;
+  }
+
+  return itemSourceKind(item) === "creative-homepage";
+}
+
+/**
  * Merges gathered items onto a pruned cache base. Failed origins keep their
  * pruned-base rows (permanent + in-window writing). Result is cache-pruned again
  * so full-archive feeds cannot reintroduce aged writing.
@@ -342,11 +359,13 @@ export function mergeGatheredContent(prunedBase, gathered, options) {
     }
 
     // Successful origins: keep durable creative from the base until gather
-    // replaces the same identity. Speaking/event listing rows must be
-    // re-emitted — title hygiene and blog false-positives change identities.
+    // replaces the same identity. Speaking/event listing rows and homepage
+    // links must be re-emitted — title hygiene, blog false-positives, and
+    // nav-link harvest fixes change which rows are real.
     if (
       isDurableCreativeContentItem(item) &&
-      !isAppearanceListingSourcedItem(item)
+      !isAppearanceListingSourcedItem(item) &&
+      !isHomepageLinkSourcedItem(item)
     ) {
       byKey.set(key, item);
     }

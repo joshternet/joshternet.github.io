@@ -13,6 +13,7 @@ import { projectsFromToolIndexes } from "./appearances.mjs";
 import { contentIdentityKey, publishedAtFromPageHtml } from "./content.mjs";
 import { isDirectoryIndexPath } from "./page-role.mjs";
 import { buildTopicEvidence } from "./evidence.mjs";
+import { loadHtml } from "./structured-html.mjs";
 import {
   decodeHrefForParse,
   firstMeaningfulParagraphFromHtml,
@@ -117,6 +118,143 @@ export function splitIndexLinkTitleAndTagline(rawTitle) {
   }
 
   return { title: name, summary: tagline };
+}
+
+/**
+ * CSS selector for `p-name` elements that belong to a nested microformat (an
+ * author `h-card`, a cited `h-cite`, …) rather than to the card itself.
+ * @type {string}
+ */
+const NESTED_MICROFORMAT_SELECTOR =
+  ".p-author, .h-card, .h-cite, .h-entry, .h-event, .h-review";
+
+/**
+ * Elements that start a new visual line, so adjacent text never glues together
+ * when a `p-name` title is flattened.
+ * @type {ReadonlySet<string>}
+ */
+const BLOCK_TAGS = new Set([
+  "address",
+  "article",
+  "aside",
+  "blockquote",
+  "br",
+  "dd",
+  "div",
+  "dl",
+  "dt",
+  "figcaption",
+  "figure",
+  "footer",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "header",
+  "hr",
+  "li",
+  "main",
+  "nav",
+  "ol",
+  "p",
+  "section",
+  "table",
+  "td",
+  "th",
+  "tr",
+  "ul",
+]);
+
+/**
+ * Appends the visible text under `node` to `parts`. Comments, scripts, and
+ * styles are skipped because only text and ordinary element nodes are walked.
+ * @param {{ type: string, data?: string, name?: string, children?: unknown[] }} node
+ * @param {{ glueInline: boolean, skipTime: boolean }} options - `glueInline`
+ *   keeps inline markup (`Go<b>od</b>fellas`) in one word; otherwise every tag
+ *   separates words. `skipTime` leaves `<time>` text out.
+ * @param {string[]} parts - Output accumulator.
+ * @returns {void}
+ */
+function collectVisibleText(node, options, parts) {
+  if (node.type === "text") {
+    parts.push(node.data ?? "");
+    return;
+  }
+
+  if (node.type !== "tag" || (options.skipTime && node.name === "time")) {
+    return;
+  }
+
+  const separate = !options.glueInline || BLOCK_TAGS.has(String(node.name));
+
+  if (separate) {
+    parts.push(" ");
+  }
+
+  for (const child of /** @type {Array<typeof node>} */ (node.children ?? [])) {
+    collectVisibleText(child, options, parts);
+  }
+
+  if (separate) {
+    parts.push(" ");
+  }
+}
+
+/**
+ * Normalized visible text of DOM nodes. Dates in `<time>` are left out unless
+ * they are all the nodes contain (a year-only album card is still a title).
+ * @param {Array<{ type: string, data?: string, name?: string, children?: unknown[] }>} nodes
+ * @param {boolean} glueInline - See {@link collectVisibleText}.
+ * @returns {string} Whitespace-normalized text, or an empty string.
+ */
+function visibleNodesText(nodes, glueInline) {
+  const textOf = (/** @type {boolean} */ skipTime) => {
+    const parts = /** @type {string[]} */ ([]);
+
+    for (const node of nodes) {
+      collectVisibleText(node, { glueInline, skipTime }, parts);
+    }
+
+    // The parser already decoded entities; escape `&` so normalization (which
+    // decodes entities again) returns the text exactly once-decoded.
+    return normalizeExtractedText(parts.join("").replace(/&/g, "&amp;"));
+  };
+
+  return textOf(true) || textOf(false);
+}
+
+/**
+ * Visible work title from an index-card anchor. Microformats cards (`h-entry`)
+ * wrap the real name in `p-name` and add hidden publish dates, category
+ * labels, and years in the same anchor. The first non-empty `p-name` that
+ * belongs to the card wins; without one, the visible text (hidden elements
+ * removed) is used. Parsed with Cheerio so quoting, nesting, and optional end
+ * tags behave like a browser.
+ * @param {string} anchorInnerHtml - Inner HTML of the matched `<a>` element.
+ * @returns {string} Normalized title text, or an empty string when none remains.
+ * @example
+ * indexLinkWorkTitle('<p hidden><time>18 Oct 2022</time></p><span class="p-name">Goodfellas</span>')
+ * // "Goodfellas"
+ */
+function indexLinkWorkTitle(anchorInnerHtml) {
+  const $ = loadHtml(anchorInnerHtml);
+  $("[hidden]").remove();
+
+  for (const element of $(".p-name").toArray()) {
+    if ($(element).closest(NESTED_MICROFORMAT_SELECTOR).length > 0) {
+      continue;
+    }
+
+    const title = visibleNodesText([element], true);
+
+    if (title) {
+      return title;
+    }
+  }
+
+  return visibleNodesText($("body").contents().toArray(), false);
 }
 
 /** Quoted or unquoted href (minified or Prettier-wrapped member HTML). */
@@ -1196,7 +1334,7 @@ export function creativeItemsFromIndexLinks(
   const path = new URL(pageUrl).pathname.toLowerCase();
   const comicsHub = isComicsHubPath(path);
   const indexRoots =
-    /^\/(gallery|galleries|albums|photography|photos|art|illustration|artwork|paintings?|graphics?|fiction|comics?|webcomics|toys?|play|reels?|shorts|cssbattles?|music|discography|tracks|videos|film|animation|games|game|interactive|exhibitions|design|portfolio|work|projects?|experiments?|sounds?|apps?|software|books?|guides?|resources?|shows?|concerts?|events?|podcasts?|study-hall|frontend-study-hall|front-end-study-hall|fresh|education|learn|classes?|courses?)(?:\/|$)/i;
+    /^\/(gallery|galleries|albums|photography|photos|art|illustration|artwork|paintings?|graphics?|fiction|comics?|webcomics|toys?|play|reels?|shorts|cssbattles?|music|discography|tracks|videos|film|animation|games|game|interactive|exhibitions|design|portfolio|work|projects?|experiments?|sounds?|apps?|software|books?|guides?|shows?|concerts?|events?|podcasts?|study-hall|frontend-study-hall|front-end-study-hall|fresh|education|learn|classes?|courses?)(?:\/|$)/i;
 
   if (!indexRoots.test(path.replace(/\/+$/, "") + "/")) {
     return items;
@@ -1216,7 +1354,7 @@ export function creativeItemsFromIndexLinks(
   ) {
     const href = decodeHrefForParse(match[2] ?? match[3] ?? match[4]);
     const url = absoluteUrl(href, pageUrl);
-    const rawTitle = normalizeExtractedText(match[6].replace(/<[^>]+>/g, " "));
+    const rawTitle = indexLinkWorkTitle(match[6]);
 
     if (
       !url ||
@@ -1637,7 +1775,7 @@ export function isCreativeIndexPath(pathname) {
     .toLowerCase()}`;
 
   const candidate = `${lower}/`;
-  return /^\/(gallery|galleries|albums|photography|photos|art|illustration|artwork|paintings?|graphics?|fiction|comics?|webcomics|toys?|play|reels?|shorts|cssbattles?|music|discography|tracks|videos|film|animation|games|game|interactive|exhibitions|design|portfolio|work|projects?|experiments?|sounds?|apps?|software|books?|guides?|resources?|shows?|concerts?|events?|podcasts?|study-hall|frontend-study-hall|front-end-study-hall|fresh|education|learn|classes?|courses?)(?:\/|$)/.test(
+  return /^\/(gallery|galleries|albums|photography|photos|art|illustration|artwork|paintings?|graphics?|fiction|comics?|webcomics|toys?|play|reels?|shorts|cssbattles?|music|discography|tracks|videos|film|animation|games|game|interactive|exhibitions|design|portfolio|work|projects?|experiments?|sounds?|apps?|software|books?|guides?|shows?|concerts?|events?|podcasts?|study-hall|frontend-study-hall|front-end-study-hall|fresh|education|learn|classes?|courses?)(?:\/|$)/.test(
     candidate,
   );
 }
@@ -1877,10 +2015,73 @@ function isHomepageBlogCardTitle(title) {
 }
 
 /**
+ * Landmarks that are always page chrome (navigation, banners, footers, side
+ * bars), whatever they are nested in.
+ * @type {string}
+ */
+const PAGE_CHROME_SELECTOR =
+  'nav, aside, [role="navigation"], [role="banner"], [role="contentinfo"], [role="complementary"]';
+
+/**
+ * Whether an anchor sits in page chrome: a navigation landmark, or a page-level
+ * `<header>` / `<footer>`. A header or footer inside an `<article>`, `<main>`,
+ * or `<section>` belongs to that content, not to the page.
+ * @param {import("cheerio").CheerioAPI} $ - Loaded document.
+ * @param {import("cheerio").Cheerio<import("domhandler").Element>} anchor - The `<a>` element.
+ * @returns {boolean}
+ */
+function isChromeAnchor($, anchor) {
+  if (anchor.closest(PAGE_CHROME_SELECTOR).length > 0) {
+    return true;
+  }
+
+  return (
+    anchor
+      .closest("header, footer")
+      .filter(
+        (_, section) =>
+          $(section).closest("article, main, section").length === 0,
+      ).length > 0
+  );
+}
+
+/**
+ * Absolute URLs that are linked only from page chrome (menus, headers,
+ * footers, banners). A URL that is also linked from page content stays out of
+ * this set, so a real work listed in both places is still harvested.
+ * @param {string} html - Homepage HTML (embedded scripts already removed).
+ * @param {string} pageUrl - Homepage URL used to resolve relative links.
+ * @returns {Set<string>}
+ */
+function chromeOnlyLinkUrls(html, pageUrl) {
+  const $ = loadHtml(html);
+  const inChrome = new Set();
+  const inContent = new Set();
+
+  for (const element of $("a[href]").toArray()) {
+    const anchor = $(element);
+    const url = absoluteUrl(
+      decodeHrefForParse(anchor.attr("href") ?? ""),
+      pageUrl,
+    );
+
+    if (!url) {
+      continue;
+    }
+
+    (isChromeAnchor($, anchor) ? inChrome : inContent).add(url);
+  }
+
+  return new Set([...inChrome].filter((url) => !inContent.has(url)));
+}
+
+/**
  * Extract same-origin project links from a site homepage ("/").
  * Collects links to single-segment paths (e.g. /somaspace) that do not look
  * like navigation or utility pages. Also harvests single-segment links that
  * follow Products / Projects / OSS headings (Ghent-style product shelves).
+ * Links that appear only in page chrome (nav, aside, page-level header/footer,
+ * banner/contentinfo landmarks) are skipped unless they sit in a product shelf.
  * Only runs when pageUrl is the root path.
  *
  * @param {string} html
@@ -1937,6 +2138,9 @@ export function creativeItemsFromHomepageLinks(
     }
   }
 
+  // Links that appear only in menus, headers, footers, or banners are site
+  // navigation (privacy, hire-me, digital garden), not works.
+  const chromeOnlyUrls = chromeOnlyLinkUrls(linkHtml, pageUrl);
   const linkPattern = new RegExp(ANCHOR_HREF_PATTERN.source, "gi");
   let match;
 
@@ -1957,6 +2161,10 @@ export function creativeItemsFromHomepageLinks(
     }
 
     if (url === pageUrl || seen.has(url)) {
+      continue;
+    }
+
+    if (!inProductShelf && chromeOnlyUrls.has(url)) {
       continue;
     }
 

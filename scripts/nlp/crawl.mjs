@@ -829,7 +829,15 @@ export async function crawlOrigin(origin, options = {}) {
       cache,
       userAgent: USER_AGENT,
     });
-  const robotsBody = await robotsGate.bodyForOrigin(origin);
+  // An unreadable robots.txt (timeout, 401/403/429, 5xx) defers the origin.
+  // Its empty body would otherwise read as "allow everything".
+  const robotsOutcome = await robotsGate.outcomeForOrigin(origin);
+
+  if (robotsOutcome.decision === "defer") {
+    throw new Error(`robots deferred: ${robotsOutcome.reason}`);
+  }
+
+  const robotsBody = robotsOutcome.body;
 
   /**
    * True when robots.txt allows this URL's pathname for Joshternet-Joshbot.

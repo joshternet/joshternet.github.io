@@ -160,3 +160,26 @@ export function createOriginRobotsGate(options = {}) {
 
   return { allows, bodyForOrigin, outcomeForOrigin };
 }
+
+/**
+ * Why a gate refuses a URL, or "" when it may be fetched. A robots.txt that
+ * could not be read (timeout, 401/403/429, 5xx) is reported as unreadable, not
+ * as a disallow, so a transient failure is not mistaken for the site opting out.
+ * @param {OriginRobotsGate} gate
+ * @param {string} href
+ * @returns {Promise<string>}
+ */
+export async function robotsRefusal(gate, href) {
+  const origin = originFromHref(href);
+  const outcome = await gate.outcomeForOrigin(origin);
+
+  if (outcome.decision === "defer") {
+    return `robots.txt could not be read for ${origin} (${outcome.reason})`;
+  }
+
+  if (!(await gate.allows(href))) {
+    return `robots.txt disallows ${href}`;
+  }
+
+  return "";
+}
