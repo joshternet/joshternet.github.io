@@ -70,9 +70,8 @@ test("button page documents all four states and the one-line embed", async () =>
   assert.match(wrangler, /www\.joshternet\.org\/embed\/\*/);
 });
 
-test("official button files are not published under assets/buttons", async () => {
+test("official button PNG files are not published", async () => {
   for (const relativePath of [
-    "assets/buttons",
     "assets/buttons/verified-josh.png",
     "assets/buttons/verified-non-josh.png",
     "assets/buttons/undeclared.png",

@@ -7,6 +7,8 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ### Fixed
 
+- **Button images folder allowed:** The site test no longer fails when
+  `assets/buttons` exists. It still blocks the retired button PNG files.
 - **No screenshot attempts for PDFs:** Work screenshots skip `.pdf` links such
   as sheet music. Headless Chromium downloads PDFs instead of rendering them,
   so every attempt failed and the same items stayed pending on every sync.
