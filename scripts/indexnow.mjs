@@ -1,46 +1,170 @@
+/**
+ * Goal & Constraints:
+ * Submit changed (or full) production URLs to IndexNow after a Pages build.
+ * Sitemap locs come from a local Jekyll build (`_site/sitemap.xml`), not a live
+ * edge fetch—CI runners sometimes get HTTP 403 on production `/sitemap.xml`.
+ * Production HTTP is only used to verify the IndexNow key file. Inputs: env
+ * GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID, CURRENT_SHA, INDEXNOW_KEY,
+ * optional FORCE_FULL. Outputs: IndexNow POST batches.
+ */
 import { execFileSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
-const HOST = "joshternet.org";
-const ORIGIN = `https://${HOST}`;
-const SITEMAP_URL = `${ORIGIN}/sitemap.xml`;
+export const HOST = "joshternet.org";
+export const ORIGIN = `https://${HOST}`;
 const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
+const INDEXNOW_USER_AGENT = "Joshternet-IndexNow (+https://joshternet.org/)";
+const DEFAULT_SITEMAP_PATH = path.join("_site", "sitemap.xml");
 
-const githubToken = process.env.GITHUB_TOKEN ?? "";
-const repository = process.env.GITHUB_REPOSITORY ?? "";
-const currentRunId = process.env.GITHUB_RUN_ID ?? "";
-const currentSha = process.env.CURRENT_SHA ?? "";
-const indexNowKey = process.env.INDEXNOW_KEY ?? "";
-const forceFull = process.env.FORCE_FULL === "true";
+/** @type {string} */
+let githubToken = "";
+/** @type {string} */
+let repository = "";
+/** @type {string} */
+let currentRunId = "";
+/** @type {string} */
+let currentSha = "";
+/** @type {string} */
+let indexNowKey = "";
+/** @type {string} */
+let keyLocation = "";
 
+/**
+ * Decode common XML character entities in a sitemap loc value.
+ * @param {string} value - Encoded text from a `<loc>` element.
+ * @returns {string} Decoded URL text.
+ */
+export function decodeXml(value) {
+  return value
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'");
+}
+
+/**
+ * Normalize a candidate URL to an absolute production joshternet.org href.
+ * @param {string} value - Absolute or path-relative URL.
+ * @returns {string} Canonical https://joshternet.org URL without a hash.
+ * @throws {Error} When the URL is not production apex HTTPS.
+ */
+export function productionUrl(value) {
+  const url = new URL(value, ORIGIN);
+
+  if (url.protocol !== "https:" || url.hostname !== HOST || url.port !== "") {
+    throw new Error(`Refusing non-production URL: ${url.href}`);
+  }
+
+  url.hash = "";
+
+  return url.href;
+}
+
+/**
+ * Parse `<loc>` entries from a sitemap XML document into production URLs.
+ * @param {string} xml - Sitemap XML body.
+ * @returns {Set<string>} Unique production page URLs.
+ * @throws {Error} When no locs are present or a loc is non-production.
+ */
+export function parseSitemapUrls(xml) {
+  const urls = new Set(
+    Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/gs), (match) =>
+      productionUrl(decodeXml(match[1].trim())),
+    ),
+  );
+
+  if (urls.size === 0) {
+    throw new Error("Sitemap did not contain any URLs");
+  }
+
+  return urls;
+}
+
+/**
+ * Read a local sitemap file and return its production loc set.
+ * @param {string} filePath - Path to `sitemap.xml`.
+ * @returns {Promise<Set<string>>} Unique production page URLs.
+ */
+export async function sitemapUrlsFromFile(filePath) {
+  const xml = await readFile(filePath, "utf8");
+
+  return parseSitemapUrls(xml);
+}
+
+/**
+ * @param {string} name
+ * @param {string} value
+ * @returns {void}
+ */
 function requireValue(name, value) {
   if (!value) {
     throw new Error(`${name} is required`);
   }
 }
 
-requireValue("GITHUB_TOKEN", githubToken);
-requireValue("GITHUB_REPOSITORY", repository);
-requireValue("GITHUB_RUN_ID", currentRunId);
-requireValue("CURRENT_SHA", currentSha);
-requireValue("INDEXNOW_KEY", indexNowKey);
-
-if (!/^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) {
-  throw new Error(
-    "INDEXNOW_KEY must contain 8-128 letters, numbers, or dashes",
-  );
-}
-
-const keyLocation = `${ORIGIN}/${indexNowKey}.txt`;
-
+/**
+ * @param {number} milliseconds
+ * @returns {Promise<void>}
+ */
 function sleep(milliseconds) {
   return new Promise((resolve) => {
     setTimeout(resolve, milliseconds);
   });
 }
 
-async function github(path) {
+/**
+ * Fetch a text response with retries; used for the production IndexNow key.
+ * @param {string} url - Absolute URL to GET.
+ * @param {string} description - Label for error messages.
+ * @returns {Promise<string>} Response body text.
+ */
+async function fetchTextWithRetry(url, description) {
+  const attempts = 6;
+
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        headers: {
+          "User-Agent": INDEXNOW_USER_AGENT,
+          Accept: "text/plain",
+          "Cache-Control": "no-cache",
+        },
+      });
+
+      const body = await response.text();
+
+      if (response.ok) {
+        return body;
+      }
+
+      if (attempt === attempts) {
+        throw new Error(
+          `${description} returned HTTP ${response.status}: ` +
+            body.slice(0, 200),
+        );
+      }
+    } catch (error) {
+      if (attempt === attempts) {
+        throw error;
+      }
+    }
+
+    await sleep(attempt * 2000);
+  }
+
+  throw new Error(`${description} could not be fetched`);
+}
+
+/**
+ * @param {string} apiPath
+ * @returns {Promise<any>}
+ */
+async function github(apiPath) {
   const response = await fetch(
-    `https://api.github.com/repos/${repository}${path}`,
+    `https://api.github.com/repos/${repository}${apiPath}`,
     {
       headers: {
         Accept: "application/vnd.github+json",
@@ -61,76 +185,9 @@ async function github(path) {
   return response.json();
 }
 
-async function fetchTextWithRetry(url, description) {
-  const attempts = 6;
-
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      const response = await fetch(url, {
-        headers: {
-          "Cache-Control": "no-cache",
-        },
-      });
-
-      if (response.ok) {
-        return await response.text();
-      }
-
-      if (attempt === attempts) {
-        throw new Error(`${description} returned HTTP ` + response.status);
-      }
-    } catch (error) {
-      if (attempt === attempts) {
-        throw error;
-      }
-    }
-
-    await sleep(attempt * 2000);
-  }
-
-  throw new Error(`${description} could not be fetched`);
-}
-
-function decodeXml(value) {
-  return value
-    .replaceAll("&amp;", "&")
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">")
-    .replaceAll("&quot;", '"')
-    .replaceAll("&#39;", "'");
-}
-
-function productionUrl(value) {
-  const url = new URL(value, ORIGIN);
-
-  if (url.protocol !== "https:" || url.hostname !== HOST || url.port !== "") {
-    throw new Error(`Refusing non-production URL: ${url.href}`);
-  }
-
-  url.hash = "";
-
-  return url.href;
-}
-
-async function productionSitemapUrls() {
-  const xml = await fetchTextWithRetry(
-    `${SITEMAP_URL}?indexnow=${currentSha.slice(0, 12)}`,
-    "Production sitemap",
-  );
-
-  const urls = new Set(
-    Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/gs), (match) =>
-      productionUrl(decodeXml(match[1].trim())),
-    ),
-  );
-
-  if (urls.size === 0) {
-    throw new Error("Production sitemap did not contain any URLs");
-  }
-
-  return urls;
-}
-
+/**
+ * @returns {Promise<void>}
+ */
 async function verifyIndexNowKey() {
   const body = await fetchTextWithRetry(
     `${keyLocation}?indexnow=${currentSha.slice(0, 12)}`,
@@ -146,6 +203,9 @@ async function verifyIndexNowKey() {
   console.log("Verified IndexNow key on production.");
 }
 
+/**
+ * @returns {Promise<object | null>}
+ */
 async function previousIndexNowRun() {
   const currentRun = await github(`/actions/runs/${currentRunId}`);
 
@@ -160,6 +220,10 @@ async function previousIndexNowRun() {
   );
 }
 
+/**
+ * @param {...string} args
+ * @returns {string}
+ */
 function git(...args) {
   return execFileSync("git", args, {
     encoding: "utf8",
@@ -167,15 +231,25 @@ function git(...args) {
   }).trim();
 }
 
-function fileAtRevision(sha, path) {
+/**
+ * @param {string} sha
+ * @param {string} filePath
+ * @returns {string | null}
+ */
+function fileAtRevision(sha, filePath) {
   try {
-    return git("show", `${sha}:${path}`);
+    return git("show", `${sha}:${filePath}`);
   } catch {
     return null;
   }
 }
 
-function permalinkFromContent(path, content) {
+/**
+ * @param {string} filePath
+ * @param {string | null} content
+ * @returns {string | null}
+ */
+function permalinkFromContent(filePath, content) {
   if (!content) {
     return null;
   }
@@ -192,7 +266,7 @@ function permalinkFromContent(path, content) {
     }
   }
 
-  const normalized = path.replaceAll("\\", "/");
+  const normalized = filePath.replaceAll("\\", "/");
 
   if (normalized === "index.md" || normalized === "index.html") {
     return `${ORIGIN}/`;
@@ -205,32 +279,40 @@ function permalinkFromContent(path, content) {
   return productionUrl("/" + normalized.replace(/\.(md|html)$/, ".html"));
 }
 
-function ignoredSource(path) {
+/**
+ * @param {string} filePath
+ * @returns {boolean}
+ */
+function ignoredSource(filePath) {
   return (
-    path === "README.md" ||
-    path === "package.json" ||
-    path === "package-lock.json" ||
-    path === "CNAME" ||
-    path === "robots.txt" ||
-    path === "site.webmanifest" ||
-    path.startsWith(".github/") ||
-    path.startsWith(".well-known/") ||
-    path.startsWith("scripts/") ||
-    path.startsWith("test/") ||
-    path.startsWith("workers/")
+    filePath === "README.md" ||
+    filePath === "package.json" ||
+    filePath === "package-lock.json" ||
+    filePath === "CNAME" ||
+    filePath === "robots.txt" ||
+    filePath === "site.webmanifest" ||
+    filePath.startsWith(".github/") ||
+    filePath.startsWith(".well-known/") ||
+    filePath.startsWith("scripts/") ||
+    filePath.startsWith("test/") ||
+    filePath.startsWith("workers/")
   );
 }
 
-function affectsEveryPage(path) {
+/**
+ * @param {string} filePath
+ * @returns {boolean}
+ */
+function affectsEveryPage(filePath) {
   return (
-    path === "_config.yml" ||
-    path === "Gemfile" ||
-    path === "Gemfile.lock" ||
-    path === "assets/css/main.css" ||
-    path === "assets/images/joshternet-social.png" ||
-    path.startsWith("_layouts/") ||
-    path.startsWith("_includes/") ||
-    path.startsWith("_plugins/")
+    filePath === "_config.yml" ||
+    filePath === "Gemfile" ||
+    filePath === "Gemfile.lock" ||
+    filePath === "assets/css/main.css" ||
+    filePath === "assets/images/joshternet-social.png" ||
+    filePath.startsWith("_layouts/") ||
+    filePath.startsWith("_includes/") ||
+    filePath.startsWith("_plugins/")
   );
 }
 
@@ -254,16 +336,21 @@ const routeDependencies = new Map([
   ["implement/platforms.md", ["/implement/platforms/"]],
 ]);
 
-function addRouteDependencies(urls, path) {
-  if (path.startsWith("assets/network/sites/")) {
+/**
+ * @param {Set<string>} urls
+ * @param {string} filePath
+ * @returns {boolean}
+ */
+function addRouteDependencies(urls, filePath) {
+  if (filePath.startsWith("assets/network/sites/")) {
     urls.add(productionUrl("/network/"));
     urls.add(productionUrl("/wander/"));
 
     return true;
   }
 
-  if (path.startsWith("topics/") && path.endsWith(".md")) {
-    const slug = path.slice("topics/".length, -".md".length);
+  if (filePath.startsWith("topics/") && filePath.endsWith(".md")) {
+    const slug = filePath.slice("topics/".length, -".md".length);
 
     if (slug && slug !== "index") {
       urls.add(productionUrl(`/topics/${slug}/`));
@@ -272,8 +359,8 @@ function addRouteDependencies(urls, path) {
     }
   }
 
-  if (path.startsWith("implement/platforms/") && path.endsWith(".md")) {
-    const slug = path.slice("implement/platforms/".length, -".md".length);
+  if (filePath.startsWith("implement/platforms/") && filePath.endsWith(".md")) {
+    const slug = filePath.slice("implement/platforms/".length, -".md".length);
 
     if (slug) {
       urls.add(productionUrl(`/implement/platforms/${slug}/`));
@@ -282,7 +369,7 @@ function addRouteDependencies(urls, path) {
     }
   }
 
-  const routes = routeDependencies.get(path);
+  const routes = routeDependencies.get(filePath);
 
   if (!routes) {
     return false;
@@ -295,6 +382,11 @@ function addRouteDependencies(urls, path) {
   return true;
 }
 
+/**
+ * @param {string} previousSha
+ * @param {string} nextSha
+ * @returns {string[][]}
+ */
 function diffRecords(previousSha, nextSha) {
   const output = git(
     "diff",
@@ -314,6 +406,11 @@ function diffRecords(previousSha, nextSha) {
     .filter((parts) => parts.length >= 2);
 }
 
+/**
+ * @param {string} previousSha
+ * @param {string} nextSha
+ * @returns {{ full: boolean, urls: Set<string> }}
+ */
 function changedUrls(previousSha, nextSha) {
   try {
     git("merge-base", "--is-ancestor", previousSha, nextSha);
@@ -332,8 +429,8 @@ function changedUrls(previousSha, nextSha) {
     const paths = status.startsWith("R") ? [parts[1], parts[2]] : [parts[1]];
 
     if (
-      paths.some((path) => {
-        return path && affectsEveryPage(path);
+      paths.some((filePath) => {
+        return filePath && affectsEveryPage(filePath);
       })
     ) {
       return {
@@ -342,16 +439,16 @@ function changedUrls(previousSha, nextSha) {
       };
     }
 
-    for (const path of paths) {
-      if (!path || ignoredSource(path)) {
+    for (const filePath of paths) {
+      if (!filePath || ignoredSource(filePath)) {
         continue;
       }
 
-      if (addRouteDependencies(urls, path)) {
+      if (addRouteDependencies(urls, filePath)) {
         continue;
       }
 
-      if (path.startsWith("_data/") || path.startsWith("_")) {
+      if (filePath.startsWith("_data/") || filePath.startsWith("_")) {
         return {
           full: true,
           urls: new Set(),
@@ -388,16 +485,16 @@ function changedUrls(previousSha, nextSha) {
       continue;
     }
 
-    const path = parts[1];
+    const filePath = parts[1];
 
-    if (!/\.(md|html)$/.test(path)) {
+    if (!/\.(md|html)$/.test(filePath)) {
       continue;
     }
 
     if (status === "D") {
       const deletedUrl = permalinkFromContent(
-        path,
-        fileAtRevision(previousSha, path),
+        filePath,
+        fileAtRevision(previousSha, filePath),
       );
 
       if (deletedUrl) {
@@ -408,11 +505,14 @@ function changedUrls(previousSha, nextSha) {
     }
 
     const oldUrl = permalinkFromContent(
-      path,
-      fileAtRevision(previousSha, path),
+      filePath,
+      fileAtRevision(previousSha, filePath),
     );
 
-    const newUrl = permalinkFromContent(path, fileAtRevision(nextSha, path));
+    const newUrl = permalinkFromContent(
+      filePath,
+      fileAtRevision(nextSha, filePath),
+    );
 
     if (oldUrl) {
       urls.add(oldUrl);
@@ -429,6 +529,10 @@ function changedUrls(previousSha, nextSha) {
   };
 }
 
+/**
+ * @param {string[]} urlList
+ * @returns {Promise<void>}
+ */
 async function submitBatch(urlList) {
   const attempts = 3;
 
@@ -437,6 +541,7 @@ async function submitBatch(urlList) {
       method: "POST",
       headers: {
         "Content-Type": "application/json; " + "charset=utf-8",
+        "User-Agent": INDEXNOW_USER_AGENT,
       },
       body: JSON.stringify({
         host: HOST,
@@ -470,8 +575,12 @@ async function submitBatch(urlList) {
   }
 }
 
+/**
+ * @param {Iterable<string>} urls
+ * @returns {Promise<void>}
+ */
 async function submit(urls) {
-  const list = Array.from(urls, productionUrl).sort();
+  const list = Array.from(urls).sort();
 
   if (list.length === 0) {
     console.log("No production page URLs changed. " + "Nothing to submit.");
@@ -501,15 +610,50 @@ async function submit(urls) {
   }
 }
 
-async function main() {
-  await verifyIndexNowKey();
+/**
+ * Load `_site/sitemap.xml` only when a full submission is required.
+ * @returns {Promise<Set<string>>}
+ */
+async function loadSitemapUrls() {
+  const urls = await sitemapUrlsFromFile(DEFAULT_SITEMAP_PATH);
 
-  const sitemapUrls = await productionSitemapUrls();
+  console.log(`Loaded ${urls.size} URLs from ${DEFAULT_SITEMAP_PATH}.`);
+
+  return urls;
+}
+
+/**
+ * CLI entry: verify key, then submit incremental or full IndexNow batches.
+ * @returns {Promise<void>}
+ */
+async function main() {
+  githubToken = process.env.GITHUB_TOKEN ?? "";
+  repository = process.env.GITHUB_REPOSITORY ?? "";
+  currentRunId = process.env.GITHUB_RUN_ID ?? "";
+  currentSha = process.env.CURRENT_SHA ?? "";
+  indexNowKey = process.env.INDEXNOW_KEY ?? "";
+  const forceFull = process.env.FORCE_FULL === "true";
+
+  requireValue("GITHUB_TOKEN", githubToken);
+  requireValue("GITHUB_REPOSITORY", repository);
+  requireValue("GITHUB_RUN_ID", currentRunId);
+  requireValue("CURRENT_SHA", currentSha);
+  requireValue("INDEXNOW_KEY", indexNowKey);
+
+  if (!/^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) {
+    throw new Error(
+      "INDEXNOW_KEY must contain 8-128 letters, numbers, or dashes",
+    );
+  }
+
+  keyLocation = `${ORIGIN}/${indexNowKey}.txt`;
+
+  await verifyIndexNowKey();
 
   if (forceFull) {
     console.log("Full submission requested.");
 
-    await submit(sitemapUrls);
+    await submit(await loadSitemapUrls());
 
     return;
   }
@@ -522,7 +666,7 @@ async function main() {
         "Submitting the complete production sitemap.",
     );
 
-    await submit(sitemapUrls);
+    await submit(await loadSitemapUrls());
 
     return;
   }
@@ -533,7 +677,7 @@ async function main() {
         "Submitting the complete production sitemap.",
     );
 
-    await submit(sitemapUrls);
+    await submit(await loadSitemapUrls());
 
     return;
   }
@@ -546,7 +690,7 @@ async function main() {
         "Submitting the complete production sitemap.",
     );
 
-    await submit(sitemapUrls);
+    await submit(await loadSitemapUrls());
 
     return;
   }
@@ -565,7 +709,7 @@ async function main() {
         "Submitting the complete production sitemap.",
     );
 
-    await submit(sitemapUrls);
+    await submit(await loadSitemapUrls());
 
     return;
   }
@@ -573,4 +717,10 @@ async function main() {
   await submit(changes.urls);
 }
 
-await main();
+const isDirectRun =
+  Boolean(process.argv[1]) &&
+  pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isDirectRun) {
+  await main();
+}

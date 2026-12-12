@@ -542,8 +542,27 @@ export function dedupeCrosspostedContentItems(items) {
 }
 
 /**
+ * True when the URL is a reading log / bookshelf entry (`/reading/…`),
+ * not a blog post for What's New.
+ * @param {unknown} url
+ * @returns {boolean}
+ */
+export function isReadingLogUrl(url) {
+  try {
+    const first = new URL(String(url || "")).pathname
+      .replace(/^\/+/, "")
+      .split("/")[0]
+      ?.replace(/\.(html?|php|aspx?)$/i, "")
+      .toLowerCase();
+    return first === "reading";
+  } catch {
+    return false;
+  }
+}
+
+/**
  * True when a row is writing for What's New: an article or note, or an
- * untyped post, that is not an episode announcement.
+ * untyped post, that is not an episode announcement or a reading log.
  * @param {unknown} item
  * @returns {boolean}
  */
@@ -556,6 +575,10 @@ export function isWritingActivityItem(item) {
   const type = String(record.content_type || "");
 
   if (type && type !== "article" && type !== "note") {
+    return false;
+  }
+
+  if (isReadingLogUrl(record.url)) {
     return false;
   }
 
@@ -1782,6 +1805,23 @@ export function isPortfolioIndexedProjectTitle(title) {
 }
 
 /**
+ * True when the URL host is a weblog (`blog.example`, `www.blog.example`).
+ * Root permalinks on those hosts are posts, not studio products.
+ * @param {unknown} url
+ * @returns {boolean}
+ */
+export function isBlogHostedUrl(url) {
+  try {
+    const host = new URL(String(url || "")).hostname
+      .replace(/^www\./i, "")
+      .toLowerCase();
+    return host === "blog" || host.startsWith("blog.");
+  } catch {
+    return false;
+  }
+}
+
+/**
  * True when the URL is a single-segment product path (e.g. `/somaspace`),
  * not a creative-index root like `/work` and not site chrome.
  * @param {unknown} url
@@ -1791,6 +1831,10 @@ export function isNamedRootProjectUrl(url) {
   const parts = pathnameParts(url);
 
   if (!parts || parts.length !== 1) {
+    return false;
+  }
+
+  if (isBlogHostedUrl(url)) {
     return false;
   }
 

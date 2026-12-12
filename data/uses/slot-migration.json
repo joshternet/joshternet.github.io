@@ -17,6 +17,118 @@
       "rule": "catalog"
     },
     {
+      "origin": "https://thamara.co.uk",
+      "name": "Anker 7-in-1 USB Data Hub",
+      "stored_id": "observed:anker-7-in-1-usb-data-hub",
+      "tool_id": "observed:anker-7-in-1-usb-data-hub",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Anker PowerPort 5 Desktop Charger",
+      "stored_id": "observed:anker-powerport-5-desktop-charger",
+      "tool_id": "observed:anker-powerport-5-desktop-charger",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Anker Prime 250W Charging Station",
+      "stored_id": "observed:anker-prime-250w-charging-station",
+      "tool_id": "observed:anker-prime-250w-charging-station",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Apple TV",
+      "stored_id": "observed:apple-tv",
+      "tool_id": "observed:apple-tv",
+      "slot_id": "display",
+      "rule": "product-shape"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Behance",
+      "stored_id": "observed:behance",
+      "tool_id": "observed:behance",
+      "slot_id": "design",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "iPhone 15 Pro 128GB",
+      "stored_id": "observed:iphone-15-pro-128gb",
+      "tool_id": "observed:iphone-15-pro-128gb",
+      "slot_id": "phone",
+      "rule": "product-shape"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "iPhone 8 64GB",
+      "stored_id": "observed:iphone-8-64gb",
+      "tool_id": "observed:iphone-8-64gb",
+      "slot_id": "phone",
+      "rule": "product-shape"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Ko-fi",
+      "stored_id": "observed:ko-fi",
+      "tool_id": "observed:ko-fi",
+      "slot_id": "design",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "LG C4 48″ OLED TV",
+      "stored_id": "observed:lg-c4-48-oled-tv",
+      "tool_id": "observed:lg-c4-48-oled-tv",
+      "slot_id": "display",
+      "rule": "product-shape"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Logitech MX Keys",
+      "stored_id": "observed:logitech-mx-keys",
+      "tool_id": "observed:logitech-mx-keys",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Logitech MX Master 2S Wireless Mouse",
+      "stored_id": "observed:logitech-mx-master-2s-wireless-mouse",
+      "tool_id": "observed:logitech-mx-master-2s-wireless-mouse",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "pCon planner",
+      "stored_id": "observed:pcon-planner",
+      "tool_id": "observed:pcon-planner",
+      "slot_id": "design",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Redbubble",
+      "stored_id": "observed:redbubble",
+      "tool_id": "observed:redbubble",
+      "slot_id": "design",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Seagate Backup Plus 5TB External HDD",
+      "stored_id": "observed:seagate-backup-plus-5tb-external-hdd",
+      "tool_id": "observed:seagate-backup-plus-5tb-external-hdd",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
       "origin": "https://www.joshmedeski.com",
       "name": "Apple MacBook Pro",
       "stored_id": "observed:apple-macbook-pro",
@@ -31,6 +143,22 @@
       "tool_id": "observed:asus-jelly75-kd201",
       "slot_id": "keyboard",
       "rule": "section"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
+      "name": "iPad Pro 12.9-inch (M1)",
+      "stored_id": "observed:ipad-pro-12-9-inch-m1",
+      "tool_id": "observed:ipad-pro-12-9-inch-m1",
+      "slot_id": "tablet",
+      "rule": "product-shape"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
+      "name": "iPhone 18 Pro",
+      "stored_id": "observed:iphone-18-pro",
+      "tool_id": "observed:iphone-18-pro",
+      "slot_id": "phone",
+      "rule": "product-shape"
     },
     {
       "origin": "https://www.joshmedeski.com",
@@ -101,6 +229,10 @@
     {
       "origin": "https://joshua.seigler.net",
       "name": "USB microphone with boom"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Basic and inexpensive peripherals (perfectly serviceable)"
     }
   ],
   "slot_assignments": [
@@ -526,7 +658,7 @@
       "stored_id": "back-the-fuck-up",
       "tool_id": "back-the-fuck-up",
       "slot_id": "backup",
-      "rule": "approved-url"
+      "rule": "catalog"
     },
     {
       "origin": "https://joshtronic.com",
@@ -1169,6 +1301,206 @@
       "rule": "approved-url"
     },
     {
+      "origin": "https://thamara.co.uk",
+      "name": "Apple Music",
+      "stored_id": "apple-music",
+      "tool_id": "apple-music",
+      "slot_id": "media-service",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Canva",
+      "stored_id": "canva",
+      "tool_id": "canva",
+      "slot_id": "design",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Claude",
+      "stored_id": "claude",
+      "tool_id": "claude",
+      "slot_id": "ai-assistant",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Discord",
+      "stored_id": "discord",
+      "tool_id": "discord",
+      "slot_id": "chat",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Dropbox",
+      "stored_id": "dropbox",
+      "tool_id": "dropbox",
+      "slot_id": "file-sync",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Flighty",
+      "stored_id": "flighty",
+      "tool_id": "flighty",
+      "slot_id": "travel",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "GitHub",
+      "stored_id": "github",
+      "tool_id": "github",
+      "slot_id": "git-forge",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Kindle",
+      "stored_id": "kindle",
+      "tool_id": "kindle",
+      "slot_id": "reading-app",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Mac mini",
+      "stored_id": "mac-mini",
+      "tool_id": "mac-mini",
+      "slot_id": "computer",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "MacBook Air",
+      "stored_id": "macbook-air",
+      "tool_id": "macbook-air",
+      "slot_id": "computer",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Anker 7-in-1 USB Data Hub",
+      "stored_id": "observed:anker-7-in-1-usb-data-hub",
+      "tool_id": "observed:anker-7-in-1-usb-data-hub",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Anker PowerPort 5 Desktop Charger",
+      "stored_id": "observed:anker-powerport-5-desktop-charger",
+      "tool_id": "observed:anker-powerport-5-desktop-charger",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Anker Prime 250W Charging Station",
+      "stored_id": "observed:anker-prime-250w-charging-station",
+      "tool_id": "observed:anker-prime-250w-charging-station",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Apple TV",
+      "stored_id": "observed:apple-tv",
+      "tool_id": "observed:apple-tv",
+      "slot_id": "display",
+      "rule": "product-shape"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Behance",
+      "stored_id": "observed:behance",
+      "tool_id": "observed:behance",
+      "slot_id": "design",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "iPhone 15 Pro 128GB",
+      "stored_id": "observed:iphone-15-pro-128gb",
+      "tool_id": "observed:iphone-15-pro-128gb",
+      "slot_id": "phone",
+      "rule": "product-shape"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "iPhone 8 64GB",
+      "stored_id": "observed:iphone-8-64gb",
+      "tool_id": "observed:iphone-8-64gb",
+      "slot_id": "phone",
+      "rule": "product-shape"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Ko-fi",
+      "stored_id": "observed:ko-fi",
+      "tool_id": "observed:ko-fi",
+      "slot_id": "design",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "LG C4 48″ OLED TV",
+      "stored_id": "observed:lg-c4-48-oled-tv",
+      "tool_id": "observed:lg-c4-48-oled-tv",
+      "slot_id": "display",
+      "rule": "product-shape"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Logitech MX Keys",
+      "stored_id": "observed:logitech-mx-keys",
+      "tool_id": "observed:logitech-mx-keys",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Logitech MX Master 2S Wireless Mouse",
+      "stored_id": "observed:logitech-mx-master-2s-wireless-mouse",
+      "tool_id": "observed:logitech-mx-master-2s-wireless-mouse",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "pCon planner",
+      "stored_id": "observed:pcon-planner",
+      "tool_id": "observed:pcon-planner",
+      "slot_id": "design",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Redbubble",
+      "stored_id": "observed:redbubble",
+      "tool_id": "observed:redbubble",
+      "slot_id": "design",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Seagate Backup Plus 5TB External HDD",
+      "stored_id": "observed:seagate-backup-plus-5tb-external-hdd",
+      "tool_id": "observed:seagate-backup-plus-5tb-external-hdd",
+      "slot_id": "desk",
+      "rule": "section"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Visual Studio Code",
+      "stored_id": "visual-studio-code",
+      "tool_id": "visual-studio-code",
+      "slot_id": "editor-ide",
+      "rule": "catalog"
+    },
+    {
       "origin": "https://www.joshfinnie.com",
       "name": "Keyboard.io Atreus",
       "stored_id": "atreus",
@@ -1354,6 +1686,22 @@
     },
     {
       "origin": "https://www.joshmedeski.com",
+      "name": "Mac mini (M4)",
+      "stored_id": "mac-mini",
+      "tool_id": "mac-mini",
+      "slot_id": "computer",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
+      "name": "Nintendo Switch 2",
+      "stored_id": "nintendo-switch-2",
+      "tool_id": "nintendo-switch-2",
+      "slot_id": "game-console",
+      "rule": "catalog"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
       "name": "Apple MacBook Pro",
       "stored_id": "observed:apple-macbook-pro",
       "tool_id": "macbook-pro-16",
@@ -1367,6 +1715,22 @@
       "tool_id": "observed:asus-jelly75-kd201",
       "slot_id": "keyboard",
       "rule": "section"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
+      "name": "iPad Pro 12.9-inch (M1)",
+      "stored_id": "observed:ipad-pro-12-9-inch-m1",
+      "tool_id": "observed:ipad-pro-12-9-inch-m1",
+      "slot_id": "tablet",
+      "rule": "product-shape"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
+      "name": "iPhone 18 Pro",
+      "stored_id": "observed:iphone-18-pro",
+      "tool_id": "observed:iphone-18-pro",
+      "slot_id": "phone",
+      "rule": "product-shape"
     },
     {
       "origin": "https://www.joshmedeski.com",
@@ -1415,6 +1779,14 @@
       "tool_id": "observed:zsa-moonlander",
       "slot_id": "keyboard",
       "rule": "section"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
+      "name": "Steam Deck OLED",
+      "stored_id": "steam-deck",
+      "tool_id": "steam-deck",
+      "slot_id": "game-console",
+      "rule": "catalog"
     },
     {
       "origin": "https://www.joshuabaker.com",
@@ -1641,6 +2013,22 @@
       "tool_id": null,
       "slot_id": null,
       "rule": "generic-gear"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Intel Core i5 12400F Processor",
+      "stored_id": "observed:intel-core-i5-12400f-processor",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "component"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Nvidia GEFORCE RTX 3050 Graphics",
+      "stored_id": "observed:nvidia-geforce-rtx-3050-graphics",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "component"
     },
     {
       "origin": "https://www.joshfinnie.com",
@@ -1919,6 +2307,1006 @@
       "rule": "unresolved"
     },
     {
+      "origin": "https://thamara.co.uk",
+      "name": "1TB SSD",
+      "stored_id": "observed:1tb-ssd",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "2x 27″ LG IPS Monitors (Inexpensive, unremarkable, works)",
+      "stored_id": "observed:2x-27-lg-ips-monitors-inexpensive-unremarkable-works",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "46mm Aluminium",
+      "stored_id": "observed:46mm-aluminium",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "AirTag",
+      "stored_id": "observed:airtag",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "AllTrails",
+      "stored_id": "observed:alltrails",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Amazon Alexa & Tapo",
+      "stored_id": "observed:amazon-alexa-tapo",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Amazon Echo Pop",
+      "stored_id": "observed:amazon-echo-pop",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Amazon Echo Show 5",
+      "stored_id": "observed:amazon-echo-show-5",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "AmazonBasics Dynamic Vocal Microphone",
+      "stored_id": "observed:amazonbasics-dynamic-vocal-microphone",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Amphetamine",
+      "stored_id": "observed:amphetamine",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Anker Soundcore Life Q20 Wireless Headphones",
+      "stored_id": "observed:anker-soundcore-life-q20-wireless-headphones",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Apple Calendar",
+      "stored_id": "observed:apple-calendar",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Apple Health & Apple Fitness",
+      "stored_id": "observed:apple-health-apple-fitness",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Apple Journal",
+      "stored_id": "observed:apple-journal",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Apple Notes",
+      "stored_id": "observed:apple-notes",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Apple Passwords",
+      "stored_id": "observed:apple-passwords",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Apple Reminders",
+      "stored_id": "observed:apple-reminders",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Apple Watch Series 10 GPS",
+      "stored_id": "observed:apple-watch-series-10-gps",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Astro Editor",
+      "stored_id": "observed:astro-editor",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Avios",
+      "stored_id": "observed:avios",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Bandcamp",
+      "stored_id": "observed:bandcamp",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Bandsintown & Songkick",
+      "stored_id": "observed:bandsintown-songkick",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Basic and inexpensive peripherals (perfectly serviceable)",
+      "stored_id": "observed:basic-and-inexpensive-peripherals-perfectly-serviceable",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "BBC iPlayer",
+      "stored_id": "observed:bbc-iplayer",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Bear",
+      "stored_id": "observed:bear",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Behringer UMC 404HD USB Audio Interface",
+      "stored_id": "observed:behringer-umc-404hd-usb-audio-interface",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Blink",
+      "stored_id": "observed:blink",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Blink Outdoor 4 Security Cameras",
+      "stored_id": "observed:blink-outdoor-4-security-cameras",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Booking.com / Hotels.com / Expedia / Airbnb",
+      "stored_id": "observed:booking-com-hotels-com-expedia-airbnb",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Carrot",
+      "stored_id": "observed:carrot",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Channel 4",
+      "stored_id": "observed:channel-4",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Co-op Live",
+      "stored_id": "observed:co-op-live",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Co-op Membership",
+      "stored_id": "observed:co-op-membership",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "CopyClip 2",
+      "stored_id": "observed:copyclip-2",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Credit Karma",
+      "stored_id": "observed:credit-karma",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Current",
+      "stored_id": "observed:current",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "D’Addario Clip",
+      "stored_id": "observed:d-addario-clip",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Discourse Hub",
+      "stored_id": "observed:discourse-hub",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "DJI Mimo",
+      "stored_id": "observed:dji-mimo",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "DJI Osmo Mobile 7 Handheld Gimbal",
+      "stored_id": "observed:dji-osmo-mobile-7-handheld-gimbal",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Dumb Phone (dp)",
+      "stored_id": "observed:dumb-phone-dp",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "EasyJet / Aer Lingus & other Oneworld airlines",
+      "stored_id": "observed:easyjet-aer-lingus-other-oneworld-airlines",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Epiphone 1959 Les Paul Standard",
+      "stored_id": "observed:epiphone-1959-les-paul-standard",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Epiphone Embassy Bass",
+      "stored_id": "observed:epiphone-embassy-bass",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Eventim",
+      "stored_id": "observed:eventim",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Fender Blues Deluxe Harmonica",
+      "stored_id": "observed:fender-blues-deluxe-harmonica",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Fender Champion 20 Solid State Combo Amplifier",
+      "stored_id": "observed:fender-champion-20-solid-state-combo-amplifier",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Fender Player Series Stratocaster",
+      "stored_id": "observed:fender-player-series-stratocaster",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Fender Tune",
+      "stored_id": "observed:fender-tune",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Finances 2",
+      "stored_id": "observed:finances-2",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "fonaCAB / Uber / Value Cabs",
+      "stored_id": "observed:fonacab-uber-value-cabs",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "freeCodeCamp",
+      "stored_id": "observed:freecodecamp",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Freevee",
+      "stored_id": "observed:freevee",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "GarageBand",
+      "stored_id": "observed:garageband",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Goodreads",
+      "stored_id": "observed:goodreads",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Google Authenticator",
+      "stored_id": "observed:google-authenticator",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Google Drive",
+      "stored_id": "observed:google-drive",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Google Gemini",
+      "stored_id": "observed:google-gemini",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Google Maps",
+      "stored_id": "observed:google-maps",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Google Photos",
+      "stored_id": "observed:google-photos",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Google Workspace (Slides, Sheets, Docs)",
+      "stored_id": "observed:google-workspace-slides-sheets-docs",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "HISENSE AX3120G 3.1.2 Sound Bar",
+      "stored_id": "observed:hisense-ax3120g-3-1-2-sound-bar",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "iCloud Drive",
+      "stored_id": "observed:icloud-drive",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "iMessage & WhatsApp",
+      "stored_id": "observed:imessage-whatsapp",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "ITVX",
+      "stored_id": "observed:itvx",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "JustWatch",
+      "stored_id": "observed:justwatch",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Key of D",
+      "stored_id": "observed:key-of-d",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Konig & Meyer Harmonica Holder",
+      "stored_id": "observed:konig-meyer-harmonica-holder",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "L530B Smart Bulbs",
+      "stored_id": "observed:l530b-smart-bulbs",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Letterboxd",
+      "stored_id": "observed:letterboxd",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Libby",
+      "stored_id": "observed:libby",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Libraries NI",
+      "stored_id": "observed:libraries-ni",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Little Dot MKII Tube Headphone Amplifier",
+      "stored_id": "observed:little-dot-mkii-tube-headphone-amplifier",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Lovable",
+      "stored_id": "observed:lovable",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Massdrop x Sennheiser HD 6XX (HD 660) Headphones",
+      "stored_id": "observed:massdrop-x-sennheiser-hd-6xx-hd-660-headphones",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Microsoft Authenticator",
+      "stored_id": "observed:microsoft-authenticator",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Morris W-18 Dreadnought Acoustic",
+      "stored_id": "observed:morris-w-18-dreadnought-acoustic",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Moukey MMs-1 Adjustable Microphone Arm",
+      "stored_id": "observed:moukey-mms-1-adjustable-microphone-arm",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Mozilla Firefox",
+      "stored_id": "observed:mozilla-firefox",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Mozilla Thunderbird",
+      "stored_id": "observed:mozilla-thunderbird",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Mozilla Thundermail",
+      "stored_id": "observed:mozilla-thundermail",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "MUBI",
+      "stored_id": "observed:mubi",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Nectar",
+      "stored_id": "observed:nectar",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Netflix",
+      "stored_id": "observed:netflix",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "NetNewsWire, Unread, inoreader",
+      "stored_id": "observed:netnewswire-unread-inoreader",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Now",
+      "stored_id": "observed:now",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "OneDrive",
+      "stored_id": "observed:onedrive",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Overcast",
+      "stored_id": "observed:overcast",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "PayPal Honey",
+      "stored_id": "observed:paypal-honey",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Pretty Progress",
+      "stored_id": "observed:pretty-progress",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Prime Video",
+      "stored_id": "observed:prime-video",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "PS Deals",
+      "stored_id": "observed:ps-deals",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Rakuten Cashback",
+      "stored_id": "observed:rakuten-cashback",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Realistic 42-2110 Stereo Switcher",
+      "stored_id": "observed:realistic-42-2110-stereo-switcher",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Runna",
+      "stored_id": "observed:runna",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Schiit Loki Mini+ Equaliser",
+      "stored_id": "observed:schiit-loki-mini+-equaliser",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Schiit Magni Heresy Solid State Headphone Amplifier",
+      "stored_id": "observed:schiit-magni-heresy-solid-state-headphone-amplifier",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Schiit Modi 3+ DAC",
+      "stored_id": "observed:schiit-modi-3+-dac",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "See Tickets",
+      "stored_id": "observed:see-tickets",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Signal",
+      "stored_id": "observed:signal",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Skiddle",
+      "stored_id": "observed:skiddle",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Skyscanner",
+      "stored_id": "observed:skyscanner",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Software & Web",
+      "stored_id": "observed:software-web",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Spark",
+      "stored_id": "observed:spark",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Strava",
+      "stored_id": "observed:strava",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Stylophone Pocket Synthesizer",
+      "stored_id": "observed:stylophone-pocket-synthesizer",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Tapo H100 Smart Hub",
+      "stored_id": "observed:tapo-h100-smart-hub",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Tapo L510E",
+      "stored_id": "observed:tapo-l510e",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Tapo P110M Smart Plugs",
+      "stored_id": "observed:tapo-p110m-smart-plugs",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Tapo T110 Door Alarm",
+      "stored_id": "observed:tapo-t110-door-alarm",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Tesco Clubcard",
+      "stored_id": "observed:tesco-clubcard",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Ticketmaster",
+      "stored_id": "observed:ticketmaster",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Tiger Double Guitar Stands",
+      "stored_id": "observed:tiger-double-guitar-stands",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Trainline / Translink mLink",
+      "stored_id": "observed:trainline-translink-mlink",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Trakt",
+      "stored_id": "observed:trakt",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Trello",
+      "stored_id": "observed:trello",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Tripadvisor",
+      "stored_id": "observed:tripadvisor",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Twickets",
+      "stored_id": "observed:twickets",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Vox amPlug2 Bass Guitar Headphone Amplifier",
+      "stored_id": "observed:vox-amplug2-bass-guitar-headphone-amplifier",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Website Tools",
+      "stored_id": "observed:website-tools",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "weTag mini",
+      "stored_id": "observed:wetag-mini",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Windows PC",
+      "stored_id": "observed:windows-pc",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "WPS Office",
+      "stored_id": "observed:wps-office",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "YouTube",
+      "stored_id": "observed:youtube",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://thamara.co.uk",
+      "name": "Zoom & Microsoft Teams",
+      "stored_id": "observed:zoom-microsoft-teams",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
       "origin": "https://www.joshfinnie.com",
       "name": "herdr",
       "stored_id": "observed:herdr",
@@ -1968,6 +3356,22 @@
     },
     {
       "origin": "https://www.joshmedeski.com",
+      "name": "Apple Vision Pro",
+      "stored_id": "observed:apple-vision-pro",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
+      "name": "Apple Watch Series 12",
+      "stored_id": "observed:apple-watch-series-12",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
       "name": "AT-LP120XUSB",
       "stored_id": "observed:at-lp120xusb",
       "tool_id": null,
@@ -2002,6 +3406,22 @@
       "origin": "https://www.joshmedeski.com",
       "name": "Drop + Grell OAE1",
       "stored_id": "observed:drop-+-grell-oae1",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
+      "name": "Gaming PC",
+      "stored_id": "observed:gaming-pc",
+      "tool_id": null,
+      "slot_id": null,
+      "rule": "unresolved"
+    },
+    {
+      "origin": "https://www.joshmedeski.com",
+      "name": "PlayStation 5",
+      "stored_id": "observed:playstation-5",
       "tool_id": null,
       "slot_id": null,
       "rule": "unresolved"

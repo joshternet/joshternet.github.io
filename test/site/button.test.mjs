@@ -1,5 +1,5 @@
 /**
- * Goal: Button docs and embed contract without reusable image files.
+ * Goal: Button docs and embed contract for the official GIF faces.
  */
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
@@ -40,12 +40,12 @@ test("button page documents all four states and the one-line embed", async () =>
   assert.match(page, /Undeclared/);
   assert.match(page, /Join the Joshternet/);
   assert.match(page, /joshternet-button\.js/);
-  assert.match(page, /20261004/);
+  assert.match(page, /20261212/);
   assert.match(page, /script-src https:\/\/joshternet\.org/);
   assert.match(page, /connect-src https:\/\/joshternet\.org/);
-  assert.doesNotMatch(page, /img-src https:\/\/joshternet\.org/);
+  assert.match(page, /img-src https:\/\/joshternet\.org/);
+  assert.match(page, /assets\/buttons/);
   assert.doesNotMatch(page, /\.png/);
-  assert.doesNotMatch(page, /assets\/buttons/);
   assert.doesNotMatch(page, /imageURL/);
   assert.match(
     page,
@@ -61,13 +61,28 @@ test("button page documents all four states and the one-line embed", async () =>
   assert.match(config, /embed_src: "https:\/\/joshternet\.org\/embed\//);
   assert.match(guide, /\/implement\/buttons\//);
   assert.match(layout, /site-footer__button/);
-  assert.match(layout, /joshternet-button\.js/);
+  assert.match(layout, /assets\/buttons\/undeclared\.gif/);
+  assert.match(layout, /width="88"/);
+  assert.match(layout, /height="31"/);
+  assert.doesNotMatch(layout, /joshternet-button\.js/);
   assert.match(wrangler, /joshternet\.org\/embed\/\*/);
   assert.match(wrangler, /joshternet\.org\/api\/button-state\*/);
   assert.doesNotMatch(wrangler, /joshternet\.org\/button\*/);
   assert.doesNotMatch(wrangler, /assets:\s*\{/);
   assert.doesNotMatch(wrangler, /"directory": "\.\/public"/);
   assert.match(wrangler, /www\.joshternet\.org\/embed\/\*/);
+  assert.match(wrangler, /EMBED_VERSION": "20261212"/);
+});
+
+test("official button GIF files are published under assets/buttons", async () => {
+  for (const relativePath of [
+    "assets/buttons/verified-josh.gif",
+    "assets/buttons/verified-non-josh.gif",
+    "assets/buttons/undeclared.gif",
+    "assets/buttons/join-the-joshternet.gif",
+  ]) {
+    await access(path.join(root, relativePath));
+  }
 });
 
 test("official button PNG files are not published", async () => {

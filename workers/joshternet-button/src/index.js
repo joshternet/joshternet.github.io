@@ -3,8 +3,8 @@
  * Public Joshternet membership button service. Registry is the only membership
  * source. Never fetch the supplied origin or /.well-known/josh. Fail closed
  * when the registry cannot be read (never show Join on registry failure).
- * Artwork is inline SVG from the embed after a successful state check, not a
- * downloadable image file.
+ * The embed loads official GIFs from the hub `/assets/buttons/` set after a
+ * successful state check. This Worker does not serve those binaries.
  *
  * Routes:
  * - GET /embed/joshternet-button.js
@@ -34,7 +34,7 @@ const DEFAULT_REGISTRY_URL =
   "https://raw.githubusercontent.com/joshternet/index-data/main/registry.json";
 
 const DEFAULT_SITE_ORIGIN = "https://joshternet.org";
-const EMBED_VERSION = "20261004";
+const EMBED_VERSION = "20261212";
 const REGISTRY_CACHE_TTL_SECONDS = 300;
 const STATE_CACHE_TTL_SECONDS = 300;
 

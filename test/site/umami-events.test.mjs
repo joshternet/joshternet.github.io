@@ -158,18 +158,14 @@ test("skips rel=me, mailto, and hash-only links", () => {
   assert.equal(joshternetLinkEventFromHref("#main-content", null), null);
 });
 
-test("umami-events skips dedicated join CTA link tracking via data attribute", async () => {
-  const source = await readFile(
-    fileURLToPath(new URL("../../assets/js/umami-events.js", import.meta.url)),
-    "utf8",
-  );
-
+test("umami-events honors data-joshternet-skip-link-track", async () => {
   assert.match(source, /data-joshternet-skip-link-track/);
-  assert.match(source, /data-joshternet-track/);
-  assert.match(source, /maybeTrackDedicatedAnchor/);
+  assert.doesNotMatch(source, /data-joshternet-track/);
+  assert.doesNotMatch(source, /maybeTrackDedicatedAnchor/);
+  assert.doesNotMatch(source, /github_star_cta_clicked/);
 });
 
-test("dedicated data-joshternet-track fires once and skips outbound", () => {
+test("data-joshternet-skip-link-track skips outbound click tracking", () => {
   const calls = [];
   /** @type {Function[]} */
   const clickHandlers = [];
@@ -181,7 +177,7 @@ test("dedicated data-joshternet-track fires once and skips outbound", () => {
     setTimeout: globalThis.setTimeout.bind(globalThis),
     clearTimeout: globalThis.clearTimeout.bind(globalThis),
     location: {
-      pathname: "/about/",
+      pathname: "/join/",
       origin: "https://joshternet.org",
     },
     document: {
@@ -217,9 +213,7 @@ test("dedicated data-joshternet-track fires once and skips outbound", () => {
   assert.equal(clickHandlers.length, 1);
 
   const attrs = {
-    href: "https://github.com/joshternet/joshternet.github.io",
-    "data-joshternet-track": "github_star_cta_clicked",
-    "data-joshternet-track-location": "header",
+    href: "https://joshua.example/implement/jekyll/",
     "data-joshternet-skip-link-track": "",
   };
 
@@ -255,16 +249,7 @@ test("dedicated data-joshternet-track fires once and skips outbound", () => {
     },
   });
 
-  assertJsonEqual(calls, [
-    {
-      name: "github_star_cta_clicked",
-      data: {
-        location: "header",
-        repository: "joshternet/joshternet.github.io",
-        page: "/about/",
-      },
-    },
-  ]);
+  assert.deepEqual(calls, []);
 });
 
 test("inbound-arrival classifies member, other, and skips direct or same-origin", () => {

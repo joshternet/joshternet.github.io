@@ -61,6 +61,8 @@ export const SHOWCASE_CHROME_TREE_ROOTS = Object.freeze([
   "categories",
   "category",
   "notes",
+  "notebook",
+  "wiki",
   "reading",
   "posts",
   "blog",
@@ -135,6 +137,10 @@ const SHOWCASE_CHROME_EXTRA_SEGMENTS = new Set([
   // Digital gardens are note collections, like /notes/ and /reading/.
   "digital-garden",
   "garden",
+  // Index of a site's own slash pages (not a creative work).
+  "slashpages",
+  "slash-pages",
+  "slashes",
   // Article libraries (celebrant guides, how-tos), not creative work.
   "resources",
   // Legal and policy pages (not only the bare /privacy/ and /terms/ labels).

@@ -119,10 +119,10 @@ test("built _site discovery surfaces never advertise the GitHub Pages hostname",
 });
 
 test("GitHub repository links may name joshternet.github.io as a repo, not a site origin", async () => {
-  const star = await read("_includes/github-star.html");
+  const readme = await read("README.md");
   assert.match(
-    star,
-    /href="https:\/\/github\.com\/joshternet\/joshternet\.github\.io"/,
+    readme,
+    /https:\/\/github\.com\/joshternet\/joshternet\.github\.io/,
   );
-  assert.doesNotMatch(star, /href="https:\/\/joshternet\.github\.io"/);
+  assert.doesNotMatch(readme, /\]\(https:\/\/joshternet\.github\.io\/?\)/);
 });
