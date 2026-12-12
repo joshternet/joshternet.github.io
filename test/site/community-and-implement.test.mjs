@@ -54,7 +54,8 @@ test("community page points at #joshternet without embedding chat; footer omits 
     /site-footer__nav[\s\S]*>GitHub<span aria-hidden="true">↗/,
   );
   assert.match(layout, /site-footer__button/);
-  assert.match(layout, /joshternet-button\.js/);
+  assert.match(layout, /assets\/buttons\/undeclared\.gif/);
+  assert.doesNotMatch(layout, /joshternet-button\.js/);
 });
 
 test("governance page keeps founding maintainer PRE-JOSH and Draft boundaries", async () => {

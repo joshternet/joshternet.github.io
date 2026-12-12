@@ -5,8 +5,29 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ## Unreleased
 
+### Changed
+
+- **Joshternet button GIFs:** The membership embed now shows the official
+  animated faces from `/assets/buttons/` instead of inline SVG. The hub footer
+  uses the local undeclared GIF for Joshternet’s own face.
+
 ### Fixed
 
+- **IndexNow no longer fetches production sitemap:** The IndexNow workflow
+  builds `_site/sitemap.xml` from the deployed commit and submits from that
+  file, so CI is not blocked when the edge returns HTTP 403 on
+  `/sitemap.xml`. Production is still used to verify the IndexNow key.
+- **Development CSP allows loopback button GIFs:** Local preview `img-src`
+  includes both `http://127.0.0.1:4000` and `http://localhost:4000` so the
+  membership embed can load hub artwork when the page host and `SITE_ORIGIN`
+  disagree on loopback naming.
+- **Reading logs stay out of What's New:** Posts under `/reading/` (book club
+  sittings and similar) no longer appear in the activity feed.
+- **Notebook hubs are not Showcase projects:** Personal blog indexes like
+  `/notebook/` stay out of Showcase the same way `/blog/` and `/notes/` do.
+- **Slashpages, wiki, and blog-host posts are not projects:** `/slashpages/`
+  and `/wiki/` stay out of Showcase, and root permalinks on `blog.*` hosts
+  are treated as posts rather than named studio products.
 - **Substack icon links to the publication:** A Network card's Substack icon
   now opens the Substack page instead of its RSS feed.
 - **Button images folder allowed:** The site test no longer fails when
@@ -141,9 +162,6 @@ engineering notes stay in git history; this file is for people reading the repo.
 - **Friends of the Joshternet:** `/friends/` celebrates Network participants who
   declared they are not Joshes, listed from the same Network data as `/network/`
   with a Friends entry in Network secondary nav.
-- **GitHub star CTA:** Header and mobile Menu star control for
-  `joshternet/joshternet.github.io`, with a build-time count that can refresh
-  from GitHub’s public API when JavaScript is available.
 - **Observation platform:** Crawl-derived datasets now share one lifecycle:
   discover → fetch through a central broker → durable source and observation
   stores → extract/reconcile/project → validate a candidate generation → commit
@@ -255,6 +273,8 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ### Removed
 
+- **GitHub star CTA:** Header and Menu star control, client star-count
+  refresh, scheduled `github-stars` Action, and `_data/github.json` are gone.
 - Non-registry local intake scripts and caches (`uses.tech` merge,
   `update:local:nonjoshternet`, preview-only network fixture cards).
 - Welcome postcard / participant-introductions scaffolding.

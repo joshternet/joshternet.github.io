@@ -68,6 +68,8 @@ test("dev script and development CSP do not kill processes", async () => {
   assert.doesNotMatch(script, /pkill|kill -9|lsof|fuser/i);
   assert.match(layout, /http:\/\/127\.0\.0\.1:35729/);
   assert.match(layout, /ws:\/\/127\.0\.0\.1:35729/);
+  assert.match(layout, /http:\/\/127\.0\.0\.1:4000/);
+  assert.match(layout, /http:\/\/localhost:4000/);
   assert.match(
     buttonPkg,
     /--ip 127\.0\.0\.1 --port 8790 --inspector-port 9230/,

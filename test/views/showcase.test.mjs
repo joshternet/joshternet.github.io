@@ -27,6 +27,7 @@ import {
   dirForLanguage,
   fairTopicArticles,
   isBareCreativeIndexUrl,
+  isBlogHostedUrl,
   isBlogShapedProjectTitle,
   isClientCaseStudyUrl,
   isCreativeUtilityPath,
@@ -63,6 +64,7 @@ import {
   resolveActivityWindowDays,
   publisherDisplayTitle,
   dedupeCrosspostedContentItems,
+  isReadingLogUrl,
   isWritingActivityItem,
   fairPerOriginLimit,
   contentTitleDedupeKey,
@@ -4942,6 +4944,25 @@ test("activity omits podcast and CSS Battle shows that Showcase already lists", 
     }),
     true,
   );
+  assert.equal(
+    isReadingLogUrl(
+      "https://joshua.example/reading/2026/12/07/ready-player-two/",
+    ),
+    true,
+  );
+  assert.equal(
+    isReadingLogUrl("https://joshua.example/blog/ready-player-two/"),
+    false,
+  );
+  assert.equal(
+    isWritingActivityItem({
+      content_type: "article",
+      title: "Ready Player Two",
+      url: "https://joshua.example/reading/2026/12/07/ready-player-two/",
+      summary: "I loved these two books.",
+    }),
+    false,
+  );
   assert.ok(
     views.showcase.items.some(
       (item) => item.url === "https://www.youtube.com/watch?v=css",
@@ -4952,6 +4973,48 @@ test("activity omits podcast and CSS Battle shows that Showcase already lists", 
       (item) => item.url === "https://www.youtube.com/watch?v=pod",
     ),
   );
+});
+
+test("What's New keeps reading logs out of the activity feed", () => {
+  const views = buildViewDocuments({
+    network: [
+      {
+        origin: "https://joshua.example",
+        title: "Joshua Example",
+        domain: "joshua.example",
+      },
+    ],
+    content: {
+      items: [
+        {
+          content_type: "article",
+          url: "https://joshua.example/reading/2026/12/08/1984/",
+          site_origin: "https://joshua.example",
+          title: "1984",
+          summary: "I started George Orwell's 1984 as a paperback.",
+          published_at: "2026-12-08T12:00:00.000Z",
+        },
+        {
+          content_type: "article",
+          url: "https://joshua.example/blog/hello/",
+          site_origin: "https://joshua.example",
+          title: "Hello",
+          summary: "A normal blog post that should stay on What's New.",
+          published_at: "2026-12-08T13:00:00.000Z",
+        },
+      ],
+    },
+    topics: { communities: [] },
+    connections: {},
+    siteSignals: { origins: [] },
+    generatedAt: "2026-12-10T00:00:00.000Z",
+  });
+  const urls = views.activity.primary.map((item) => item.url);
+  assert.equal(
+    urls.includes("https://joshua.example/reading/2026/12/08/1984/"),
+    false,
+  );
+  assert.ok(urls.includes("https://joshua.example/blog/hello/"));
 });
 
 test("What's New keeps writing and leaves episodes on Showcase", () => {
@@ -6223,6 +6286,94 @@ test("buildShowcaseItems keeps /resources/ articles out of Showcase", () => {
 
   assert.equal(creativePathKind(article.url), "");
   assert.deepEqual(buildShowcaseItems([article], 10), []);
+});
+
+test("buildShowcaseItems keeps /notebook/ blog hubs out of Showcase", () => {
+  const notebook = {
+    content_type: "project",
+    page_role: "project",
+    published_at: "2026-12-06T00:00:00.000Z",
+    url: "https://joshua.example/notebook/",
+    site_origin: "https://joshua.example",
+    title: "Notebook",
+    summary: "Welcome to my personal blog.",
+    image: "https://joshua.example/assets/notebook-cover.webp",
+    source: {
+      kind: "creative-homepage",
+      page: "https://joshua.example/",
+    },
+  };
+
+  assert.equal(isShowcaseChromePath(notebook.url), true);
+  assert.deepEqual(buildShowcaseItems([notebook], 10), []);
+});
+
+test("buildShowcaseItems keeps slashpages and wiki hubs out of Showcase", () => {
+  const items = [
+    {
+      content_type: "project",
+      page_role: "project",
+      published_at: "2026-12-06T00:00:00.000Z",
+      url: "https://joshua.example/slashpages/",
+      site_origin: "https://joshua.example",
+      title: "Slashpages",
+      summary: "This website is my digital garden.",
+      image: "https://joshua.example/assets/slashpages.webp",
+      source: {
+        kind: "creative-homepage",
+        page: "https://joshua.example/",
+      },
+    },
+    {
+      content_type: "project",
+      page_role: "project",
+      published_at: "2026-12-06T00:00:00.000Z",
+      url: "https://joshua.example/wiki/",
+      site_origin: "https://joshua.example",
+      title: "wiki",
+      summary: "Digital garden notes.",
+      image: "https://joshua.example/assets/wiki.webp",
+      source: {
+        kind: "creative-homepage",
+        page: "https://joshua.example/",
+      },
+    },
+  ];
+
+  assert.deepEqual(buildShowcaseItems(items, 10), []);
+});
+
+test("buildShowcaseItems keeps blog-host root permalinks out of Showcase", () => {
+  assert.equal(isBlogHostedUrl("https://blog.joshua.example/jekyll/"), true);
+  assert.equal(
+    isBlogHostedUrl("https://www.blog.joshua.example/jekyll/"),
+    true,
+  );
+  assert.equal(isBlogHostedUrl("https://blog/"), true);
+  assert.equal(isBlogHostedUrl("https://joshua.example/jekyll/"), false);
+  assert.equal(isBlogHostedUrl("not a url"), false);
+  assert.equal(isBlogHostedUrl(null), false);
+  assert.equal(
+    isNamedRootProjectUrl("https://blog.joshua.example/jekyll/"),
+    false,
+  );
+
+  const post = {
+    content_type: "project",
+    page_role: "project",
+    published_at: "2026-12-06T00:00:00.000Z",
+    url: "https://blog.joshua.example/jekyll/",
+    site_origin: "https://blog.joshua.example",
+    title: "Jekyll",
+    summary: "Agora este blogue usa Jekyll!",
+    image: "https://blog.joshua.example/assets/jekyll.webp",
+    source: {
+      kind: "creative-homepage",
+      page: "https://blog.joshua.example/",
+    },
+  };
+
+  assert.deepEqual(buildShowcaseItems([post], 10), []);
 });
 
 /**

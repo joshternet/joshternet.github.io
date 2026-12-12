@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  BUTTON_ARTWORK_FILES,
   BUTTON_ARTWORK_HEIGHT,
   BUTTON_ARTWORK_WIDTH,
-  svgMarkupForState,
+  buttonArtworkUrl,
 } from "../src/button-artwork.js";
 import {
   BUTTON_STATES,
@@ -144,26 +145,24 @@ test("normalizeButtonOrigin accepts defaults ports and rejects credentials", () 
   assert.equal(normalizeButtonOrigin("").ok, false);
 });
 
-test("each official state has 88 by 31 crisp SVG with a title and no raster", () => {
-  for (const meta of Object.values(BUTTON_STATES)) {
-    const markup = svgMarkupForState(meta.state, meta.alt);
+test("each official state maps to an 88 by 31 hub GIF URL", () => {
+  assert.equal(BUTTON_ARTWORK_WIDTH, 88);
+  assert.equal(BUTTON_ARTWORK_HEIGHT, 31);
 
-    assert.match(
-      markup,
-      new RegExp(
-        `viewBox="0 0 ${BUTTON_ARTWORK_WIDTH} ${BUTTON_ARTWORK_HEIGHT}"`,
-      ),
-    );
-    assert.match(markup, /width="88"/);
-    assert.match(markup, /height="31"/);
-    assert.match(markup, /shape-rendering="crispEdges"/);
-    assert.match(markup, new RegExp(`<title>${meta.alt}</title>`));
-    assert.doesNotMatch(markup, /<image\b/i);
-    assert.doesNotMatch(markup, /data:image/i);
-    assert.doesNotMatch(markup, /\.png/i);
+  for (const meta of Object.values(BUTTON_STATES)) {
+    const href = buttonArtworkUrl("https://joshternet.org", meta.state);
+
+    assert.match(href, /^https:\/\/joshternet\.org\/assets\/buttons\//);
+    assert.match(href, /\.gif$/);
+    assert.ok(BUTTON_ARTWORK_FILES[meta.state]);
   }
 
-  assert.equal(svgMarkupForState("unavailable", "x"), "");
+  assert.equal(
+    buttonArtworkUrl("https://joshternet.org", "join"),
+    "https://joshternet.org/assets/buttons/join-the-joshternet.gif",
+  );
+  assert.equal(buttonArtworkUrl("https://joshternet.org", "unavailable"), "");
+  assert.equal(buttonArtworkUrl(":::bad", "join"), "");
 });
 
 test("affirmed registry origin returns verified-josh JSON without imageURL", async () => {
@@ -310,7 +309,7 @@ test("retired image routes fail closed", async () => {
   }
 });
 
-test("embed script inserts inline SVG after button-state and never loads an image file", () => {
+test("embed script inserts hub GIF after button-state", () => {
   const source = buildEmbedScript({
     version: "test",
     siteOrigin: "https://joshternet.org",
@@ -319,16 +318,25 @@ test("embed script inserts inline SVG after button-state and never loads an imag
   assert.match(source, /window\.location\.origin/);
   assert.match(source, /\/api\/button-state\?origin=/);
   assert.match(source, /state === "unavailable"/);
-  assert.match(source, /innerHTML = artwork\[payload\.state\]/);
+  assert.match(source, /createElement\("img"\)/);
+  assert.match(source, /image\.src = imageUrl\.href/);
+  assert.match(source, /image\.width = artWidth/);
+  assert.match(source, /image\.height = artHeight/);
   assert.match(source, /link\.rel = "noopener"/);
   assert.doesNotMatch(source, /noreferrer/);
   assert.match(source, /dest\.origin !== expectedOrigin/);
+  assert.match(source, /imageUrl\.origin !== expectedOrigin/);
   assert.doesNotMatch(source, /\/button\?origin=/);
-  assert.doesNotMatch(source, /img\.src/);
   assert.doesNotMatch(source, /imageURL/);
-  assert.match(source, /viewBox=\\"0 0 88 31\\"/);
-  assert.match(source, /<title>Verified Josh, Joshternet site<\/title>/);
-  assert.doesNotMatch(source, /<image\b/i);
+  assert.doesNotMatch(source, /innerHTML/);
+  assert.match(
+    source,
+    /https:\/\/joshternet\.org\/assets\/buttons\/verified-josh\.gif/,
+  );
+  assert.match(
+    source,
+    /https:\/\/joshternet\.org\/assets\/buttons\/join-the-joshternet\.gif/,
+  );
 });
 
 test("embed route returns javascript with nosniff", async () => {
@@ -348,5 +356,9 @@ test("embed route returns javascript with nosniff", async () => {
   );
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert.match(body, /Joshternet button embed test/);
-  assert.match(body, /innerHTML = artwork\[payload\.state\]/);
+  assert.match(body, /createElement\("img"\)/);
+  assert.match(
+    body,
+    /https:\/\/joshternet\.org\/assets\/buttons\/verified-josh\.gif/,
+  );
 });

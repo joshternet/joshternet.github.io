@@ -347,10 +347,17 @@ export const SLASH_PAGE_CATALOG = [
     extraction: "index",
   }),
   entry("/slashes/", {
+    aliases: ["/slashpages/", "/slash-pages/"],
     purpose: "Index of slash pages on this site",
     category: "meta",
     uses: ["content", "site-info"],
     extraction: "slashes-index",
+  }),
+  entry("/wiki/", {
+    purpose: "Wiki / digital garden index",
+    category: "writing",
+    uses: ["content"],
+    extraction: "index",
   }),
   entry("/someday/", {
     purpose: "Someday goals",
@@ -523,6 +530,12 @@ export const SLASH_PAGE_CATALOG = [
   }),
   entry("/journal/", {
     purpose: "Journal index",
+    category: "writing",
+    uses: ["content"],
+    extraction: "index",
+  }),
+  entry("/notebook/", {
+    purpose: "Notebook / personal blog index",
     category: "writing",
     uses: ["content"],
     extraction: "index",

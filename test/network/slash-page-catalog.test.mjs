@@ -169,6 +169,7 @@ test("creative and writing helpers skip unrelated categories", () => {
     writingIndexSlashPaths().includes("/notes/") ||
       writingIndexSlashPaths().includes("/blog/"),
   );
+  assert.ok(writingIndexSlashPaths().includes("/notebook/"));
   assert.ok(identityLikeSlashPaths().includes("/about/"));
   assert.ok(!writingIndexSlashPaths().includes("/studio-index/"));
   assert.ok(!probeSlashPaths().includes("/blank/"));
@@ -374,6 +375,37 @@ test("isShowcaseChromePath treats log, journal, and designs hubs as indexes", ()
   assert.equal(isShowcaseChromePath("https://joshua.example/logbook/"), false);
   assert.equal(
     isShowcaseChromePath("https://joshua.example/design/top-gun-maverick/"),
+    false,
+  );
+});
+
+test("isShowcaseChromePath treats notebook as a writing tree, not a project", () => {
+  assert.equal(isShowcaseChromePath("https://joshua.example/notebook/"), true);
+  assert.equal(
+    isShowcaseChromePath("https://joshua.example/notebook/some-post/"),
+    true,
+  );
+  assert.equal(
+    isShowcaseChromePath("https://joshua.example/notebooks/"),
+    false,
+  );
+});
+
+test("isShowcaseChromePath treats slashpages and wiki hubs as indexes", () => {
+  for (const segment of ["slashpages", "slash-pages", "slashes", "wiki"]) {
+    assert.equal(
+      isShowcaseChromePath(`https://joshua.example/${segment}/`),
+      true,
+      segment,
+    );
+  }
+
+  assert.equal(
+    isShowcaseChromePath("https://joshua.example/wiki/some-note/"),
+    true,
+  );
+  assert.equal(
+    isShowcaseChromePath("https://joshua.example/slashpage/"),
     false,
   );
 });
