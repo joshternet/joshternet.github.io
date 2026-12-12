@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-12T11:07:37.707Z</updated>
+  <updated>2026-12-12T18:17:59.275Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
@@ -78,18 +78,6 @@
       <uri>https://joshcox.co.uk</uri>
     </author>
     <summary xml:lang="en-gb">I priced up a cheap VPS for visual regression runs and staging clones, then bought a Mac mini instead. Why two half-reasons beat one good one.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://joshuamorris.info/reading/2026/12/08/1984/</id>
-    <title xml:lang="en">1984</title>
-    <updated>2026-12-08T23:35:00.000Z</updated>
-    <published>2026-12-08T23:35:00.000Z</published>
-    <link rel="alternate" href="https://joshuamorris.info/reading/2026/12/08/1984/"/>
-    <author>
-      <name>Joshua Morris</name>
-      <uri>https://joshuamorris.info</uri>
-    </author>
-    <summary xml:lang="en">I started George Orwell’s *1984* as a paperback. I’m still early in it, so this page is just the sitting for now.</summary>
   </entry>
   <entry xml:lang="en-us">
     <id>https://www.joshfinnie.com/blog/post-human-readable-code/</id>
@@ -186,6 +174,18 @@
       <uri>https://thamara.co.uk</uri>
     </author>
     <summary>Look! It&apos;s snowing! (leave your RSS reader for this one ;-))</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://joshuamorris.info/notes/2026/12/04/worth-wandering-paperpino/</id>
+    <title xml:lang="en">Worth Wandering: paperPino</title>
+    <updated>2026-12-04T15:30:00.000Z</updated>
+    <published>2026-12-04T15:30:00.000Z</published>
+    <link rel="alternate" href="https://joshuamorris.info/notes/2026/12/04/worth-wandering-paperpino/"/>
+    <author>
+      <name>Joshua Morris</name>
+      <uri>https://joshuamorris.info</uri>
+    </author>
+    <summary xml:lang="en">A workshop filled with mechanical sculptures, dancing ballerinas, walking robots, historical globes and miniature worlds, all made from something most of us have sitting beside our printers.</summary>
   </entry>
   <entry>
     <id>https://joshbeard.com/photos/2026/IMG_2102_jpeg.html</id>
