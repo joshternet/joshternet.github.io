@@ -2,11 +2,47 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-13T05:58:52.310Z</updated>
+  <updated>2026-12-13T23:06:27.824Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/12/13/tech-events-san-diego/</id>
+    <title xml:lang="en-us">Finding (Tech) Events in San Diego</title>
+    <updated>2026-12-13T13:41:21.000Z</updated>
+    <published>2026-12-13T13:41:21.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/12/13/tech-events-san-diego/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">I asked a week ago about how to find tech events in San Diego. This answer, from JB was very useful to me. In part because several things on the list are things I already do, follow, and subscribe to. At one time it was Twitter where such things would very often be posted about. That platform centralized a good deal of event planning, and it was further augmented by Upcoming.org . Here’s JB’s post</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://joshtronic.com/2026/12/13/pedantic-on-purpose/</id>
+    <title xml:lang="en">Pedantic on Purpose</title>
+    <updated>2026-12-13T00:00:00.000Z</updated>
+    <published>2026-12-13T00:00:00.000Z</published>
+    <link rel="alternate" href="https://joshtronic.com/2026/12/13/pedantic-on-purpose/"/>
+    <author>
+      <name>Josh Sherman</name>
+      <uri>https://joshtronic.com</uri>
+    </author>
+    <summary xml:lang="en">I&apos;ve been called a lot of things in my life. Early in my career I had a co-worker call me the &quot;code fuhrer&quot; because I was rigid on how code should be formatted. Later on, I was described as the &quot;world&apos;s most expensive linter&quot; while I tried to uphold standards when nobody wanted to run the linter themselves. More recently, I&apos;ve softened quite a bit, endorsing style guides that are maintained by sma</summary>
+  </entry>
+  <entry>
+    <id>https://joshbeard.com/photos/2026/IMG_2156_jpeg.html</id>
+    <title>Snowy neighborhood night ride. Colorado Springs, Colorado. December 12, 2026. - Josh Beard</title>
+    <updated>2026-12-12T21:49:00.000Z</updated>
+    <published>2026-12-12T21:49:00.000Z</published>
+    <link rel="alternate" href="https://joshbeard.com/photos/2026/IMG_2156_jpeg.html"/>
+    <author>
+      <name>Josh Beard</name>
+      <uri>https://joshbeard.com</uri>
+    </author>
+    <summary>Snowy neighborhood night ride. Colorado Springs, Colorado. December 12, 2026.</summary>
+  </entry>
   <entry xml:lang="en-us">
     <id>https://artlung.com/blog/2026/12/11/ob-tree-viewed-from-the-water/</id>
     <title xml:lang="en-us">OB tree, viewed from the water.</title>
@@ -17,7 +53,7 @@
       <name>Joe Crawford</name>
       <uri>https://artlung.com</uri>
     </author>
-    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
+    <summary xml:lang="en-us">Really serene framing on that Ocean Beach tree from the water—the silhouette against the coastal light has such clean negative space and tonal balance. It is always a treat seeing personal photography posts on long-running independent blogs that feel unhurried and genuine.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuapsteele.com/</id>
@@ -91,18 +127,6 @@
     </author>
     <summary xml:lang="en-us">Agents now write most of the code and review much of it too. Why readable code is losing its human audience, and what we should optimize for instead.</summary>
   </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/12/07/from-orwells-1984/</id>
-    <title xml:lang="en-us">From Orwell’s 1984</title>
-    <updated>2026-12-07T10:36:22.000Z</updated>
-    <published>2026-12-07T10:36:22.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/12/07/from-orwells-1984/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">Julia was twenty-six years old. She lived in a hostel with thirty other girls (‘Always in the stink of women! How I hate women!’ she said parenthetically), and she worked, as he had guessed, on the novel-writing machines in the Fiction Department. She enjoyed her work, which consisted chiefly in running and servicing a powerful but tricky electric motor. She was ‘not clever’, but was fond of using</summary>
-  </entry>
   <entry>
     <id>https://thamara.co.uk/gigs/2026/regard-27/</id>
     <title>Regard 27</title>
@@ -129,7 +153,7 @@
   </entry>
   <entry xml:lang="en">
     <id>https://joshtronic.com/2026/12/06/aged-like-milk/</id>
-    <title xml:lang="en">Well that aged like milk</title>
+    <title xml:lang="en">Well That Aged Like Milk</title>
     <updated>2026-12-06T00:00:00.000Z</updated>
     <published>2026-12-06T00:00:00.000Z</published>
     <link rel="alternate" href="https://joshtronic.com/2026/12/06/aged-like-milk/"/>
@@ -187,18 +211,6 @@
     </author>
     <summary xml:lang="en">A workshop filled with mechanical sculptures, dancing ballerinas, walking robots, historical globes and miniature worlds, all made from something most of us have sitting beside our printers.</summary>
   </entry>
-  <entry>
-    <id>https://joshbeard.com/photos/2026/IMG_2102_jpeg.html</id>
-    <title>Photo: Along Monument Creek off the New Sante Fe Trail, USAF Academy, Colorado Springs, Colorado. December 4, 2026</title>
-    <updated>2026-12-04T15:21:00.000Z</updated>
-    <published>2026-12-04T15:21:00.000Z</published>
-    <link rel="alternate" href="https://joshbeard.com/photos/2026/IMG_2102_jpeg.html"/>
-    <author>
-      <name>Josh Beard</name>
-      <uri>https://joshbeard.com</uri>
-    </author>
-    <summary>Along Monument Creek off the New Sante Fe Trail, USAF Academy, Colorado Springs, Colorado. December 4, 2026</summary>
-  </entry>
   <entry xml:lang="en">
     <id>https://www.joshmedeski.com/posts/semantic-search-over-my-obsidian-vault-with-qmd/</id>
     <title xml:lang="en">Semantic Search Over My Obsidian Vault with qmd</title>
@@ -210,18 +222,6 @@
       <uri>https://www.joshmedeski.com</uri>
     </author>
     <summary xml:lang="en">How I index 5,000+ Obsidian notes on a Mac mini with qmd, keep the index fresh with launchd, and serve it as an MCP server my agents reach over Tailscale.</summary>
-  </entry>
-  <entry>
-    <id>https://chrisminnick.substack.com/p/theres-nothing-super-about-it</id>
-    <title>There’s nothing “super” about it</title>
-    <updated>2026-11-30T21:23:43.000Z</updated>
-    <published>2026-11-30T21:23:43.000Z</published>
-    <link rel="alternate" href="https://chrisminnick.substack.com/p/theres-nothing-super-about-it"/>
-    <author>
-      <name>Chris Minnick</name>
-      <uri>https://www.chrisminnick.com</uri>
-    </author>
-    <summary>AI is real, and super people are legitimately concerned.</summary>
   </entry>
   <entry xml:lang="pt-br">
     <id>https://blog.gustavoribeiro.net/</id>
