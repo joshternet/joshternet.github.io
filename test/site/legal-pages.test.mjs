@@ -108,7 +108,8 @@ test("privacy and terms keep permalinks and operated-service facts", async () =>
   assert.match(privacy, /Cloudflare/);
   assert.match(privacy, /GitHub Pages/);
   assert.match(privacy, /Cloudflare Workers/);
-  assert.match(privacy, /does not use Cloudflare Web Analytics/);
+  assert.match(privacy, /uses \[Cloudflare Web Analytics\]/);
+  assert.match(privacy, /\[Umami Cloud\]/);
   assert.match(privacy, /account IDs/);
   assert.match(privacy, /utm_source=joshternet\.org/);
   assert.match(privacy, /named interaction events/);

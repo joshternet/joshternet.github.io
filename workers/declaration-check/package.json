@@ -10,6 +10,6 @@
     "test": "node --test test/*.test.js"
   },
   "devDependencies": {
-    "wrangler": "^4.132.0"
+    "wrangler": "^4.175.0"
   }
 }

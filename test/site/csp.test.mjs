@@ -104,32 +104,6 @@ function assertCanonicalHTTPSOrigin(origin) {
 }
 
 /**
- * @param {string} directory
- * @returns {Promise<string[]>}
- */
-async function collectHTMLFiles(directory) {
-  const results = [];
-  const entries = await fs.readdir(directory, {
-    withFileTypes: true,
-  });
-
-  for (const entry of entries) {
-    const entryPath = path.join(directory, entry.name);
-
-    if (entry.isDirectory()) {
-      results.push(...(await collectHTMLFiles(entryPath)));
-      continue;
-    }
-
-    if (entry.isFile() && entry.name.endsWith(".html")) {
-      results.push(entryPath);
-    }
-  }
-
-  return results;
-}
-
-/**
  * @param {Map<string, string[]>} directives
  * @returns {boolean}
  */
@@ -268,7 +242,7 @@ test("generated pages retain the restrictive baseline CSP", (t) => {
   }
 });
 
-test("ordinary pages expose only Umami script and connection origins", (t) => {
+test("ordinary pages expose Umami and Cloudflare Web Analytics origins", (t) => {
   if (!siteReady) {
     t.skip(skipReason);
     return;
@@ -280,13 +254,17 @@ test("ordinary pages expose only Umami script and connection origins", (t) => {
   ]) {
     assert.deepEqual(
       directives.get("script-src"),
-      ["'self'", "https://cloud.umami.is"],
+      [
+        "'self'",
+        "https://cloud.umami.is",
+        "https://static.cloudflareinsights.com",
+      ],
       `${name} script-src`,
     );
 
     assert.deepEqual(
       directives.get("connect-src"),
-      ["'self'", "https://gateway.umami.is"],
+      ["'self'", "https://gateway.umami.is", "https://cloudflareinsights.com"],
       `${name} connect-src`,
     );
   }
@@ -353,12 +331,14 @@ test("Nominate grants only its required Turnstile and Worker permissions", (t) =
   assert.deepEqual(nominateCSP.get("script-src"), [
     "'self'",
     "https://cloud.umami.is",
+    "https://static.cloudflareinsights.com",
     "https://challenges.cloudflare.com",
   ]);
 
   assert.deepEqual(nominateCSP.get("connect-src"), [
     "'self'",
     "https://gateway.umami.is",
+    "https://cloudflareinsights.com",
     "https://challenges.cloudflare.com",
     nominationAPIOrigin,
   ]);
@@ -368,30 +348,26 @@ test("Nominate grants only its required Turnstile and Worker permissions", (t) =
   ]);
 });
 
-test("generated HTML contains no retired Cloudflare Web Analytics origins", async (t) => {
+test("production CSP allows Cloudflare Web Analytics hosts", (t) => {
   if (!siteReady) {
     t.skip(skipReason);
     return;
   }
 
-  const siteDirectory = path.join(root, "_site");
-  const files = await collectHTMLFiles(siteDirectory);
-
-  assert.ok(files.length > 0, "production build must contain HTML files");
-
-  for (const filename of files) {
-    const html = await fs.readFile(filename, "utf8");
-
-    assert.equal(
-      html.includes("static.cloudflareinsights.com"),
-      false,
-      `${path.relative(root, filename)} contains static.cloudflareinsights.com`,
+  for (const [name, directives] of [
+    ["homepage", homepageCSP],
+    ["wander", wanderCSP],
+    ["nominate", nominateCSP],
+  ]) {
+    assert.ok(
+      directives
+        .get("script-src")
+        .includes("https://static.cloudflareinsights.com"),
+      `${name} script-src must allow static.cloudflareinsights.com`,
     );
-
-    assert.equal(
-      html.includes("cloudflareinsights.com"),
-      false,
-      `${path.relative(root, filename)} contains cloudflareinsights.com`,
+    assert.ok(
+      directives.get("connect-src").includes("https://cloudflareinsights.com"),
+      `${name} connect-src must allow cloudflareinsights.com`,
     );
   }
 });

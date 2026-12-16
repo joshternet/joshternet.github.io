@@ -24,7 +24,7 @@ joshternet.org is a public website. Static files are published with GitHub Pages
 
 Some Joshternet-operated features on the hub also run as Cloudflare Workers (for example Button State and related edge routes). Those requests likewise pass through Cloudflare’s network under the same provider relationship.
 
-The hub uses [Umami Cloud][umami] for overall traffic counts—how many people opened a page, not who they are. Umami’s standard tracker does not use cookies. It records the page opened, the previous site if the browser sends one, browser language, screen size, and which Joshternet site the tracker belongs to. It also reports browser, operating system, device type, and a coarse location.
+The hub uses [Cloudflare Web Analytics][cloudflare-web-analytics] for cookie-free performance and visit metrics delivered through Cloudflare, and [Umami Cloud][umami] for overall traffic counts—how many people opened a page, not who they are. Umami’s standard tracker does not use cookies. It records the page opened, the previous site if the browser sends one, browser language, screen size, and which Joshternet site the tracker belongs to. It also reports browser, operating system, device type, and a coarse location.
 
 The hub also sends a small set of named interaction events to the same Umami site. Those events cover outbound link clicks (destination host and path, plus which hub section you were on), internal hub link clicks (destination and current path), a one-time inbound arrival classification when the browser sends a cross-origin referrer (referrer host, and whether that host matches a Network participant), Search usage without the query text (whether a query was present, result count, and type filter), Network identity filter and sort choices, Wander “Open” destinations by host, deliberate Connections graph or list node selections by host (not automatic deep-link highlighting), nomination submit outcomes as success or failure only, and Join guide steps (a one-time start on the first intentional guide action such as copying a declaration or choosing a platform—not on merely opening `/join/`—plus platform choice, declaration copy by identity enum, opening the checker or nomination form, and optional share targets). Event data is limited to hosts, pathnames, coarse enums, and counts. We do not send Search query text, Network free-form text, nomination URLs, email addresses, names, or other personal labels in these events.
 
@@ -118,18 +118,18 @@ Joshternet chooses infrastructure providers for Joshternet-operated services acc
 We link provider policies rather than copying them:
 
 - [Umami platform][umami] and [Umami privacy][umami-privacy]
-- [Cloudflare Privacy Policy][cloudflare-privacy] and [Turnstile Privacy Addendum][turnstile-privacy] (hub delivery, Workers, and Turnstile)
+- [Cloudflare Privacy Policy][cloudflare-privacy], [Web Analytics][cloudflare-web-analytics], and [Turnstile Privacy Addendum][turnstile-privacy] (hub delivery, Workers, Web Analytics, and Turnstile)
 - [GitHub Privacy Statement][github-privacy] (Pages origin, Actions, and public APIs)
 
 Third-party software and brand marks used on this hub are listed on [Third-party licenses](/licensing/third-party-licenses/).
 
-Infrastructure operators may keep ordinary connection logs (IP, browser software, timestamps) under their own policies. Joshternet does not publish those logs. Joshternet does not use Cloudflare Web Analytics on the hub; visit counts described above come from Umami Cloud.
+Infrastructure operators may keep ordinary connection logs (IP, browser software, timestamps) under their own policies. Joshternet does not publish those logs.
 
 ## Questions
 
 [hello@joshternet.org](mailto:hello@joshternet.org). Security reports: [Security](/security/).
 
-Effective 5 October 2026. Last updated 10 November 2026.
+Effective 5 October 2026. Last updated 16 December 2026.
 {: .legal-dates}
 
 [umami]: https://umami.is/platform
@@ -137,5 +137,6 @@ Effective 5 October 2026. Last updated 10 November 2026.
 [github-privacy]: https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement
 [turnstile-privacy]: https://www.cloudflare.com/turnstile-privacy-policy/
 [cloudflare-privacy]: https://www.cloudflare.com/privacypolicy/
+[cloudflare-web-analytics]: https://developers.cloudflare.com/web-analytics/
 [joshbot-retention]: https://github.com/joshternet/joshbot/blob/main/docs/retention.md
 [index-data]: https://github.com/joshternet/index-data

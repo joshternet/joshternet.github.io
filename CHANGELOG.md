@@ -7,12 +7,24 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ### Changed
 
+- **Wrangler 4.175.0:** All Workers packages now pin Wrangler `^4.175.0`
+  (was `^4.132.0`).
+- **Josh Withers site family expanded:** `joshwithers.photos` joins his Network
+  card now, and the rest of his first-party domains from joshwithers.au
+  (including pending sites like Undersheet) are listed so they combine
+  automatically when each adds a joshfile and is discovered.
+- **Pending site-family destinations allowed:** Family config may list
+  destinations that are not network participants yet; sync skips them until
+  they join instead of failing validation.
 - **Joshternet button GIFs:** The membership embed now shows the official
   animated faces from `/assets/buttons/` instead of inline SVG. The hub footer
   uses the local undeclared GIF for Joshternet’s own face.
 
 ### Fixed
 
+- **Cloudflare Web Analytics unblocked:** Hub CSP again allows
+  `static.cloudflareinsights.com` and `cloudflareinsights.com`, and privacy
+  documents Cloudflare Web Analytics alongside Umami.
 - **IndexNow no longer fetches production sitemap:** The IndexNow workflow
   builds `_site/sitemap.xml` from the deployed commit and submits from that
   file, so CI is not blocked when the edge returns HTTP 403 on
