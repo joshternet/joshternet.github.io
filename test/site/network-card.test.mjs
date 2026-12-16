@@ -144,7 +144,7 @@ test("network cards link the primary feed outside the origin card link", async (
     );
     assert.ok(withers, "joshwithers.au remains a network participant");
     assert.equal(Array.isArray(withers.destinations), true);
-    assert.equal(withers.destinations.length, 2);
+    assert.equal(withers.destinations.length, 3);
     assert.equal(blog?.promoted, false);
   }
 });

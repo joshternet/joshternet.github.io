@@ -2,7 +2,9 @@
  * Goal & Constraints: Curated Network site families (primary + destinations).
  * Re-projected on every network:sync from `_data/network_site_families.json`.
  * Secondaries stay crawl participants with `promoted: false`; primaries carry
- * `destinations` for card UI. Invalid family config fails the sync.
+ * `destinations` for card UI. Destinations may be listed before they join the
+ * network; unknown destinations are ignored until discovery. Invalid family
+ * config (unknown primary, overlaps) fails the sync.
  */
 
 import { normalizeText } from "./lib.mjs";
@@ -176,10 +178,12 @@ export function promoteNetworkOrigin(origin, secondaryToPrimary) {
 
 /**
  * Validates families against the current participant set.
+ * Primaries must already be participants. Destinations may be pending
+ * (not yet discovered); they still count for overlap checks.
  * @param {SiteFamily[]} families
  * @param {Iterable<string>} participantOrigins
  * @returns {void}
- * @throws {Error} When a family references unknown or overlapping origins.
+ * @throws {Error} When a primary is unknown or origins overlap across families.
  */
 export function assertValidSiteFamilies(families, participantOrigins) {
   const known = new Set(
@@ -206,12 +210,6 @@ export function assertValidSiteFamilies(families, participantOrigins) {
     claimed.set(family.primary, family.primary);
 
     for (const destination of family.destinations) {
-      if (!known.has(destination)) {
-        throw new Error(
-          `network_site_families: destination ${destination} is not a current participant`,
-        );
-      }
-
       if (destination === family.primary) {
         throw new Error(
           `network_site_families: destination ${destination} cannot equal its primary`,
@@ -273,7 +271,8 @@ export function applySiteFamilies(entries, familiesDoc) {
   assertValidSiteFamilies(families, byOrigin.keys());
 
   for (const family of families) {
-    // assertValidSiteFamilies guarantees primary and destinations are present.
+    // assertValidSiteFamilies guarantees primary is present; destinations may
+    // still be pending until the site joins the network.
     const primary = /** @type {Record<string, unknown>} */ (
       byOrigin.get(family.primary)
     );
@@ -282,9 +281,11 @@ export function applySiteFamilies(entries, familiesDoc) {
     const destinations = [];
 
     for (const destinationOrigin of family.destinations) {
-      const secondary = /** @type {Record<string, unknown>} */ (
-        byOrigin.get(destinationOrigin)
-      );
+      const secondary = byOrigin.get(destinationOrigin);
+
+      if (!secondary) {
+        continue;
+      }
 
       secondary.promoted = false;
 

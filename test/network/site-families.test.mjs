@@ -250,18 +250,50 @@ test("applySiteFamilies is idempotent and clears stale projection", () => {
   );
 });
 
-test("applySiteFamilies rejects unknown and overlapping origins", () => {
-  assert.throws(
-    () =>
-      applySiteFamilies([entry("https://primary.example")], {
-        families: [
-          {
-            primary: "https://primary.example",
-            destinations: ["https://missing.example"],
-          },
-        ],
-      }),
-    /not a current participant/,
+test("applySiteFamilies skips pending destinations until they join", () => {
+  const entries = [
+    entry("https://primary.example", { title: "Primary" }),
+    entry("https://blog.example", { title: "Blog" }),
+  ];
+
+  applySiteFamilies(entries, {
+    families: [
+      {
+        primary: "https://primary.example",
+        destinations: ["https://blog.example", "https://pending.example"],
+      },
+    ],
+  });
+
+  const primary = entries.find(
+    (row) => row && row.origin === "https://primary.example",
+  );
+
+  assert.deepEqual(primary?.destinations, [
+    {
+      origin: "https://blog.example",
+      domain: "blog.example",
+      title: "Blog",
+    },
+  ]);
+  assert.equal(
+    entries.find((row) => row && row.origin === "https://blog.example")
+      ?.promoted,
+    false,
+  );
+});
+
+test("assertValidSiteFamilies allows pending destinations and rejects overlaps", () => {
+  assert.doesNotThrow(() =>
+    assertValidSiteFamilies(
+      [
+        {
+          primary: "https://primary.example",
+          destinations: ["https://blog.example", "https://pending.example"],
+        },
+      ],
+      ["https://primary.example", "https://blog.example"],
+    ),
   );
 
   assert.throws(
@@ -284,6 +316,24 @@ test("applySiteFamilies rejects unknown and overlapping origins", () => {
             },
           ],
         },
+      ),
+    /more than one family/,
+  );
+
+  assert.throws(
+    () =>
+      assertValidSiteFamilies(
+        [
+          {
+            primary: "https://a.example",
+            destinations: ["https://pending.example"],
+          },
+          {
+            primary: "https://b.example",
+            destinations: ["https://pending.example"],
+          },
+        ],
+        ["https://a.example", "https://b.example"],
       ),
     /more than one family/,
   );
