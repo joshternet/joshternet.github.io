@@ -2,11 +2,47 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-17T14:33:38.347Z</updated>
+  <updated>2026-12-17T23:44:14.934Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/12/17/brief-and-good-water-so-clear/</id>
+    <title xml:lang="en-us">Brief and good. Water so clear.</title>
+    <updated>2026-12-17T14:53:58.000Z</updated>
+    <published>2026-12-17T14:53:58.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/12/17/brief-and-good-water-so-clear/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://www.joshmedeski.com/posts/i-saved-half-a-gig-by-converting-my-wallpapers-to-avif/</id>
+    <title xml:lang="en">I Saved Half a Gig by Converting My Wallpapers to AVIF</title>
+    <updated>2026-12-17T12:00:00.000Z</updated>
+    <published>2026-12-17T12:00:00.000Z</published>
+    <link rel="alternate" href="https://www.joshmedeski.com/posts/i-saved-half-a-gig-by-converting-my-wallpapers-to-avif/"/>
+    <author>
+      <name>Josh Medeski</name>
+      <uri>https://www.joshmedeski.com</uri>
+    </author>
+    <summary xml:lang="en">My 409 wallpapers went from 641 MB to 157 MB, and I can&apos;t tell the difference. Here&apos;s why AVIF beat WebP and HEIC, and why the encoder mattered as much as the format.</summary>
+  </entry>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/12/17/glitch-reboot-glitch-reboot/</id>
+    <title xml:lang="en-us">Glitch; Reboot; Glitch; Reboot</title>
+    <updated>2026-12-17T07:53:32.000Z</updated>
+    <published>2026-12-17T07:53:32.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/12/17/glitch-reboot-glitch-reboot/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">I played with a webcam this morning. At glitchycam.com . It simulates analog video glitching. And rather nicely. Brian Eno said, in his book–diary really– A Year With Swollen Appendices : Whatever you now find weird, ugly, uncomfortable and nasty about a new medium will surely become its signature. CD distortion, the jitteriness of digital video, the crap sound of 8-bit – all of these will be cher</summary>
+  </entry>
   <entry xml:lang="en">
     <id>https://joshuapsteele.com/</id>
     <title xml:lang="en">Dad of Steele: What I Run In, What Helps Me Recover</title>
@@ -18,30 +54,6 @@
       <uri>https://joshuapsteele.com</uri>
     </author>
     <summary xml:lang="en">Affiliate disclosure: As an Amazon Associate I earn from qualifying purchases. I’ve had an on-again, off-again relationship with running for a long time. Back in 2018 I wrote that I’d fallen out of love with running and started rucking instead . These days I’m back in love with it, mostly. This is the first post in what I’m calling my “Dad of Steele” series: honest updates on how a 35-year-old dad</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/12/16/gwenthegoblin-ob-mellow/</id>
-    <title xml:lang="en-us">I took @gwenthegoblin</title>
-    <updated>2026-12-16T17:02:30.000Z</updated>
-    <published>2026-12-16T17:02:30.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/12/16/gwenthegoblin-ob-mellow/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">I took @gwenthegoblin on a field trip to OB and she dug it. Mellow, beautiful time. #corgi #SanDiego</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/12/16/weird-notes/</id>
-    <title xml:lang="en-us">Weird Unfinished Notes</title>
-    <updated>2026-12-16T16:08:14.000Z</updated>
-    <published>2026-12-16T16:08:14.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/12/16/weird-notes/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">I have a passel of notes I don’t think will become anything besides a partial draft. Time to post them. Assuming angry people lack factual and intellectual backing for their claims is an error. People have feelings. Smart people learn to reckon with how those feelings inform their understanding of the world. I think notes from a call with a family member: each individual thing play to advance and</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/15/the-web-beyond-the-click/</id>
