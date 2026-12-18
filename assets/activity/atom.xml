@@ -2,11 +2,23 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-17T23:44:14.934Z</updated>
+  <updated>2026-12-18T06:47:44.431Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-us">
+    <id>https://www.joshfinnie.com/blog/top-10-albums-2026/</id>
+    <title xml:lang="en-us">My Top 10 Albums of 2026</title>
+    <updated>2026-12-18T00:00:00.000Z</updated>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <link rel="alternate" href="https://www.joshfinnie.com/blog/top-10-albums-2026/"/>
+    <author>
+      <name>Josh Finnie</name>
+      <uri>https://www.joshfinnie.com</uri>
+    </author>
+    <summary xml:lang="en-us">My top 10 albums of 2026, from Phoebe Bridgers and Fontaines D.C. to underscores, Armand Hammer, and Baby Keem.</summary>
+  </entry>
   <entry xml:lang="en-us">
     <id>https://artlung.com/blog/2026/12/17/brief-and-good-water-so-clear/</id>
     <title xml:lang="en-us">Brief and good. Water so clear.</title>
