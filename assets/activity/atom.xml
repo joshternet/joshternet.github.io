@@ -2,11 +2,23 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-19T18:27:17.700Z</updated>
+  <updated>2026-12-19T22:57:22.735Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/12/19/flotsam/</id>
+    <title xml:lang="en-us">Concrete chunks, lobster traps. Surf pushing all kinds of stuff onto the beach this week. Be careful out there.</title>
+    <updated>2026-12-19T12:14:45.000Z</updated>
+    <published>2026-12-19T12:14:45.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/12/19/flotsam/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
+  </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/18/worth-wandering-standard-ebooks/</id>
     <title xml:lang="en">Worth Wandering: Standard Ebooks</title>
@@ -66,18 +78,6 @@
       <uri>https://www.joshfinnie.com</uri>
     </author>
     <summary xml:lang="en-us">My top 10 albums of 2026, from Phoebe Bridgers and Fontaines D.C. to underscores, Armand Hammer, and Baby Keem.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/12/17/brief-and-good-water-so-clear/</id>
-    <title xml:lang="en-us">Brief and good. Water so clear.</title>
-    <updated>2026-12-17T14:53:58.000Z</updated>
-    <published>2026-12-17T14:53:58.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/12/17/brief-and-good-water-so-clear/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://www.joshmedeski.com/posts/i-saved-half-a-gig-by-converting-my-wallpapers-to-avif/</id>
