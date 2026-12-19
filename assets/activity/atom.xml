@@ -2,11 +2,23 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-18T23:28:43.304Z</updated>
+  <updated>2026-12-19T06:32:52.712Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en">
+    <id>https://joshuamorris.info/notes/2026/12/18/worth-wandering-standard-ebooks/</id>
+    <title xml:lang="en">Worth Wandering: Standard Ebooks</title>
+    <updated>2026-12-18T15:00:00.000Z</updated>
+    <published>2026-12-18T15:00:00.000Z</published>
+    <link rel="alternate" href="https://joshuamorris.info/notes/2026/12/18/worth-wandering-standard-ebooks/"/>
+    <author>
+      <name>Joshua Morris</name>
+      <uri>https://joshuamorris.info</uri>
+    </author>
+    <summary xml:lang="en">An extraordinary digital library where classic literature receives the attention of artists, editors, typesetters and software engineers, and the finished work is given freely to the world.</summary>
+  </entry>
   <entry xml:lang="en-us">
     <id>https://artlung.com/blog/2026/12/18/doomsday-rad/</id>
     <title xml:lang="en-us">I don’t know what people are whining about, Avengers Doomsday looks rad.</title>
@@ -151,18 +163,6 @@
     </author>
     <summary xml:lang="en-us">The tools and supplies I keep in our cars year-round, what I add for long trips and Ohio winters, and what I don&apos;t bother with.</summary>
   </entry>
-  <entry xml:lang="en">
-    <id>https://joshuamorris.info/notes/2026/12/11/worth-wandering-the-wormworld-saga/</id>
-    <title xml:lang="en">Worth Wandering: The Wormworld Saga</title>
-    <updated>2026-12-11T15:30:00.000Z</updated>
-    <published>2026-12-11T15:30:00.000Z</published>
-    <link rel="alternate" href="https://joshuamorris.info/notes/2026/12/11/worth-wandering-the-wormworld-saga/"/>
-    <author>
-      <name>Joshua Morris</name>
-      <uri>https://joshuamorris.info</uri>
-    </author>
-    <summary xml:lang="en">A beautifully illustrated fantasy adventure that began with a boy standing before a mysterious painting in a dusty attic, and grew into an extraordinary world that readers have been exploring through their browsers since Christmas 2010.</summary>
-  </entry>
   <entry xml:lang="en-au">
     <id>https://joshwithers.blog/2026/12/09/embarrassingly-excited-for-the-new-carrot-weather-almanac.html</id>
     <title xml:lang="en-au">Josh Withers Blog</title>
@@ -246,17 +246,5 @@
       <uri>https://joshbeard.com</uri>
     </author>
     <summary>Foggy December morning on the Cottonwood Creek Trail, Colorado Springs, Colorado. December 5, 2026.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://joshsutphin.com/blog/new-release-we-were-here.html</id>
-    <title xml:lang="en">New Release: We Were Here</title>
-    <updated>2026-12-05T05:46:11.000Z</updated>
-    <published>2026-12-05T05:46:11.000Z</published>
-    <link rel="alternate" href="https://joshsutphin.com/blog/new-release-we-were-here.html"/>
-    <author>
-      <name>Josh Sutphin</name>
-      <uri>https://joshsutphin.com</uri>
-    </author>
-    <summary xml:lang="en">It&apos;s here to stay, they said. Don&apos;t get left behind.</summary>
   </entry>
 </feed>
