@@ -250,3 +250,18 @@ test("seed-nominations Worker workflow matches the other public Workers", async 
   assert.match(workflow, /npm test/);
   assert.match(workflow, /npm run check/);
 });
+
+test("hub CSP Worker workflow matches the other public Workers", async () => {
+  const workflow = await read(".github/workflows/hub-csp.yml");
+
+  assert.match(workflow, /pull_request:/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /permissions:\s*\n\s*contents: read/);
+  assert.match(workflow, /persist-credentials: false/);
+  assert.match(workflow, /node-version: 22/);
+  assert.match(workflow, /working-directory: workers\/hub-csp/);
+  assert.match(workflow, /workers\/hub-csp\/\*\*/);
+  assert.match(workflow, /npm ci/);
+  assert.match(workflow, /npm test/);
+  assert.match(workflow, /npm run check/);
+});

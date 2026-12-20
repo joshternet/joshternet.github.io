@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "joshternet-hub-csp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+    },
+  },
+  "routes": [
+    {
+      "pattern": "joshternet.org/*",
+      "zone_name": "joshternet.org",
+    },
+  ],
+  "account_id": "f578c2fa49cafc49ee039b79b5663a26",
+}

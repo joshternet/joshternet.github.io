@@ -24,6 +24,7 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ### Fixed
 
+- **Cloudflare injected scripts get a CSP nonce:** Hub HTML now gets a per-request nonce on the CSP header so Cloudflare can run its injected script without unsafe-inline.
 - **Primary nav right edge:** Wide header links now line up with the section
   submenu on the shared right gutter.
 - **Cloudflare injected scripts get a CSP nonce:** Hub HTML now gets a
