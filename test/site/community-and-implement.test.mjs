@@ -203,6 +203,14 @@ test("primary navigation keeps top-level labels and Implement children", async (
   assert.match(styles, /site-nav-secondary/);
   assert.match(
     styles,
+    /@media \(min-width: 40rem\) \{\s*\.site-header__inner \{\s*(?:\/\*[\s\S]*?\*\/\s*)?grid-template-columns:\s*auto minmax\(0,\s*1fr\);/,
+  );
+  assert.doesNotMatch(
+    styles,
+    /\.site-header__inner \{\s*(?:\/\*[\s\S]*?\*\/\s*)?grid-template-columns:\s*auto minmax\(0,\s*1fr\) auto;/,
+  );
+  assert.match(
+    styles,
     /\.site-nav--compact\s*\{[^}]*max-height:\s*min\(36rem, calc\(100dvh - 5\.5rem\)\)/,
   );
   assert.match(

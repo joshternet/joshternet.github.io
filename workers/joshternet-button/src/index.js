@@ -27,7 +27,7 @@ const JSON_HEADERS = {
 const JS_HEADERS = {
   "Content-Type": "application/javascript; charset=utf-8",
   "X-Content-Type-Options": "nosniff",
-  "Cache-Control": "public, max-age=86400",
+  "Cache-Control": "public, max-age=0, must-revalidate",
 };
 
 const DEFAULT_REGISTRY_URL =
@@ -274,7 +274,6 @@ function handleEmbedScript(env) {
     status: 200,
     headers: {
       ...JS_HEADERS,
-      "Cache-Control": `public, max-age=86400`,
       ETag: `"${embedVersion}"`,
     },
   });

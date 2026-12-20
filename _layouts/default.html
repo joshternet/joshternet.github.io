@@ -30,7 +30,7 @@
         {% endif %}
       {% endfor %}
     {% endcapture %}
-    {% assign wander_frame_sources = wander_frame_sources | strip %}
+    {% assign wander_frame_sources = wander_frame_sources | strip_newlines | strip | split: ' ' | join: ' ' %}
     {% capture activity_image_origins %}
       {% assign seen_activity_image_origins = " " %}
       {% if page.url == '/activity/' %}
