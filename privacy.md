@@ -48,7 +48,7 @@ Using the official browser embed or the WordPress plugin’s optional Joshternet
 
 Publishing `/.well-known/josh` by itself does not call the Button State service.
 
-With the official browser embed, the visitor’s browser makes the request.
+With the official browser embed, the visitor’s browser makes the request. After a successful lookup, that browser also loads the matching official button GIF from joshternet.org.
 
 With the WordPress plugin’s `[joshternet_button]` shortcode, the WordPress server makes the request. The plugin sends the site’s normalized origin and currently caches the returned button state locally in WordPress for up to 15 minutes.
 
@@ -129,7 +129,7 @@ Infrastructure operators may keep ordinary connection logs (IP, browser software
 
 [hello@joshternet.org](mailto:hello@joshternet.org). Security reports: [Security](/security/).
 
-Effective 5 October 2026. Last updated 16 December 2026.
+Effective 5 October 2026. Last updated 19 December 2026.
 {: .legal-dates}
 
 [umami]: https://umami.is/platform

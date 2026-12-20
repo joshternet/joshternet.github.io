@@ -4196,7 +4196,11 @@ ol.content-discovery-flow > li > span {
 
 @media (min-width: 40rem) {
   .site-header__inner {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    /*
+     * Two tracks: identity + wide nav. The compact Menu is display:none here,
+     * so a third auto column is empty and the leftover gap insets the nav.
+     */
+    grid-template-columns: auto minmax(0, 1fr);
     gap: var(--space-5);
     padding-block: var(--space-3);
   }

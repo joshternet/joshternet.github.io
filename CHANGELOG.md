@@ -18,10 +18,17 @@ engineering notes stay in git history; this file is for people reading the repo.
   they join instead of failing validation.
 - **Joshternet button GIFs:** The membership embed now shows the official
   animated faces from `/assets/buttons/` instead of inline SVG. The hub footer
-  uses the local undeclared GIF for Joshternet’s own face.
+  uses the local undeclared GIF for Joshternet’s own face. The embed script
+  revalidates so member sites pick up face changes without waiting a day.
+  Privacy notes that the visitor’s browser loads that GIF from joshternet.org.
 
 ### Fixed
 
+- **Primary nav right edge:** Wide header links now line up with the section
+  submenu on the shared right gutter.
+- **Cloudflare injected scripts get a CSP nonce:** Hub HTML now gets a
+  per-request nonce on the CSP header so Cloudflare can run its injected
+  script without `'unsafe-inline'`.
 - **Cloudflare Web Analytics unblocked:** Hub CSP again allows
   `static.cloudflareinsights.com` and `cloudflareinsights.com`, and privacy
   documents Cloudflare Web Analytics alongside Umami.
