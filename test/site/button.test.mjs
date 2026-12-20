@@ -51,6 +51,12 @@ test("button page documents all four states and the one-line embed", async () =>
     page,
     /src="https:\/\/joshternet\.org\/embed\/joshternet-button\.js"/,
   );
+  assert.doesNotMatch(page, /127\.0\.0\.1:8790/);
+  assert.doesNotMatch(page, /jekyll\.environment == "development"/);
+
+  const preview = page.split("## Preview")[1]?.split("## Install")[0] ?? "";
+  assert.match(preview, /join-the-joshternet\.gif/);
+  assert.doesNotMatch(preview, /joshternet-button\.js/);
   assert.match(page, /GET https:\/\/joshternet\.org\/api\/button-state/);
   assert.match(page, /joshua\.example/);
   assert.doesNotMatch(page, /badge/i);

@@ -34,18 +34,23 @@ publishing a valid `/.well-known/josh`; start with the
 
 ## Preview
 
-The live embed below is the official face for this site's current registry state.
-It reflects the registry information for the origin hosting this page—not a
-gallery of every possible face.
+This is the join button. A successful lookup shows it when the site is not in
+the registry.
 
-{% if jekyll.environment == "development" %}
-<script async src="http://127.0.0.1:8790/embed/joshternet-button.js"></script>
-{% else %}
-<script
-  async
-  src="https://joshternet.org/embed/joshternet-button.js"
-></script>
-{% endif %}
+<p class="button-preview">
+  <a
+    href="{{ '/implement/' | relative_url }}"
+    aria-label="Join the Joshternet"
+  >
+    <img
+      src="{{ '/assets/buttons/join-the-joshternet.gif' | relative_url }}"
+      width="88"
+      height="31"
+      alt="Join the Joshternet"
+      decoding="async"
+    >
+  </a>
+</p>
 
 ## Install
 
@@ -53,22 +58,9 @@ Add the following script wherever you want the button to appear. It detects the
 current website's origin with `window.location.origin`, so you don't need to put
 your domain into the snippet.
 
-{% if jekyll.environment == "development" %}
-
-```html
-<script async src="http://127.0.0.1:8790/embed/joshternet-button.js"></script>
-```
-
-Start the local stack with `npm run dev` (Jekyll plus this Worker on `:8790`) so
-the development embed works.
-
-{% else %}
-
 ```html
 <script async src="https://joshternet.org/embed/joshternet-button.js"></script>
 ```
-
-{% endif %}
 
 After JoshBot verifies a declaration and the registry updates, the button changes
 automatically. You do not need to edit the embed again.
