@@ -22,6 +22,7 @@ engineering notes stay in git history; this file is for people reading the repo.
 
 ### Fixed
 
+- **Cloudflare injected scripts get a CSP nonce:** Hub HTML now gets a per-request nonce on the CSP header so Cloudflare can run its injected script without unsafe-inline.
 - **Cloudflare Web Analytics unblocked:** Hub CSP again allows
   `static.cloudflareinsights.com` and `cloudflareinsights.com`, and privacy
   documents Cloudflare Web Analytics alongside Umami.
