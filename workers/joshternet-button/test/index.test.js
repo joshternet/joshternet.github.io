@@ -355,6 +355,11 @@ test("embed route returns javascript with nosniff", async () => {
     "application/javascript; charset=utf-8",
   );
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(
+    response.headers.get("cache-control"),
+    "public, max-age=0, must-revalidate",
+  );
+  assert.equal(response.headers.get("etag"), '"test"');
   assert.match(body, /Joshternet button embed test/);
   assert.match(body, /createElement\("img"\)/);
   assert.match(
