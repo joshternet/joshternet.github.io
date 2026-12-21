@@ -2,11 +2,23 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-21T07:07:58.000Z</updated>
+  <updated>2026-12-21T16:39:26.491Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/12/21/adobe-die-video/</id>
+    <title xml:lang="en-us">Video of the day: Adobe must die</title>
+    <updated>2026-12-21T07:08:55.000Z</updated>
+    <published>2026-12-21T07:08:55.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/12/21/adobe-die-video/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">I will of course amplify any video that mentions Flash, Ruffle, open source, and, especially, complains about the killing of FreeHand. Also about enshittification and antitrust legislation. Even if it’s half a workday long. It’s good. Adobe must die</summary>
+  </entry>
   <entry xml:lang="en-au">
     <id>https://joshwithers.blog/2026/12/21/just-had-a-30-second-panic-attack-whilst-waiting.html</id>
     <title xml:lang="en-au">Just had a 30-second panic attack whilst waiting in Melbourne Airport’s T4 to take my 94th flight of...</title>
@@ -42,18 +54,6 @@
       <uri>https://joshtronic.com</uri>
     </author>
     <summary xml:lang="en">We changed course this year. With our daughter staying up at university during what would have been a very short holiday break, I opted to make turkey burgers rather than the standard Thanksgiving fare. Not just any turkey burgers, homie. I concocted a Thanksgiving burger which was met with rave reviews. So much so, I&apos;m making them again on Christmas because I couldn&apos;t quite conceptualize a Christ</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/12/19/flotsam/</id>
-    <title xml:lang="en-us">Concrete chunks, lobster traps. Surf pushing all kinds of stuff onto the beach this week. Be careful out there.</title>
-    <updated>2026-12-19T12:14:45.000Z</updated>
-    <published>2026-12-19T12:14:45.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/12/19/flotsam/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/18/worth-wandering-standard-ebooks/</id>
