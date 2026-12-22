@@ -2,11 +2,35 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-21T16:39:26.491Z</updated>
+  <updated>2026-12-22T02:04:40.079Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry>
+    <id>https://thamara.co.uk/notebook/2026/12/the-last-stretch/</id>
+    <title>The last stretch</title>
+    <updated>2026-12-21T21:50:00.000Z</updated>
+    <published>2026-12-21T21:50:00.000Z</published>
+    <link rel="alternate" href="https://thamara.co.uk/notebook/2026/12/the-last-stretch/"/>
+    <author>
+      <name>Thamara Kandabada</name>
+      <uri>https://thamara.co.uk</uri>
+    </author>
+    <summary>Two more days, then a proper break</summary>
+  </entry>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/12/21/qotd-ray-bradbury/</id>
+    <title xml:lang="en-us">QOTD: Ray Bradbury</title>
+    <updated>2026-12-21T11:41:31.000Z</updated>
+    <published>2026-12-21T11:41:31.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/12/21/qotd-ray-bradbury/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">From 21 Ray Bradbury Quotes: Your Moment of Friday Writing Zen : I’ve tried for 20 years at least to say I’m not afraid of machines, I’m not afraid of the computer, I don’t think the robots are taking over. I think the men who play with toys have taken over. Purportedly from 1975 in Writer’s Digest magazine.</summary>
+  </entry>
   <entry xml:lang="en-us">
     <id>https://artlung.com/blog/2026/12/21/adobe-die-video/</id>
     <title xml:lang="en-us">Video of the day: Adobe must die</title>
@@ -32,16 +56,16 @@
     <summary xml:lang="en-au">Just had a 30-second panic attack whilst waiting in Melbourne Airport’s T4 to take my 94th flight of the year as I looked at my backpack and portable PA system and realised that it wasn’t sitting on t...</summary>
   </entry>
   <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/12/20/my-favorite-christmas-tree-crystal-pier/</id>
-    <title xml:lang="en-us">My favorite Christmas tree. (Crystal Pier)</title>
-    <updated>2026-12-20T10:38:49.000Z</updated>
-    <published>2026-12-20T10:38:49.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/12/20/my-favorite-christmas-tree-crystal-pier/"/>
+    <id>https://peira.dev/articles/oxynote-self-hosted-wiki-tested/</id>
+    <title xml:lang="en-us">Oxynote Tested: a Self-Hosted Wiki With Live Prometheus Charts</title>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <link rel="alternate" href="https://peira.dev/articles/oxynote-self-hosted-wiki-tested/"/>
     <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
+      <name>Josh Hall</name>
+      <uri>https://peira.dev</uri>
     </author>
-    <summary xml:lang="en-us">Your email address will not be published. We reserve the right to remove irrelevant links.</summary>
+    <summary xml:lang="en-us">I ran Oxynote 0.14.0 against my own Prometheus: runbooks with live charts, reviewed drafts, an AI agent over MCP, and the import bugs to know about first.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshtronic.com/2026/12/20/thanksgiving-burger/</id>
@@ -54,6 +78,18 @@
       <uri>https://joshtronic.com</uri>
     </author>
     <summary xml:lang="en">We changed course this year. With our daughter staying up at university during what would have been a very short holiday break, I opted to make turkey burgers rather than the standard Thanksgiving fare. Not just any turkey burgers, homie. I concocted a Thanksgiving burger which was met with rave reviews. So much so, I&apos;m making them again on Christmas because I couldn&apos;t quite conceptualize a Christ</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://joshuamorris.info/now/</id>
+    <title xml:lang="en">Joshua Morris: Around</title>
+    <updated>2026-12-19T08:00:05.000Z</updated>
+    <published>2026-12-19T08:00:05.000Z</published>
+    <link rel="alternate" href="https://joshuamorris.info/now/"/>
+    <author>
+      <name>Joshua Morris</name>
+      <uri>https://joshuamorris.info</uri>
+    </author>
+    <summary xml:lang="en">As we approach the new year, I’m particularly excited to see the ideas that spring from my children’s minds, the fun we’ll have and the memories we’ll make together. Watching them grow, develop their own interests and discover the world around them continues to be one of the greatest joys in my life. I hope everyone has an opportunity to spend some time with the people who matter most to them this</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/18/worth-wandering-standard-ebooks/</id>
@@ -128,18 +164,6 @@
     <summary xml:lang="en">Affiliate disclosure: As an Amazon Associate I earn from qualifying purchases. I’ve had an on-again, off-again relationship with running for a long time. Back in 2018 I wrote that I’d fallen out of love with running and started rucking instead . These days I’m back in love with it, mostly. This is the first post in what I’m calling my “Dad of Steele” series: honest updates on how a 35-year-old dad</summary>
   </entry>
   <entry xml:lang="en">
-    <id>https://joshuamorris.info/notes/2026/12/15/the-web-beyond-the-click/</id>
-    <title xml:lang="en">The Web Beyond the Click</title>
-    <updated>2026-12-15T18:00:00.000Z</updated>
-    <published>2026-12-15T18:00:00.000Z</published>
-    <link rel="alternate" href="https://joshuamorris.info/notes/2026/12/15/the-web-beyond-the-click/"/>
-    <author>
-      <name>Joshua Morris</name>
-      <uri>https://joshuamorris.info</uri>
-    </author>
-    <summary xml:lang="en">What WebMCP is, what an agent can do with it on a static site, and how to try one turn of tic-tac-toe in the WebMCP Explorer.</summary>
-  </entry>
-  <entry xml:lang="en">
     <id>https://joshmuller.ca/preparacion-de-comidas/</id>
     <title xml:lang="en">Preparación de comidas</title>
     <updated>2026-12-14T19:45:00.000Z</updated>
@@ -210,17 +234,5 @@
       <uri>https://joshcox.co.uk</uri>
     </author>
     <summary xml:lang="en-gb">I priced up a cheap VPS for visual regression runs and staging clones, then bought a Mac mini instead. Why two half-reasons beat one good one.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://www.joshfinnie.com/blog/post-human-readable-code/</id>
-    <title xml:lang="en-us">Post Human-Readable Code</title>
-    <updated>2026-12-08T00:00:00.000Z</updated>
-    <published>2026-12-08T00:00:00.000Z</published>
-    <link rel="alternate" href="https://www.joshfinnie.com/blog/post-human-readable-code/"/>
-    <author>
-      <name>Josh Finnie</name>
-      <uri>https://www.joshfinnie.com</uri>
-    </author>
-    <summary xml:lang="en-us">Agents now write most of the code and review much of it too. Why readable code is losing its human audience, and what we should optimize for instead.</summary>
   </entry>
 </feed>
