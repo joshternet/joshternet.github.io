@@ -2,11 +2,47 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-23T15:19:43.433Z</updated>
+  <updated>2026-12-24T00:21:54.265Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/12/23/on-drugs/</id>
+    <title xml:lang="en-us">On Drugs (a reply post)</title>
+    <updated>2026-12-23T09:07:28.000Z</updated>
+    <published>2026-12-23T09:07:28.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/12/23/on-drugs/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">This is a reply to Melissa Seaman ‘s post Let’s Vision Without Drugs, Want to? . I was going to merely make this as a comment, but it contains enough of how I think about drugs I’d like to also capture it here: I always think of Frank Zappa’s fanciful creations. He was a teetotaler: he drank not one bit. Zappa took no mind-altering substances beyond cigarettes, which he referred to as a kind of fo</summary>
+  </entry>
+  <entry xml:lang="en-gb">
+    <id>https://joshcox.co.uk/blog/wordpress-isnt-dead-and-static-isnt-maintenance-free/</id>
+    <title xml:lang="en-gb">WordPress isn&apos;t dead, and static isn&apos;t maintenance free</title>
+    <updated>2026-12-23T00:00:00.000Z</updated>
+    <published>2026-12-23T00:00:00.000Z</published>
+    <link rel="alternate" href="https://joshcox.co.uk/blog/wordpress-isnt-dead-and-static-isnt-maintenance-free/"/>
+    <author>
+      <name>Josh Cox</name>
+      <uri>https://joshcox.co.uk</uri>
+    </author>
+    <summary xml:lang="en-gb">The argument about WordPress versus static sites usually skips the two questions that decide it: who edits the site, and who looks after it once it is live.</summary>
+  </entry>
+  <entry xml:lang="en-us">
+    <id>https://peira.dev/articles/blind-test-local-llms-open-webui/</id>
+    <title xml:lang="en-us">Blind-testing 8 local LLMs in Open WebUI: who actually won</title>
+    <updated>2026-12-23T00:00:00.000Z</updated>
+    <published>2026-12-23T00:00:00.000Z</published>
+    <link rel="alternate" href="https://peira.dev/articles/blind-test-local-llms-open-webui/"/>
+    <author>
+      <name>Josh Hall</name>
+      <uri>https://peira.dev</uri>
+    </author>
+    <summary xml:lang="en-us">I blind-tested eight small local LLMs on 56 prompts, judged by Claude and Codex. Gemma 4 12B came first, but only three results survived my own rules.</summary>
+  </entry>
   <entry xml:lang="en-au">
     <id>https://joshwithers.blog/2026/12/22/summer-was-on-a-tuesday-in-tasmania-this.html</id>
     <title xml:lang="en-au">Josh Withers Blog</title>
@@ -42,18 +78,6 @@
       <uri>https://artlung.com</uri>
     </author>
     <summary xml:lang="en-us">From 21 Ray Bradbury Quotes: Your Moment of Friday Writing Zen : I’ve tried for 20 years at least to say I’m not afraid of machines, I’m not afraid of the computer, I don’t think the robots are taking over. I think the men who play with toys have taken over. Purportedly from 1975 in Writer’s Digest magazine.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/12/21/adobe-die-video/</id>
-    <title xml:lang="en-us">Video of the day: Adobe must die</title>
-    <updated>2026-12-21T07:08:55.000Z</updated>
-    <published>2026-12-21T07:08:55.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/12/21/adobe-die-video/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">I will of course amplify any video that mentions Flash, Ruffle, open source, and, especially, complains about the killing of FreeHand. Also about enshittification and antitrust legislation. Even if it’s half a workday long. It’s good. Adobe must die</summary>
   </entry>
   <entry xml:lang="en-au">
     <id>https://joshwithers.blog/2026/12/21/just-had-a-30-second-panic-attack-whilst-waiting.html</id>
@@ -126,18 +150,6 @@
       <uri>https://joshmuller.ca</uri>
     </author>
     <summary xml:lang="en">Keep your history when you switch assistants. For Excel and Google Sheets.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://peira.dev/articles/proxmox-datacenter-manager-cross-cluster-migration/</id>
-    <title xml:lang="en-us">Live-Migrate a VM Between Proxmox Clusters That Don&apos;t Match</title>
-    <updated>2026-12-18T00:00:00.000Z</updated>
-    <published>2026-12-18T00:00:00.000Z</published>
-    <link rel="alternate" href="https://peira.dev/articles/proxmox-datacenter-manager-cross-cluster-migration/"/>
-    <author>
-      <name>Josh Hall</name>
-      <uri>https://peira.dev</uri>
-    </author>
-    <summary xml:lang="en-us">Proxmox Datacenter Manager 1.2 moved my running VM between two clusters with different storage and bridge names in 24 s. The real pause was 2.3 s, not 90 ms.</summary>
   </entry>
   <entry xml:lang="en-us">
     <id>https://www.joshfinnie.com/blog/top-10-albums-2026/</id>
