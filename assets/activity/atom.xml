@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-26T00:27:15.379Z</updated>
+  <updated>2026-12-26T07:25:07.031Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
@@ -43,17 +43,17 @@
     </author>
     <summary xml:lang="en">An extraordinary little corner of the internet where snow crystals grow before your eyes, winter becomes an experiment in mathematics and nature, and every visitor can create a little piece of Christmas to share with somebody else.</summary>
   </entry>
-  <entry>
-    <id>https://chrisminnick.substack.com/p/how-to-finish-big-writing-projects</id>
-    <title>How to Finish Big Writing Projects</title>
-    <updated>2026-12-23T22:45:41.000Z</updated>
-    <published>2026-12-23T22:45:41.000Z</published>
-    <link rel="alternate" href="https://chrisminnick.substack.com/p/how-to-finish-big-writing-projects"/>
+  <entry xml:lang="en">
+    <id>https://joshuagarner.xyz/opuscula/reginald-of-durham.html</id>
+    <title xml:lang="en">Newfound Acrostics in Medieval Monastic Writings</title>
+    <updated>2026-12-25T12:00:00.000Z</updated>
+    <published>2026-12-25T12:00:00.000Z</published>
+    <link rel="alternate" href="https://joshuagarner.xyz/opuscula/reginald-of-durham.html"/>
     <author>
-      <name>Chris Minnick</name>
-      <uri>https://www.chrisminnick.com</uri>
+      <name>Joshua Garner</name>
+      <uri>https://joshuagarner.xyz</uri>
     </author>
-    <summary>I used to make wine on a semi-professional basis (I’ll explain what THAT means someday). Winemakers have a lot of sayings. One of them is, “It takes a lot of beer to make good wine.” Another one is the same thing that’s said about every expensive and hopeless endeavor: “The way to make a million dollars from making wine is to start with two.” I used to say the same things about writing, but it was</summary>
+    <summary xml:lang="en">Secret messages from the wretched monk Reginald.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/23/an-open-heart-for-every-opinion/</id>
