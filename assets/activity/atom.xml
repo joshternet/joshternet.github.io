@@ -2,11 +2,35 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-26T14:24:04.381Z</updated>
+  <updated>2026-12-26T23:18:15.770Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry>
+    <id>https://thamara.co.uk/notebook/2026/12/backyard-antics/</id>
+    <title>Backyard antics</title>
+    <updated>2026-12-26T19:50:00.000Z</updated>
+    <published>2026-12-26T19:50:00.000Z</published>
+    <link rel="alternate" href="https://thamara.co.uk/notebook/2026/12/backyard-antics/"/>
+    <author>
+      <name>Thamara Kandabada</name>
+      <uri>https://thamara.co.uk</uri>
+    </author>
+    <summary>Trials, experiments, and stabs in the dark</summary>
+  </entry>
+  <entry xml:lang="en-us">
+    <id>https://www.joshfinnie.com/blog/two-projects-with-rune/</id>
+    <title xml:lang="en-us">Two Projects with Rune, a New Native UI Framework for Rust</title>
+    <updated>2026-12-26T00:00:00.000Z</updated>
+    <published>2026-12-26T00:00:00.000Z</published>
+    <link rel="alternate" href="https://www.joshfinnie.com/blog/two-projects-with-rune/"/>
+    <author>
+      <name>Josh Finnie</name>
+      <uri>https://www.joshfinnie.com</uri>
+    </author>
+    <summary xml:lang="en-us">What I learned building a terminal app and porting an iced writing app to Rune, Anomaly&apos;s pre-release GPU-rendered Rust UI framework, with real numbers and honest tradeoffs.</summary>
+  </entry>
   <entry>
     <id>https://thamara.co.uk/notebook/2026/12/christmas-day/</id>
     <title>Christmas Day</title>
@@ -18,18 +42,6 @@
       <uri>https://thamara.co.uk</uri>
     </author>
     <summary>Atheists can have fun, too</summary>
-  </entry>
-  <entry>
-    <id>https://thamara.co.uk/notebook/2026/12/streamlet2/</id>
-    <title>Streamlet - 25 Dec 2026</title>
-    <updated>2026-12-25T18:00:00.000Z</updated>
-    <published>2026-12-25T18:00:00.000Z</published>
-    <link rel="alternate" href="https://thamara.co.uk/notebook/2026/12/streamlet2/"/>
-    <author>
-      <name>Thamara Kandabada</name>
-      <uri>https://thamara.co.uk</uri>
-    </author>
-    <summary>We watched the first two episodes of the new Harry Potter show today. It felt like quirky British telly (with a massive budget), in a good way. Quite faithful to the books, too, so far. And the kids were great. We both liked it. Can&apos;t wait to see the rest.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/25/worth-wandering-snowflakes/</id>
@@ -54,6 +66,18 @@
       <uri>https://joshuagarner.xyz</uri>
     </author>
     <summary xml:lang="en">Secret messages from the wretched monk Reginald.</summary>
+  </entry>
+  <entry>
+    <id>https://joshbeard.com/photos/2026/IMG_2255_jpeg.html</id>
+    <title>Rapid City, South Dakota. December 24, 2026. - Josh Beard</title>
+    <updated>2026-12-24T09:20:00.000Z</updated>
+    <published>2026-12-24T09:20:00.000Z</published>
+    <link rel="alternate" href="https://joshbeard.com/photos/2026/IMG_2255_jpeg.html"/>
+    <author>
+      <name>Josh Beard</name>
+      <uri>https://joshbeard.com</uri>
+    </author>
+    <summary>Rapid City, South Dakota. December 24, 2026.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/23/an-open-heart-for-every-opinion/</id>
@@ -234,17 +258,5 @@
       <uri>https://joshtronic.com</uri>
     </author>
     <summary xml:lang="en">I&apos;ve been called a lot of things in my life. Early in my career I had a co-worker call me the &quot;code fuhrer&quot; because I was rigid on how code should be formatted. Later on, I was described as the &quot;world&apos;s most expensive linter&quot; while I tried to uphold standards when nobody wanted to run the linter themselves. More recently, I&apos;ve softened quite a bit, endorsing style guides that are maintained by sma</summary>
-  </entry>
-  <entry>
-    <id>https://joshbeard.com/photos/2026/IMG_2156_jpeg.html</id>
-    <title>Snowy neighborhood night ride. Colorado Springs, Colorado. December 12, 2026. - Josh Beard</title>
-    <updated>2026-12-12T21:49:00.000Z</updated>
-    <published>2026-12-12T21:49:00.000Z</published>
-    <link rel="alternate" href="https://joshbeard.com/photos/2026/IMG_2156_jpeg.html"/>
-    <author>
-      <name>Josh Beard</name>
-      <uri>https://joshbeard.com</uri>
-    </author>
-    <summary>Snowy neighborhood night ride. Colorado Springs, Colorado. December 12, 2026.</summary>
   </entry>
 </feed>
