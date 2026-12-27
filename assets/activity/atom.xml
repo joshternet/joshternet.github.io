@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-26T23:18:15.770Z</updated>
+  <updated>2026-12-27T07:10:12.715Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
@@ -18,6 +18,18 @@
       <uri>https://thamara.co.uk</uri>
     </author>
     <summary>Trials, experiments, and stabs in the dark</summary>
+  </entry>
+  <entry xml:lang="en-us">
+    <id>https://artlung.com/blog/2026/12/26/illuminati/</id>
+    <title xml:lang="en-us">Email of the day: illuminati</title>
+    <updated>2026-12-26T15:45:50.000Z</updated>
+    <published>2026-12-26T15:45:50.000Z</published>
+    <link rel="alternate" href="https://artlung.com/blog/2026/12/26/illuminati/"/>
+    <author>
+      <name>Joe Crawford</name>
+      <uri>https://artlung.com</uri>
+    </author>
+    <summary xml:lang="en-us">I did not think a secretive and exclusive group would resort to spam. I am reaching out here to extend an invitation to you, to join the Illuminati organization, by becoming a member of this prestigious group, you will have access to financial freedom, connect with world leaders and celebrities and also joining can bring you fame. Kindly reply if you wish to be a member.</summary>
   </entry>
   <entry xml:lang="en-us">
     <id>https://www.joshfinnie.com/blog/two-projects-with-rune/</id>
@@ -139,18 +151,6 @@
     </author>
     <summary xml:lang="en-au">Husband, father, marriage celebrant, photographer, technology nerd.</summary>
   </entry>
-  <entry xml:lang="en-us">
-    <id>https://artlung.com/blog/2026/12/21/qotd-ray-bradbury/</id>
-    <title xml:lang="en-us">QOTD: Ray Bradbury</title>
-    <updated>2026-12-21T11:41:31.000Z</updated>
-    <published>2026-12-21T11:41:31.000Z</published>
-    <link rel="alternate" href="https://artlung.com/blog/2026/12/21/qotd-ray-bradbury/"/>
-    <author>
-      <name>Joe Crawford</name>
-      <uri>https://artlung.com</uri>
-    </author>
-    <summary xml:lang="en-us">From 21 Ray Bradbury Quotes: Your Moment of Friday Writing Zen : I’ve tried for 20 years at least to say I’m not afraid of machines, I’m not afraid of the computer, I don’t think the robots are taking over. I think the men who play with toys have taken over. Purportedly from 1975 in Writer’s Digest magazine.</summary>
-  </entry>
   <entry xml:lang="en-au">
     <id>https://joshwithers.blog/2026/12/21/just-had-a-30-second-panic-attack-whilst-waiting.html</id>
     <title xml:lang="en-au">Just had a 30-second panic attack whilst waiting in Melbourne Airport’s T4 to take my 94th flight of...</title>
@@ -246,17 +246,5 @@
       <uri>https://joshmuller.ca</uri>
     </author>
     <summary xml:lang="en">Instrucciones paso a paso en español para preparar las comidas de Josh y Kami.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://joshtronic.com/2026/12/13/pedantic-on-purpose/</id>
-    <title xml:lang="en">Pedantic on Purpose</title>
-    <updated>2026-12-13T00:00:00.000Z</updated>
-    <published>2026-12-13T00:00:00.000Z</published>
-    <link rel="alternate" href="https://joshtronic.com/2026/12/13/pedantic-on-purpose/"/>
-    <author>
-      <name>Josh Sherman</name>
-      <uri>https://joshtronic.com</uri>
-    </author>
-    <summary xml:lang="en">I&apos;ve been called a lot of things in my life. Early in my career I had a co-worker call me the &quot;code fuhrer&quot; because I was rigid on how code should be formatted. Later on, I was described as the &quot;world&apos;s most expensive linter&quot; while I tried to uphold standards when nobody wanted to run the linter themselves. More recently, I&apos;ve softened quite a bit, endorsing style guides that are maintained by sma</summary>
   </entry>
 </feed>
