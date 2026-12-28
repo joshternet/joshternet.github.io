@@ -2,11 +2,35 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-27T23:53:50.824Z</updated>
+  <updated>2026-12-28T07:46:31.200Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
   <generator uri="https://joshternet.org/">Joshternet views:build</generator>
+  <entry xml:lang="en-us">
+    <id>https://www.joshfinnie.com/blog/most-played-albums-2026/</id>
+    <title xml:lang="en-us">The Albums I Actually Listened to in 2026</title>
+    <updated>2026-12-28T00:00:00.000Z</updated>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <link rel="alternate" href="https://www.joshfinnie.com/blog/most-played-albums-2026/"/>
+    <author>
+      <name>Josh Finnie</name>
+      <uri>https://www.joshfinnie.com</uri>
+    </author>
+    <summary xml:lang="en-us">My ten most-played albums of 2026 by play count, from Geese and Phoebe Bridgers to Frightened Rabbit, The National, Kendrick Lamar, and clipping.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://joshuamorris.info/notes/2026/12/27/a-little-less-small/</id>
+    <title xml:lang="en">A little less small</title>
+    <updated>2026-12-27T20:00:00.000Z</updated>
+    <published>2026-12-27T20:00:00.000Z</published>
+    <link rel="alternate" href="https://joshuamorris.info/notes/2026/12/27/a-little-less-small/"/>
+    <author>
+      <name>Joshua Morris</name>
+      <uri>https://joshuamorris.info</uri>
+    </author>
+    <summary xml:lang="en">A year-end reflection on Worth Wandering, the people behind the websites we discover, and the unexpected joy of learning what our work has meant to someone else. A personal experience that reminded me why the independent web matters.</summary>
+  </entry>
   <entry xml:lang="en">
     <id>https://joshtronic.com/2026/12/27/what-a-fucking-year/</id>
     <title xml:lang="en">What a Fucking Year</title>
@@ -103,18 +127,6 @@
     </author>
     <summary>Rapid City, South Dakota. December 24, 2026.</summary>
   </entry>
-  <entry xml:lang="en">
-    <id>https://joshuamorris.info/notes/2026/12/23/an-open-heart-for-every-opinion/</id>
-    <title xml:lang="en">An Open Heart for Every Opinion</title>
-    <updated>2026-12-23T10:00:00.000Z</updated>
-    <published>2026-12-23T10:00:00.000Z</published>
-    <link rel="alternate" href="https://joshuamorris.info/notes/2026/12/23/an-open-heart-for-every-opinion/"/>
-    <author>
-      <name>Joshua Morris</name>
-      <uri>https://joshuamorris.info</uri>
-    </author>
-    <summary xml:lang="en">You don&apos;t need to know who someone is to care about what they have to say. I added Open Heart reactions so visitors can participate here without an account, a profile or a relationship with a social media platform.</summary>
-  </entry>
   <entry xml:lang="en-us">
     <id>https://artlung.com/blog/2026/12/23/on-drugs/</id>
     <title xml:lang="en-us">On Drugs (a reply post)</title>
@@ -210,18 +222,6 @@
       <uri>https://joshmuller.ca</uri>
     </author>
     <summary xml:lang="en">Keep your history when you switch assistants. For Excel and Google Sheets.</summary>
-  </entry>
-  <entry xml:lang="en-us">
-    <id>https://www.joshfinnie.com/blog/top-10-albums-2026/</id>
-    <title xml:lang="en-us">My Top 10 Albums of 2026</title>
-    <updated>2026-12-18T00:00:00.000Z</updated>
-    <published>2026-12-18T00:00:00.000Z</published>
-    <link rel="alternate" href="https://www.joshfinnie.com/blog/top-10-albums-2026/"/>
-    <author>
-      <name>Josh Finnie</name>
-      <uri>https://www.joshfinnie.com</uri>
-    </author>
-    <summary xml:lang="en-us">My top 10 albums of 2026, from Phoebe Bridgers and Fontaines D.C. to underscores, Armand Hammer, and Baby Keem.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://www.joshmedeski.com/posts/i-saved-half-a-gig-by-converting-my-wallpapers-to-avif/</id>
