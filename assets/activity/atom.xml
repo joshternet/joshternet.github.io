@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://joshternet.org/assets/activity/atom.xml</id>
   <title>Joshternet What's New</title>
-  <updated>2026-12-29T00:03:51.069Z</updated>
+  <updated>2026-12-29T08:25:59.138Z</updated>
   <link rel="self" type="application/atom+xml" href="https://joshternet.org/assets/activity/atom.xml"/>
   <link rel="alternate" type="text/html" href="https://joshternet.org/activity/"/>
   <subtitle>A selection of recent writing and creative work from independent websites participating in the Joshternet. Entries link to the original publishers.</subtitle>
@@ -43,9 +43,9 @@
     </author>
     <summary xml:lang="en">This is my last post of 2026. In the past I&apos;ve posted recaps of the previous year and goals for the upcoming one. This year, I&apos;m not going to do either of those things. I sat down thinking I&apos;d just vent a bit, but I don&apos;t even know where to begin. That&apos;s the most honest thing I&apos;ve got right now. I kinda just don&apos;t know, and that&apos;s okay. What a fucking year. See you in 2027.</summary>
   </entry>
-  <entry>
+  <entry xml:lang="en">
     <id>https://thamara.co.uk/notebook/2026/12/backyard-antics/</id>
-    <title>Backyard antics</title>
+    <title xml:lang="en">Backyard antics</title>
     <updated>2026-12-26T19:50:00.000Z</updated>
     <published>2026-12-26T19:50:00.000Z</published>
     <link rel="alternate" href="https://thamara.co.uk/notebook/2026/12/backyard-antics/"/>
@@ -53,7 +53,7 @@
       <name>Thamara Kandabada</name>
       <uri>https://thamara.co.uk</uri>
     </author>
-    <summary>Trials, experiments, and stabs in the dark</summary>
+    <summary xml:lang="en">Trials, experiments, and stabs in the dark</summary>
   </entry>
   <entry xml:lang="en-us">
     <id>https://artlung.com/blog/2026/12/26/illuminati/</id>
@@ -79,9 +79,9 @@
     </author>
     <summary xml:lang="en-us">What I learned building a terminal app and porting an iced writing app to Rune, Anomaly&apos;s pre-release GPU-rendered Rust UI framework, with real numbers and honest tradeoffs.</summary>
   </entry>
-  <entry>
+  <entry xml:lang="en">
     <id>https://thamara.co.uk/notebook/2026/12/christmas-day/</id>
-    <title>Christmas Day</title>
+    <title xml:lang="en">Christmas Day</title>
     <updated>2026-12-25T19:15:00.000Z</updated>
     <published>2026-12-25T19:15:00.000Z</published>
     <link rel="alternate" href="https://thamara.co.uk/notebook/2026/12/christmas-day/"/>
@@ -89,7 +89,7 @@
       <name>Thamara Kandabada</name>
       <uri>https://thamara.co.uk</uri>
     </author>
-    <summary>Atheists can have fun, too</summary>
+    <summary xml:lang="en">Atheists can have fun, too</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://joshuamorris.info/notes/2026/12/25/worth-wandering-snowflakes/</id>
